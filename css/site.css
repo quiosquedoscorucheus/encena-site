@@ -51,7 +51,7 @@ p{margin:0}
 /* Cabeçalho: só a marca e um botão */
 .site-header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px solid var(--ink)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:68px}
-.logo{font:900 26px/1 Archivo, sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.logo{font:900 30px/1 Archivo, sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
 .logo span{font:700 20px Caveat, cursive;color:var(--red);margin-left:6px;letter-spacing:0}
 
 /* Secções */
