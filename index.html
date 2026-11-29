@@ -14,8 +14,8 @@
 .hero{padding-block:clamp(48px, 7vw, 96px) clamp(64px, 9vw, 120px);border-bottom:2px solid var(--ink)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px, 6vw, 80px);align-items:center}
 .hero-copy>*+*{margin-top:var(--s5)}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);padding-top:var(--s2)}
-.hero-cta .hand{transform:rotate(-3deg)}
+.hero-cta{position:relative;display:inline-flex;margin-top:var(--s6)!important}
+.hero-cta .hand{position:absolute;right:-14px;top:-24px;background:var(--paper);border:2px solid var(--ink);padding:2px 10px;border-radius:8px;line-height:1.1;transform:rotate(-5deg);font-size:24px;pointer-events:none;white-space:nowrap}
 .compare{margin:0}
 .frame{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:12px;box-shadow:10px 10px 0 var(--ink);transform:rotate(1deg)}
 .ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:#EFE9DA;border-radius:2px}
@@ -75,9 +75,9 @@
   .hero-title{order:1;font-size:clamp(32px, 9vw, 44px)}
   .compare{order:2;margin:var(--s2) 0 var(--s2)}
   .hero .lead{order:3;font-size:16px}
-  .hero-cta{order:4;padding-top:var(--s2)}
+  .hero-cta{order:4;display:flex;margin-top:var(--s5)!important}
   .hero-cta .btn{flex:1 1 auto}
-  .hero-cta .hand{font-size:22px}
+  .hero-cta .hand{right:-4px;top:-20px;font-size:22px}
   .frame{padding:8px;box-shadow:6px 6px 0 var(--ink);transform:none}
   .compare figcaption{display:none}
   .steps,.prices{grid-template-columns:minmax(0,1fr)}
