@@ -66,7 +66,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
     </div>
     <div class="hero">
       <h1>Envia as fotos da casa.</h1>
-      <p class="lead">Vês uma pré-visualização em cerca de um minuto. A versão final, revista por uma pessoa foto a foto, segue por email no mesmo dia útil. <span class="hand">a primeira casa é por nossa conta</span></p>
+      <p class="lead">Vês uma pré-visualização grátis em cerca de um minuto. Se gostares, a versão final, revista por uma pessoa foto a foto, segue no mesmo dia útil. <span class="hand">a primeira casa tem garantia total</span></p>
     </div>
   </div>
 </header>
@@ -101,7 +101,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       <div class="drop" id="drop">
         <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
         <strong>Arrasta as fotos para aqui ou clica para escolher</strong>
-        <span class="note">JPG, PNG, WEBP ou HEIC, até 20 MB cada. Na primeira casa tratamos até 3 fotos.</span>
+        <span class="note">JPG, PNG, WEBP ou HEIC, até 20 MB cada. Até 8 fotos por casa; mostramos-te a pré-visualização das 3 primeiras.</span>
       </div>
       <div class="thumbs" id="thumbs" style="margin-top:10px"></div>
     </div>
@@ -141,7 +141,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       files.push(f);
       locals.set(f, URL.createObjectURL(f));
     }
-    if (files.length > MAX) showErr(`Na primeira casa tratamos as primeiras ${MAX} fotos. As restantes ficam para depois.`);
+    if (files.length > MAX) showErr(`Mostramos a pré-visualização das primeiras ${MAX} fotos. As restantes seguem na versão final.`);
     render();
   }
   function showErr(msg) { $("erro").textContent = msg; $("erro").hidden = !msg; }
@@ -189,12 +189,12 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
-        ? `Estamos a preparar ${p.uploads.length} ${p.uploads.length === 1 ? "foto" : "fotos"}. As pré-visualizações aparecem aqui em cerca de um minuto. Podes fechar a página: a versão final segue para ${email}.`
-        : `Recebemos as fotos. A casa grátis é uma por pessoa ou agência, por isso este pedido segue para orçamento: respondemos-te hoje.`;
+        ? `Estamos a preparar as pré-visualizações (aparecem aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €, com garantia total: se não gostares do resultado final, devolvemos o valor). A versão final segue verificada no mesmo dia útil.`
+        : `Recebemos as fotos. Hoje já preparámos muitas pré-visualizações, por isso a tua segue por email, feita por nós, ainda hoje.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
       if (p.gratis) {
-        await Promise.all(p.uploads.map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
+        await Promise.all(p.uploads.slice(0, MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
         poll(p.pedido_id, Date.now());
       }
     } catch (err) {
