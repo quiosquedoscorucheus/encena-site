@@ -190,7 +190,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
         ? `Estamos a preparar ${p.uploads.length} ${p.uploads.length === 1 ? "foto" : "fotos"}. As pré-visualizações aparecem aqui em cerca de um minuto. Podes fechar a página: a versão final segue para ${email}.`
-        : `Já tratámos a tua primeira casa grátis com este email. Recebemos as fotos e enviamos-te o orçamento hoje.`;
+        : `Recebemos as fotos. A casa grátis é uma por pessoa ou agência, por isso este pedido segue para orçamento: respondemos-te hoje.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
       if (p.gratis) {
