@@ -68,6 +68,10 @@ input[type=range]{width:100%;accent-color:var(--ink);height:44px;margin:0;cursor
 
 @media (max-width:900px){
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
+  /* No telemóvel a imagem sobe para logo a seguir ao título */
+  .hero .wrap{gap:var(--s5)}
+  .hero-copy{display:contents}
+  .hero .eyebrow{order:1}.hero .h1{order:2}.compare{order:3;margin-block:var(--s2) 0}.hero .lead{order:4}.hero-cta{order:5}
   .steps,.prices{grid-template-columns:minmax(0,1fr)}
   .price.best{order:-1}
   .stamp{right:-6px;bottom:-20px;width:92px;height:92px}
