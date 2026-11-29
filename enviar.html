@@ -37,6 +37,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible,.drop:focus-within{
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .thumbs figure{margin:0;position:relative}
 .thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:2px solid var(--line);display:block}
+.thumbs figure.amostra{outline:3px solid var(--ink);outline-offset:2px}
+.thumbs figcaption{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+.thumbs img{cursor:pointer}
 .thumbs button{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
 .note{font-size:14px;color:var(--muted);margin:0}
 .btn{font:600 17px Inter,sans-serif;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 24px;min-height:52px;cursor:pointer;justify-self:start}
@@ -66,7 +69,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
     </div>
     <div class="hero">
       <h1>Envia as fotos da casa.</h1>
-      <p class="lead">Vês uma pré-visualização grátis em cerca de um minuto. Se gostares, a versão final, revista por uma pessoa foto a foto, segue no mesmo dia útil. <span class="hand">só pagas depois de veres a tua casa</span></p>
+      <p class="lead">Escolhe uma foto e vês essa divisão mobilada, grátis, em cerca de um minuto. Se gostares, pagas a casa e a versão final de todas as fotos, revista por uma pessoa, segue no mesmo dia útil. <span class="hand">só pagas depois de veres a tua casa</span></p>
     </div>
   </div>
 </header>
@@ -101,7 +104,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       <div class="drop" id="drop">
         <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
         <strong>Arrasta as fotos para aqui ou clica para escolher</strong>
-        <span class="note">JPG, PNG, WEBP ou HEIC, até 20 MB cada. Até 8 fotos por casa; mostramos-te a pré-visualização das 3 primeiras.</span>
+        <span class="note">JPG, PNG, WEBP ou HEIC, até 20 MB cada. Até 8 fotos por casa. Toca numa foto para a escolheres como amostra grátis.</span>
       </div>
       <div class="thumbs" id="thumbs" style="margin-top:10px"></div>
     </div>
@@ -123,7 +126,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
 <script>
 {
   const API = "https://xquqgdrpincqehafuekz.supabase.co/functions/v1";
-  const MAX = 3;
+  const MAX = 1; // amostra grátis: 1 foto por casa, escolhida pelo cliente
   const $ = (id) => document.getElementById(id);
   let files = [];
   const locals = new Map();
@@ -132,7 +135,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
 
   function render() {
     $("thumbs").innerHTML = files.map((f, i) =>
-      `<figure><img src="${locals.get(f)}" alt="Foto ${i + 1}"><button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button></figure>`).join("");
+      `<figure${i === 0 ? ' class="amostra"' : ""}><img src="${locals.get(f)}" alt="Foto ${i + 1}" data-a="${i}">${i === 0 ? "<figcaption>Amostra grátis</figcaption>" : ""}<button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button></figure>`).join("");
   }
   function add(list) {
     for (const f of list) {
@@ -141,7 +144,6 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       files.push(f);
       locals.set(f, URL.createObjectURL(f));
     }
-    if (files.length > MAX) showErr(`Mostramos a pré-visualização das primeiras ${MAX} fotos. As restantes seguem na versão final.`);
     render();
   }
   function showErr(msg) { $("erro").textContent = msg; $("erro").hidden = !msg; }
@@ -153,11 +155,12 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
   ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
   $("thumbs").addEventListener("click", (e) => {
+    const a = e.target.dataset?.a;
+    if (a !== undefined) { files.unshift(...files.splice(Number(a), 1)); render(); return; } // a amostra fica sempre em 1.º
     const i = e.target.dataset?.i;
     if (i === undefined) return;
     files.splice(Number(i), 1);
     render();
-    if (files.length <= MAX) showErr("");
   });
 
   async function post(path, body) {
@@ -189,8 +192,8 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
-        ? `Estamos a preparar as pré-visualizações (aparecem aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €). Assim que estiver pago, a versão final segue verificada no mesmo dia útil. Se alguma foto final tiver um erro, refazemos sem custo.`
-        : `Recebemos as fotos. Hoje já preparámos muitas pré-visualizações, por isso a tua segue por email, feita por nós, ainda hoje.`;
+        ? `Estamos a preparar a tua amostra grátis (aparece aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €). Assim que estiver pago, a versão final segue verificada no mesmo dia útil. Se alguma foto final tiver um erro, refazemos sem custo.`
+        : `Recebemos as fotos. Hoje já preparámos muitas amostras, por isso a tua segue por email, feita por nós, até ao fim do próximo dia útil.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
       if (p.gratis) {
@@ -213,6 +216,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
     "a processar": "a preparar a pré-visualização…",
     "pré-visualização pronta": "pré-visualização pronta · a versão final segue verificada",
     "em revisão": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
+    "aguarda pagamento": "segue na versão final, depois do pagamento",
     "erro": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
   };
 
@@ -224,7 +228,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       for (const f of d.fotos || []) {
         const c = $("c-" + f.id);
         if (!c) continue;
-        const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada";
+        const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada" || f.estado === "aguarda pagamento";
         if (!done) pend++;
         if (f.estado === "em revisão" || f.estado === "erro") rev++;
         c.querySelector(".estado").className = "estado " + (f.preview ? "ok" : done ? "rev" : "");
@@ -233,6 +237,8 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
         if (f.preview && !slot.dataset.ok) {
           slot.dataset.ok = "1";
           slot.innerHTML = `<div class="wm"><img src="${esc(f.preview)}" alt="Pré-visualização ${f.ordem}" oncontextmenu="return false" draggable="false"></div>`;
+        } else if (f.estado === "aguarda pagamento") {
+          slot.innerHTML = `<div class="wait" style="animation:none">Na versão final</div>`;
         } else if (done && !f.preview) {
           slot.innerHTML = `<div class="wait">Em revisão pela nossa equipa</div>`;
         }
