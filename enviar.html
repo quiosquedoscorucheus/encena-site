@@ -54,6 +54,21 @@ input:focus,select:focus,textarea:focus,button:focus-visible,.drop:focus-within{
 .wm::after{content:"PRÉ-VISUALIZAÇÃO · EM VERIFICAÇÃO   PRÉ-VISUALIZAÇÃO · EM VERIFICAÇÃO   PRÉ-VISUALIZAÇÃO · EM VERIFICAÇÃO";position:absolute;inset:-40%;display:flex;align-items:center;justify-content:center;transform:rotate(-25deg);color:rgba(255,255,255,.55);font:800 13px/2.6 Archivo,sans-serif;letter-spacing:.06em;white-space:pre-wrap;text-align:center;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .wait{aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(45deg,#f3eedf 0 12px,#fbf7ea 12px 24px);display:grid;place-items:center;font-size:14px;font-weight:600;text-align:center;padding:10px}
 @media(prefers-reduced-motion:no-preference){.wait{animation:slide 1.2s linear infinite;background-size:200% 200%}@keyframes slide{to{background-position:68px 0}}}
+.wm canvas{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px;cursor:zoom-in;background:#eee}
+.pair img{cursor:zoom-in}
+#resultado img,#resultado canvas,.lb img,.lb canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.92);display:grid;grid-template-rows:auto 1fr;gap:12px;padding:16px}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;gap:8px;align-items:center;justify-content:center}
+.lb-bar button{font:600 15px Inter,sans-serif;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
+.lb-bar button[aria-pressed="true"]{background:#fff;color:#111}
+.lb-bar .lb-x{margin-left:auto;font-size:22px;padding:4px 14px}
+.lb-stage{display:grid;place-items:center;min-height:0;position:relative}
+.lb-stage img,.lb-stage canvas{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px}
+.lb-stage canvas{width:auto;height:auto}
+.escudo{position:fixed;inset:0;z-index:60;background:#121212;color:#F6C343;display:none;place-items:center;font:900 40px Archivo,sans-serif;letter-spacing:-.03em}
+body.escondido .escudo{display:grid}
+@media print{#resultado,.lb{display:none!important}}
 .estado{font-size:14px;font-weight:600}
 .ok{color:#1b6b3a}.rev{color:#8a5a00}
 footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(--muted)}
@@ -123,6 +138,15 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
 
 <footer><div class="wrap">© 2026 Encena · Feito em Lisboa, para imóveis de todo o país · Todas as imagens são identificadas como Virtual Staging.</div></footer>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Ver foto">
+  <div class="lb-bar">
+    <button type="button" data-v="antes" aria-pressed="false">Antes</button>
+    <button type="button" data-v="depois" aria-pressed="true">Depois</button>
+    <button type="button" class="lb-x" aria-label="Fechar">×</button>
+  </div>
+  <div class="lb-stage"><img id="lb-img" alt="Foto original" draggable="false" hidden><canvas id="lb-cv" aria-label="Pré-visualização"></canvas></div>
+</div>
+<div class="escudo" aria-hidden="true">encena.</div>
 <script>
 {
   const API = "https://xquqgdrpincqehafuekz.supabase.co/functions/v1";
@@ -220,7 +244,79 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
     "erro": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
   };
 
+  // ---------- Pré-visualização: desenhada num canvas (sem link direto para a imagem), com o n.º do pedido por cima ----------
+  let PEDIDO = "";
+  const bmps = new Map();
+  async function carregar(id, url, canvas) {
+    try {
+      const bmp = await createImageBitmap(await (await fetch(url)).blob());
+      bmps.set(id, bmp);
+      pintar(canvas, bmp);
+    } catch { canvas.replaceWith(Object.assign(document.createElement("div"), { className: "wait", textContent: "Não foi possível mostrar. Atualiza a página." })); }
+  }
+  function pintar(canvas, bmp) {
+    canvas.width = bmp.width; canvas.height = bmp.height;
+    const c = canvas.getContext("2d");
+    c.drawImage(bmp, 0, 0);
+    const txt = `encena. · pedido ${PEDIDO.slice(0, 6).toUpperCase()} · pré-visualização`;
+    const fs = Math.round(bmp.width / 48);
+    c.save();
+    c.font = `600 ${fs}px Inter, sans-serif`;
+    c.fillStyle = "rgba(255,255,255,.28)";
+    c.translate(bmp.width / 2, bmp.height / 2);
+    c.rotate(0.45);
+    for (let y = -bmp.height, k = 0; y < bmp.height; y += fs * 5, k++)
+      c.fillText(txt + "   " + txt, -bmp.width * 0.75 + (k % 2) * fs * 6, y);
+    c.restore();
+  }
+  // ---------- Lightbox ----------
+  const lb = $("lb"), lbImg = $("lb-img"), lbCv = $("lb-cv");
+  let atual = null;
+  function ver(v) {
+    const depois = v === "depois" && atual.bmp;
+    lbCv.hidden = !depois; lbImg.hidden = !!depois;
+    if (!depois) lbImg.src = atual.original;
+    lb.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === (depois ? "depois" : "antes"))));
+    lb.querySelector('[data-v="depois"]').disabled = !atual.bmp;
+  }
+  function abrir(card, v) {
+    const id = card.id.slice(2);
+    atual = { original: card.querySelector(".pair > img").src, bmp: bmps.get(id) };
+    if (atual.bmp) pintar(lbCv, atual.bmp);
+    lb.hidden = false; document.body.style.overflow = "hidden";
+    ver(v);
+    lb.querySelector(".lb-x").focus();
+  }
+  function fechar() { lb.hidden = true; document.body.style.overflow = ""; }
+  $("grid").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    if (e.target.tagName === "CANVAS") abrir(card, "depois");
+    else if (e.target.matches(".pair > img")) abrir(card, "antes");
+  });
+  lb.addEventListener("click", (e) => {
+    if (e.target.dataset.v) ver(e.target.dataset.v);
+    else if (e.target.classList.contains("lb-x") || e.target === lb || e.target.classList.contains("lb-stage")) fechar();
+  });
+  // ---------- Dificultar cópias ----------
+  const zona = (t) => t.closest && (t.closest("#resultado") || t.closest("#lb"));
+  document.addEventListener("contextmenu", (e) => { if (zona(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (zona(e.target)) e.preventDefault(); });
+  const esconder = (ms) => { document.body.classList.add("escondido"); if (ms) setTimeout(() => document.body.classList.remove("escondido"), ms); };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lb.hidden) fechar();
+    if (!lb.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) ver(lbImg.hidden ? "antes" : "depois");
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "s" || k === "p")) e.preventDefault();
+    if ((e.metaKey && e.shiftKey && ["3", "4", "5", "s"].includes(k)) || k === "printscreen") esconder(1500); // atalhos de captura
+  });
+  document.addEventListener("keyup", (e) => { if (e.key === "PrintScreen") { esconder(1500); navigator.clipboard?.writeText("").catch(() => {}); } });
+  window.addEventListener("blur", () => { if (bmps.size) esconder(); }); // ferramentas de recorte roubam o foco
+  window.addEventListener("focus", () => document.body.classList.remove("escondido"));
+  document.addEventListener("visibilitychange", () => { if (document.hidden && bmps.size) esconder(); else document.body.classList.remove("escondido"); });
+
   async function poll(pedido, t0) {
+    PEDIDO = pedido;
     let pend = 0, rev = 0;
     try {
       const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(pedido)}`);
@@ -236,7 +332,8 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
         const slot = c.querySelector(".slot");
         if (f.preview && !slot.dataset.ok) {
           slot.dataset.ok = "1";
-          slot.innerHTML = `<div class="wm"><img src="${esc(f.preview)}" alt="Pré-visualização ${f.ordem}" oncontextmenu="return false" draggable="false"></div>`;
+          slot.innerHTML = `<div class="wm"><canvas data-foto="${esc(f.id)}" role="img" aria-label="Pré-visualização ${f.ordem}"></canvas></div>`;
+          carregar(f.id, f.preview, slot.querySelector("canvas"));
         } else if (f.estado === "aguarda pagamento") {
           slot.innerHTML = `<div class="wait" style="animation:none">Na versão final</div>`;
         } else if (done && !f.preview) {
