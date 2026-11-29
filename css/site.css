@@ -32,8 +32,8 @@ p{margin:0}
 .small{font-size:14px;line-height:1.5}
 .eyebrow{font:600 13px/1 Inter, sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 .hand{font:700 26px/1.1 Caveat, cursive;color:var(--red)}
-.stack>*+*{margin-top:var(--s4)}
-.stack-lg>*+*{margin-top:var(--s5)}
+.stack{display:flex;flex-direction:column;gap:var(--s4)}
+.stack-lg{display:flex;flex-direction:column;gap:var(--s5)}
 
 /* Botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:14px 24px;border-radius:12px;

@@ -37,9 +37,9 @@
 
 /* Revisto à mão */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px, 6vw, 80px);align-items:start}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
-.checks li{display:flex;gap:var(--s3);align-items:center;background:var(--white);border:2px solid var(--ink);border-radius:12px;padding:var(--s3) var(--s4);font-weight:500}
-.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--y);font-weight:700}
+.checks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.checks li{display:flex;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid rgba(18,18,18,.18);font-weight:500}
+.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--y);font-size:14px;font-weight:700}
 
 /* Preços */
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);align-items:stretch}
@@ -67,6 +67,7 @@
 
 @media (max-width:900px){
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
+  .split{gap:var(--s7)}
   /* Telemóvel: título, frase, imagem e botão cabem no primeiro ecrã */
   .hero{padding-block:var(--s4) var(--s7)}
   .hero .wrap{gap:var(--s4)}
@@ -118,11 +119,10 @@
             <input type="range" min="0" max="100" value="50" id="slider" aria-label="Arrasta para comparar o antes e o depois">
           </div>
           <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
-            <defs><path id="roda" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
             <circle cx="50" cy="50" r="47" fill="#FFFDF6" stroke="#C2381F" stroke-width="3"/>
-            <circle cx="50" cy="50" r="27" fill="none" stroke="#C2381F" stroke-width="1.5"/>
-            <text font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="10" fill="#C2381F"><textPath href="#roda" startOffset="0" textLength="218" lengthAdjust="spacing">REVISTO À MÃO · ENCENA. · LISBOA ·</textPath></text>
-            <text x="50" y="58" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="26" fill="#C2381F">✓</text>
+            <text x="50" y="42" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-weight="900" font-size="15" letter-spacing="1" fill="#C2381F" textLength="66" lengthAdjust="spacingAndGlyphs">REVISTO</text>
+            <text x="50" y="62" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="22" fill="#C2381F">à mão</text>
+            <text x="50" y="76" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="9" fill="#C2381F" textLength="58" lengthAdjust="spacingAndGlyphs">encena. lisboa</text>
           </svg>
         </div>
         <figcaption>Arrasta a imagem para comparar. Escritório em Alvalade, Lisboa, fotografado com o telemóvel.</figcaption>
