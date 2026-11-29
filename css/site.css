@@ -1,0 +1,77 @@
+/* Encena — estilos partilhados.
+   Escala de espaço (8 px): 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128
+   Regras: um só botão principal por ecrã; linhas de texto até ~65 caracteres; alvos de toque ≥ 44 px;
+   o espaço entre secções é sempre maior do que o espaço dentro delas. */
+:root{
+  --y:#F6C343; --ink:#121212; --paper:#FFFDF6; --red:#C2381F; --muted:#55524A; --soft:#F3EEDF; --white:#fff;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --section:clamp(64px, 9vw, 112px);
+  --gutter:clamp(20px, 5vw, 32px);
+  --radius:14px;
+  --display:900 1em/0.95 Archivo, system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter, system-ui, sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:var(--gutter)}
+.narrow{max-width:760px}
+
+/* Tipografia */
+.h1{font:var(--display);font-size:clamp(44px, 7vw, 88px);letter-spacing:-.045em;text-transform:uppercase}
+.h2{font:var(--display);font-size:clamp(32px, 4.4vw, 52px);letter-spacing:-.035em;text-transform:uppercase}
+.h3{font:800 20px/1.25 Archivo, system-ui, sans-serif;letter-spacing:-.01em}
+.lead{font-size:clamp(18px, 1.6vw, 20px);line-height:1.55;max-width:58ch}
+.body{max-width:62ch}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:1.5}
+.eyebrow{font:600 13px/1 Inter, sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.hand{font:700 26px/1.1 Caveat, cursive;color:var(--red)}
+.stack>*+*{margin-top:var(--s4)}
+.stack-lg>*+*{margin-top:var(--s5)}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:14px 24px;border-radius:12px;
+  border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:600 17px/1.2 Inter, sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--red);color:var(--paper)}
+.btn:active{transform:none;box-shadow:none}
+.btn-lg{min-height:56px;padding:16px 28px;font-size:18px}
+.btn-sm{min-height:44px;padding:10px 18px;font-size:15px}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:progress;transform:none;box-shadow:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* Cabeçalho: só a marca e um botão */
+.site-header{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:2px solid var(--ink)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:68px}
+.logo{font:900 26px/1 Archivo, sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.logo span{font:700 20px Caveat, cursive;color:var(--red);margin-left:6px;letter-spacing:0}
+
+/* Secções */
+.section{padding-block:var(--section)}
+.section+.section{border-top:2px solid var(--ink)}
+.section-head{max-width:760px;margin-bottom:var(--s7)}
+.section-head>*+*{margin-top:var(--s4)}
+.yellow{background:var(--y)}
+.soft{background:var(--soft)}
+
+/* Rodapé: navegação secundária, pequena */
+.site-footer{border-top:2px solid var(--ink);padding-block:var(--s7) var(--s6);font-size:14px;color:var(--muted)}
+.site-footer .wrap{display:grid;gap:var(--s5)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+.foot-nav a{text-decoration:none;color:var(--ink);font-weight:500;padding-block:var(--s2)}
+.foot-nav a:hover{color:var(--red)}
+.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s3)}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .site-header .wrap{min-height:60px}
+  .logo{font-size:22px}.logo span{font-size:17px}
+}
