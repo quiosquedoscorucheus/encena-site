@@ -65,19 +65,18 @@ p{margin:0}
 
 /* Rodapé: navegação secundária, pequena */
 .site-footer{border-top:2px solid var(--ink);padding-block:var(--s6);font-size:13px;color:var(--muted)}
-.site-footer .wrap{display:grid;gap:var(--s3)}
-.foot-nav{display:flex;flex-wrap:nowrap;gap:var(--s5);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-.foot-nav::-webkit-scrollbar{display:none}
+.site-footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:end}
+.foot-nav{display:flex;flex-direction:column;gap:2px}
 .foot-nav a{text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;padding-block:var(--s2)}
 .foot-nav a:hover{color:var(--red)}
-.foot-legal{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.foot-legal{text-align:right;font-size:12px;line-height:1.5}
 
 @media (max-width:640px){
   body{font-size:15px}
   .lead{font-size:15.5px}
   .h3{font-size:17px}
   .small{font-size:13px}
-  .foot-nav{gap:var(--s4)}.foot-nav a{font-size:13px}.foot-legal{font-size:11.5px}
+  .foot-nav a{font-size:13px}.foot-legal{font-size:11.5px}
   .site-header .wrap{min-height:60px}
   .logo{font-size:22px}.logo span{font-size:17px}
 }
