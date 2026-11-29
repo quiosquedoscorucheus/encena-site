@@ -21,10 +21,7 @@
 .ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:#EFE9DA;border-radius:2px}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #linha{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:var(--y);pointer-events:none}
-.stamp{position:absolute;right:-16px;bottom:-24px;width:112px;height:112px;border:3px solid var(--red);border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--paper);transform:rotate(-14deg);color:var(--red);line-height:1}
-.stamp b{font:900 15px Archivo, sans-serif;letter-spacing:.06em}
-.stamp i{font:700 24px Caveat, cursive;font-style:normal}
-.stamp small{font:600 10px Inter, sans-serif;letter-spacing:.04em;margin-top:2px}
+.stamp{position:absolute;right:-18px;bottom:-26px;width:112px;height:112px;transform:rotate(-14deg)}
 .hero-title{font-size:clamp(44px, 5.4vw, 72px)}
 .ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .ba-label{position:absolute;top:10px;font:600 12px/1 Inter, sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(18,18,18,.78);color:#fff;padding:6px 8px;border-radius:6px;pointer-events:none}
@@ -85,8 +82,7 @@
   .compare figcaption{display:none}
   .steps,.prices{grid-template-columns:minmax(0,1fr)}
   .price.best{order:-1}
-  .stamp{right:-8px;bottom:-16px;width:76px;height:76px;border-width:2px}
-  .stamp b{font-size:11px}.stamp i{font-size:17px}.stamp small{font-size:8px}
+  .stamp{right:-10px;bottom:-18px;width:84px;height:84px}
 }
 </style>
 </head>
@@ -121,7 +117,13 @@
             <div id="linha"><span class="knob" aria-hidden="true">⇆</span></div>
             <input type="range" min="0" max="100" value="50" id="slider" aria-label="Arrasta para comparar o antes e o depois">
           </div>
-          <div class="stamp" aria-hidden="true"><b>REVISTO</b><i>à mão</i><small>encena. lisboa</small></div>
+          <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="roda" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
+            <circle cx="50" cy="50" r="47" fill="#FFFDF6" stroke="#C2381F" stroke-width="3"/>
+            <circle cx="50" cy="50" r="27" fill="none" stroke="#C2381F" stroke-width="1.5"/>
+            <text font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="10" fill="#C2381F"><textPath href="#roda" startOffset="0" textLength="218" lengthAdjust="spacing">REVISTO À MÃO · ENCENA. · LISBOA ·</textPath></text>
+            <text x="50" y="58" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="26" fill="#C2381F">✓</text>
+          </svg>
         </div>
         <figcaption>Arrasta a imagem para comparar. Escritório em Alvalade, Lisboa, fotografado com o telemóvel.</figcaption>
       </figure>
