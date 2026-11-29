@@ -21,14 +21,16 @@
 .ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:#EFE9DA;border-radius:2px}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #linha{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:var(--y);pointer-events:none}
-.tag{position:absolute;font:700 22px/1 Caveat, cursive;color:var(--red);background:rgba(255,253,246,.9);padding:4px 8px;border-radius:4px}
 .stamp{position:absolute;right:-16px;bottom:-24px;width:112px;height:112px;border:3px solid var(--red);border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--paper);transform:rotate(-14deg);color:var(--red);line-height:1}
 .stamp b{font:900 15px Archivo, sans-serif;letter-spacing:.06em}
 .stamp i{font:700 24px Caveat, cursive;font-style:normal}
 .stamp small{font:600 10px Inter, sans-serif;letter-spacing:.04em;margin-top:2px}
-.compare label{display:block;margin-top:var(--s6);font-size:14px;font-weight:500}
-input[type=range]{width:100%;accent-color:var(--ink);height:44px;margin:0;cursor:ew-resize}
-.compare figcaption{font-size:14px;color:var(--muted)}
+.hero-title{font-size:clamp(44px, 5.4vw, 72px)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba-label{position:absolute;top:10px;font:600 12px/1 Inter, sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(18,18,18,.78);color:#fff;padding:6px 8px;border-radius:6px;pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--ink)}
+.ba:has(input:focus-visible) .knob{outline:3px solid var(--red);outline-offset:2px}
+.compare figcaption{margin-top:var(--s6);font-size:14px;color:var(--muted)}
 
 /* Passos */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);list-style:none;margin:0;padding:0;counter-reset:passo}
@@ -68,14 +70,23 @@ input[type=range]{width:100%;accent-color:var(--ink);height:44px;margin:0;cursor
 
 @media (max-width:900px){
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
-  /* No telemóvel a imagem sobe para logo a seguir ao título */
-  .hero .wrap{gap:var(--s5)}
+  /* Telemóvel: título, frase, imagem e botão cabem no primeiro ecrã */
+  .hero{padding-block:var(--s4) var(--s7)}
+  .hero .wrap{gap:var(--s4)}
   .hero-copy{display:contents}
-  .hero .h1{order:2}.compare{order:3;margin-block:var(--s2) 0}.hero .lead{order:4}.hero-cta{order:5}
+  .hero-copy>*{margin:0!important}
+  .hero-title{order:1;font-size:clamp(32px, 9vw, 44px)}
+  .hero .lead{order:2;font-size:16px}
+  .compare{order:3;margin:var(--s2) 0 0}
+  .hero-cta{order:4;padding-top:var(--s2)}
+  .hero-cta .btn{flex:1 1 auto}
+  .hero-cta .hand{font-size:22px}
+  .frame{padding:8px;box-shadow:6px 6px 0 var(--ink);transform:none}
+  .compare figcaption{display:none}
   .steps,.prices{grid-template-columns:minmax(0,1fr)}
   .price.best{order:-1}
-  .stamp{right:-6px;bottom:-20px;width:92px;height:92px}
-  .stamp b{font-size:13px}.stamp i{font-size:20px}
+  .stamp{right:-8px;bottom:-16px;width:76px;height:76px;border-width:2px}
+  .stamp b{font-size:11px}.stamp i{font-size:17px}.stamp small{font-size:8px}
 }
 </style>
 </head>
@@ -92,8 +103,8 @@ input[type=range]{width:100%;accent-color:var(--ink);height:44px;margin:0;cursor
   <section class="hero yellow">
     <div class="wrap">
       <div class="hero-copy">
-        <h1 class="h1" style="font-size:clamp(44px, 6.2vw, 80px)">Fotos que vendem casas. Revistas à mão.</h1>
-        <p class="lead">Arrumamos e mobilamos as fotos dos teus imóveis com inteligência artificial, e uma pessoa confirma cada imagem antes de chegar a ti. Vês uma divisão da tua casa em cerca de um minuto.</p>
+        <h1 class="h1 hero-title">Fotos de casas arrumadas e mobiladas.</h1>
+        <p class="lead">Tiramos a tralha e pomos mobília nova nas fotos dos teus imóveis. Uma pessoa revê cada imagem. Vê uma divisão da tua casa grátis, em 1 minuto.</p>
         <div class="hero-cta">
           <a class="btn btn-lg" href="enviar.html">Ver a amostra grátis</a>
           <span class="hand">só pagas se gostares</span>
@@ -103,17 +114,16 @@ input[type=range]{width:100%;accent-color:var(--ink);height:44px;margin:0;cursor
       <figure class="compare">
         <div class="frame">
           <div class="ba">
-            <img src="img/depois.jpg" alt="O mesmo escritório depois do virtual staging: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
+            <img src="img/depois.jpg" alt="O mesmo escritório depois: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
             <img src="img/antes.jpg" alt="O escritório antes: sacos, roupa e cabos espalhados" id="antesImg" style="clip-path:inset(0 50% 0 0)">
-            <div id="linha"></div>
-            <span class="tag" style="left:58%;top:8%;transform:rotate(-4deg)">janela igual ✓</span>
-            <span class="tag" style="left:5%;bottom:8%;transform:rotate(3deg)">chão original ✓</span>
+            <span class="ba-label" style="left:10px">Antes</span>
+            <span class="ba-label" style="right:10px">Depois</span>
+            <div id="linha"><span class="knob" aria-hidden="true">⇆</span></div>
+            <input type="range" min="0" max="100" value="50" id="slider" aria-label="Arrasta para comparar o antes e o depois">
           </div>
           <div class="stamp" aria-hidden="true"><b>REVISTO</b><i>à mão</i><small>encena. lisboa</small></div>
         </div>
-        <label for="slider">Arrasta para comparar o antes e o depois</label>
-        <input type="range" min="0" max="100" value="50" id="slider">
-        <figcaption>Um escritório em Alvalade, Lisboa. Foto original tirada com o telemóvel.</figcaption>
+        <figcaption>Arrasta a imagem para comparar. Escritório em Alvalade, Lisboa, fotografado com o telemóvel.</figcaption>
       </figure>
     </div>
   </section>
