@@ -191,6 +191,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       $("resumo").textContent = p.gratis
         ? `Estamos a preparar ${p.uploads.length} ${p.uploads.length === 1 ? "foto" : "fotos"}. As pré-visualizações aparecem aqui em cerca de um minuto. Podes fechar a página: a versão final segue para ${email}.`
         : `Já tratámos a tua primeira casa grátis com este email. Recebemos as fotos e enviamos-te o orçamento hoje.`;
+      history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
       if (p.gratis) {
         await Promise.all(p.uploads.map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
@@ -216,7 +217,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
   };
 
   async function poll(pedido, t0) {
-    let pend = 0;
+    let pend = 0, rev = 0;
     try {
       const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(pedido)}`);
       const d = await r.json();
@@ -225,6 +226,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
         if (!c) continue;
         const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada";
         if (!done) pend++;
+        if (f.estado === "em revisão" || f.estado === "erro") rev++;
         c.querySelector(".estado").className = "estado " + (f.preview ? "ok" : done ? "rev" : "");
         c.querySelector(".estado").textContent = `Foto ${f.ordem} · ${MSG[f.estado] || esc(f.estado)}`;
         const slot = c.querySelector(".slot");
@@ -236,7 +238,26 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
         }
       }
     } catch { pend = 1; }
-    if (pend && Date.now() - t0 < 6 * 60 * 1000) setTimeout(() => poll(pedido, t0), 4000);
+    const t = Date.now() - t0;
+    if (pend && t < 6 * 60 * 1000) setTimeout(() => poll(pedido, t0), 4000);
+    else if (rev && t < 30 * 60 * 1000) setTimeout(() => poll(pedido, t0), 20000); // à espera da revisão humana
+  }
+
+  // Abrir um pedido já enviado (link ?pedido=...), por exemplo depois de atualizar a página.
+  const aberto = new URLSearchParams(location.search).get("pedido");
+  if (aberto && /^[0-9a-f-]{36}$/i.test(aberto)) {
+    (async () => {
+      try {
+        const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(aberto)}`);
+        const d = await r.json();
+        if (!r.ok || !d.fotos) return;
+        $("f").style.display = "none";
+        $("resultado").style.display = "block";
+        $("resumo").textContent = "O teu pedido. Guarda este link para voltar a ver as pré-visualizações.";
+        $("grid").innerHTML = d.fotos.map((f, i) => card(f.id, i, f.original || "")).join("");
+        poll(aberto, Date.now());
+      } catch {}
+    })();
   }
 }
 </script>
