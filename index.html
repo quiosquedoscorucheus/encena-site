@@ -66,6 +66,8 @@
 .closing .lead{margin-inline:auto}
 
 /* Um dia de uma casa */
+.tl-note{display:flex;gap:var(--s3);align-items:baseline;max-width:58ch;background:var(--white);border:2px solid var(--ink);border-radius:10px;padding:var(--s3) var(--s4);font-size:14px;line-height:1.5}
+.tl-note .mono{flex:none;background:var(--y);padding:3px 7px;border-radius:4px;font-size:11px}
 .timeline{list-style:none;margin:0;padding:0;max-width:880px}
 .tl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s5);position:relative;padding-bottom:var(--s7)}
 .tl::before{content:"";position:absolute;left:44px;top:28px;bottom:0;width:2px;background:rgba(18,18,18,.15)}
@@ -189,6 +191,7 @@
       <div class="section-head">
         <h2 class="h2">Do quarto real à foto final. Com duas revisões pelo meio.</h2>
         <p class="lead muted">Um quarto em Alvalade, fotografado à noite com o telemóvel. Assim decorre um pedido, pedido de alterações incluído.</p>
+        <p class="tl-note"><span class="mono">Nota</span> O nosso trabalho em cada foto leva minutos. Quase todo o tempo deste exemplo é à espera das respostas do cliente. E as fotos da mesma casa são tratadas ao mesmo tempo: com 1 ou com 8 fotos, a casa é entregue no mesmo dia útil.</p>
       </div>
       <ol class="timeline">
         <li class="tl">
@@ -248,7 +251,7 @@
               <li><span>Etiqueta</span><b>Virtual Staging ✓</b></li>
               <li><span>Revista por</span><b>uma pessoa da equipa ✓</b></li>
             </ul>
-            <p class="small muted">Duas revisões de gosto incluídas por foto. Erros nossos corrigimos sempre, sem custo. Horas de exemplo.</p>
+            <p class="small muted">Duas revisões de gosto incluídas por foto. Erros nossos corrigimos sempre, sem custo. As horas são de exemplo.</p>
           </div>
         </li>
       </ol>
