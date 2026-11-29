@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261129d">
+<link rel="stylesheet" href="css/site.css?v=20261129e">
 <style>
 /* Herói */
 .hero{padding-block:clamp(48px, 7vw, 96px) clamp(64px, 9vw, 120px);border-bottom:2px solid var(--ink)}
@@ -69,7 +69,7 @@
 .tl-note{display:flex;gap:var(--s3);align-items:baseline;max-width:58ch;background:var(--white);border:2px solid var(--ink);border-radius:10px;padding:var(--s3) var(--s4);font-size:14px;line-height:1.5}
 .tl-note .mono{flex:none;background:var(--y);padding:3px 7px;border-radius:4px;font-size:11px}
 .timeline{list-style:none;margin:0;padding:0;max-width:880px}
-.tl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s5);position:relative;padding-bottom:var(--s7)}
+.tl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s5);position:relative;padding-bottom:var(--s6)}
 .tl::before{content:"";position:absolute;left:44px;top:28px;bottom:0;width:2px;background:rgba(18,18,18,.15)}
 .tl-end::before{display:none}
 .tl-time{position:relative}
@@ -79,12 +79,14 @@
 .tl-body figure{margin:var(--s4) 0 0}
 .tl-body img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--ink)}
 .tl-body figure{max-width:640px}
-.tl-body figcaption{margin-top:var(--s2);color:var(--muted)}
+.tl-body figcaption{margin-top:var(--s2);color:var(--muted);font-size:11px}
 .ask{margin:0;background:var(--white);border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:var(--s3) var(--s4);font-size:15px;line-height:1.5;max-width:44ch}
-.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);background:var(--white);border-radius:0 0 10px 10px}
-.log li{display:flex;justify-content:space-between;gap:var(--s4);padding:12px var(--s4);border-bottom:1px solid rgba(18,18,18,.12);font-size:12px}
+.tl-body .log{list-style:none;margin:var(--s4) 0 0;padding:0;border:2px solid var(--ink);background:var(--white);border-radius:10px;overflow:hidden;max-width:520px}
+.log li{display:flex;justify-content:space-between;gap:var(--s3);padding:10px var(--s3);border-bottom:1px solid rgba(18,18,18,.12);font-size:11px}
+.log li:last-child{border-bottom:0}
+.tl-end .small{margin-top:var(--s3)!important;max-width:44ch}
 .log b{font-weight:500;color:#1b6b3a;text-align:right}
-.tl-cta{margin-top:var(--s5);padding-left:calc(96px + var(--s5))}
+.tl-cta{margin-top:var(--s3);padding-left:calc(96px + var(--s5))}
 .for-who{margin-top:var(--s3)!important}
 @media (max-width:640px){
   .tl{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-left:var(--s5)}
@@ -207,7 +209,7 @@
           <div class="tl-body">
             <h3 class="h3">A amostra está pronta.</h3>
             <p class="muted">Estilo nórdico. Mantivemos a noite e a persiana fechada, como na foto real. Sem vistas inventadas.</p>
-            <figure><img src="img/quarto-1-amostra.jpg" alt="Amostra: o mesmo quarto arrumado, cama em carvalho com roupa de linho cinzenta, cómoda de madeira, de noite" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging · janela ✓ chão ✓ sancas ✓</figcaption></figure>
+            <figure><img src="img/quarto-1-amostra.jpg" alt="Amostra: o mesmo quarto arrumado, cama em carvalho com roupa de linho cinzenta, cómoda de madeira, de noite" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl">
@@ -222,7 +224,7 @@
           <div class="tl-body">
             <h3 class="h3">Revisão 1.</h3>
             <p class="muted">Luz de dia, linho em areia e terracota, cabeceira em palhinha e um espelho de pé. A persiana ficou como estava.</p>
-            <figure><img src="img/quarto-2-revisao1.jpg" alt="Revisão 1: quarto com luz de dia, cabeceira em palhinha, roupa de cama em areia e terracota e espelho de pé" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">REVISAO_01.JPG · Virtual Staging · janela ✓ chão ✓ sancas ✓</figcaption></figure>
+            <figure><img src="img/quarto-2-revisao1.jpg" alt="Revisão 1: quarto com luz de dia, cabeceira em palhinha, roupa de cama em areia e terracota e espelho de pé" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">REVISAO_01.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl">
@@ -237,7 +239,7 @@
           <div class="tl-body">
             <h3 class="h3">Revisão 2.</h3>
             <p class="muted">Um quadro original por cima da cama e um tapete de juta maior. O resto ficou igual.</p>
-            <figure><img src="img/quarto-3-revisao2.jpg" alt="Revisão 2: o mesmo quarto com um quadro abstrato em terracota por cima da cama e um tapete de juta maior" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">REVISAO_02.JPG · Virtual Staging · janela ✓ chão ✓ sancas ✓</figcaption></figure>
+            <figure><img src="img/quarto-3-revisao2.jpg" alt="Revisão 2: o mesmo quarto com um quadro abstrato em terracota por cima da cama e um tapete de juta maior" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">REVISAO_02.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl tl-end">
@@ -255,7 +257,7 @@
           </div>
         </li>
       </ol>
-      <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a amostra grátis da minha casa</a></div>
+      <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a minha amostra grátis</a></div>
     </div>
     </div>
   </section>
