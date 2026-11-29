@@ -23,6 +23,12 @@
 #linha{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:var(--y);pointer-events:none}
 .stamp{position:absolute;right:-16px;bottom:-22px;width:104px;height:104px;transform:rotate(-8deg)}
 .hero-title{font-size:clamp(44px, 5.4vw, 72px)}
+.hero-points{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hero-points li{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:7px 13px 7px 12px;font:500 14px/1 Inter, sans-serif;box-shadow:2px 2px 0 var(--ink)}
+.hero-points .hp-from{color:#6b6556;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(192,57,43,.7)}
+.hero-points .hp-arrow{font-weight:700}
+.hero-points strong{font-weight:700}
+
 .ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .ba-label{position:absolute;top:10px;font:600 12px/1 Inter, sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(18,18,18,.78);color:#fff;padding:6px 8px;border-radius:6px;pointer-events:none}
 .knob{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--ink)}
@@ -87,7 +93,7 @@
 .log li:last-child{border-bottom:0}
 .tl-end .small{margin-top:var(--s3)!important;max-width:44ch}
 .log b{font-weight:500;color:#1b6b3a;text-align:right}
-.tl-cta{margin-top:var(--s3);padding-left:calc(96px + var(--s5))}
+.tl-cta{margin-top:var(--s6);padding-left:calc(96px + var(--s5))}
 .for-who{margin-top:var(--s3)!important}
 @media (max-width:640px){
   .tl{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-left:var(--s5)}
@@ -161,6 +167,8 @@ body.ver-qa .qa{opacity:1}
   .hero-title{order:1;font-size:clamp(32px, 9vw, 44px)}
   .compare{order:2;margin:var(--s2) 0 var(--s2)}
   .hero .lead{order:3;font-size:16px}
+  .hero-points{order:3;gap:6px}
+  .hero-points li{font-size:13px;padding:6px 11px}
   .hero-cta{order:4;display:flex;margin-top:var(--s5)!important}
   .hero-cta .btn{flex:1 1 auto}
   .frame{padding:8px;box-shadow:4px 4px 0 var(--ink)}
@@ -186,6 +194,21 @@ body.ver-qa .qa{opacity:1}
   #precos .note-box{margin-top:var(--s5)}
   .price p:not(.amount):not(.per){text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;word-spacing:-.02em}
 }
+.amb{margin-top:var(--s8, 96px);max-width:760px}
+.amb-title{font-size:clamp(26px,3vw,38px)}
+.amb>*+*{margin-top:var(--s3)}
+.amb-frame{position:relative;aspect-ratio:4/3;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#e9e4d8;box-shadow:5px 5px 0 var(--ink);margin-top:var(--s5)!important}
+.amb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .9s ease,transform 1.4s ease}
+.amb-img.on{opacity:1;transform:none}
+.amb-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.15)}
+.amb-bar span{display:block;height:100%;width:0;background:var(--y)}
+.amb-bar.run span{width:100%;transition:width 4s linear}
+.amb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:var(--s4)!important}
+.amb-tab{font:700 14px/1.2 Inter,sans-serif;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s,transform .2s}
+.amb-tab small{font:500 10.5px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;opacity:.65}
+.amb-tab.on{background:var(--y);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+@media (max-width:640px){.amb{margin-top:var(--s7)}.amb-tab{font-size:13px;padding:9px 4px}.amb-tab small{font-size:9.5px}}
+@media (prefers-reduced-motion:reduce){.amb-img{transition:none;transform:none}.amb-bar{display:none}}
 </style>
 </head>
 <body>
@@ -202,7 +225,12 @@ body.ver-qa .qa{opacity:1}
     <div class="wrap">
       <div class="hero-copy">
         <h1 class="h1 hero-title">Fotos que vendem casas. Revistas à mão.</h1>
-        <p class="lead">Tiramos a tralha e pomos mobília nova nas fotos da casa que vendes ou arrendas. Uma pessoa revê cada imagem. Vê uma divisão grátis, em 1 minuto.</p>
+        <p class="lead">Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista. Quem procura casa <span style="white-space:nowrap">apaixona-se</span> antes de a visitar.</p>
+        <ul class="hero-points" aria-label="O que fazemos">
+          <li><span class="hp-from">Vazia</span><span class="hp-arrow" aria-hidden="true">→</span><strong>mobilada</strong></li>
+          <li><span class="hp-from">Com tralha</span><span class="hp-arrow" aria-hidden="true">→</span><strong>arrumada</strong></li>
+          <li><span class="hp-from">Escura</span><span class="hp-arrow" aria-hidden="true">→</span><strong>cheia de luz</strong></li>
+        </ul>
         <div class="hero-cta">
           <a class="btn btn-lg" href="enviar.html">Ver a amostra grátis</a>
           <span class="hand">Sem compromisso</span>
@@ -253,17 +281,16 @@ body.ver-qa .qa{opacity:1}
       <aside class="sec-label"><p class="eyebrow">02 — Um dia de uma casa</p></aside>
       <div class="sec-main">
       <div class="section-head">
-        <h2 class="h2">Do quarto real à foto final. Com duas revisões pelo meio.</h2>
-        <p class="lead muted">Um quarto em Alvalade, fotografado à noite com o telemóvel. Assim decorre um pedido, pedido de alterações incluído.</p>
+        <h2 class="h2">Do telemóvel ao anúncio. A amostra chega num minuto.</h2>
+        <p class="lead muted">Um quarto em Alvalade, fotografado à noite, com a cama por fazer. Foi isto que o cliente recebeu à primeira.</p>
         <label class="switch"><input type="checkbox" id="ver-qa"><span class="switch-ui" aria-hidden="true"></span><span class="mono">Ver como revemos</span></label>
-        <p class="tl-note"><span class="mono">Nota</span> O nosso trabalho em cada foto leva minutos. Quase todo o tempo deste exemplo é à espera das respostas do cliente. E as fotos da mesma casa são tratadas ao mesmo tempo: com 1 ou com 8 fotos, a casa é entregue no mesmo dia útil.</p>
       </div>
       <ol class="timeline">
         <li class="tl reveal" data-time="09:12">
           <div class="tl-time"><span class="mono">09:12</span></div>
           <div class="tl-body">
             <h3 class="h3">Recebemos a foto.</h3>
-            <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia. Luz amarela de candeeiro e lente grande-angular.</p>
+            <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia e uma lâmpada nua no teto.</p>
             <figure><div class="rv rv-static"><img src="img/quarto-0-original.jpg" alt="Quarto original: cama com colcha às riscas, roupa amontoada numa poltrona e cómoda cheia de objetos" loading="lazy" decoding="async" width="1400" height="1050"><div class="qa" aria-hidden="true"><span class="qa-box qa-ref" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela · referência</span></div></div><figcaption class="mono">QUARTO_ALVALADE.JPG · original</figcaption></figure>
           </div>
         </li>
@@ -272,43 +299,14 @@ body.ver-qa .qa{opacity:1}
           <div class="tl-body">
             <h3 class="h3">A amostra está pronta.</h3>
             <p class="muted">Estilo nórdico, pensado para a noite: luz quente em camadas, um pendente de palhinha no lugar da lâmpada nua, velas e uma manta de malha grossa. A persiana ficou fechada, como na foto real.</p>
-            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=3" alt="Amostra: o mesmo quarto arrumado, cama em carvalho com roupa de linho cinzenta, cómoda de madeira, de noite" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 70%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
-          </div>
-        </li>
-        <li class="tl reveal" data-time="10:40">
-          <div class="tl-time"><span class="mono">10:40</span></div>
-          <div class="tl-body">
-            <h3 class="h3">O cliente pede uma revisão.</h3>
-            <blockquote class="ask">“Pode ficar com luz de dia e tons mais quentes? Gostava de uma cabeceira em palhinha.”</blockquote>
-          </div>
-        </li>
-        <li class="tl reveal" data-time="11:05">
-          <div class="tl-time"><span class="mono">11:05</span></div>
-          <div class="tl-body">
-            <h3 class="h3">Revisão 1.</h3>
-            <p class="muted">Luz de dia, linho em areia e terracota, cabeceira em palhinha e um espelho de pé. A persiana ficou como estava.</p>
-            <figure><div class="rv"><img src="img/quarto-1-amostra.jpg?v=3" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-2-revisao1.jpg" alt="Revisão 1: quarto com luz de dia, cabeceira em palhinha, roupa de cama em areia e terracota e espelho de pé" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 74%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">REVISAO_01.JPG · Virtual Staging</figcaption></figure>
-          </div>
-        </li>
-        <li class="tl reveal" data-time="11:20">
-          <div class="tl-time"><span class="mono">11:20</span></div>
-          <div class="tl-body">
-            <h3 class="h3">Mais um pedido.</h3>
-            <blockquote class="ask">“Falta qualquer coisa na parede. E o tapete pode ser maior?”</blockquote>
-          </div>
-        </li>
-        <li class="tl reveal" data-time="11:48">
-          <div class="tl-time"><span class="mono">11:48</span></div>
-          <div class="tl-body">
-            <h3 class="h3">Revisão 2.</h3>
-            <p class="muted">Um quadro original por cima da cama e um tapete de juta maior. O resto ficou igual.</p>
-            <figure><div class="rv"><img src="img/quarto-2-revisao1.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-3-revisao2.jpg" alt="Revisão 2: o mesmo quarto com um quadro abstrato em terracota por cima da cama e um tapete de juta maior" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 81%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">REVISAO_02.JPG · Virtual Staging</figcaption></figure>
+            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=3" alt="Amostra: o mesmo quarto de noite, cama feita com manta de malha, candeeiros acesos, pendente de palhinha e velas na cómoda" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl tl-end reveal" data-time="14:30">
           <div class="tl-time"><span class="mono">14:30</span></div>
           <div class="tl-body">
-            <h3 class="h3">Verificada e entregue.</h3>
+            <h3 class="h3">A casa toda, verificada e entregue.</h3>
+            <p class="muted">As outras fotos da casa são tratadas ao mesmo tempo. Com 1 ou com 8, chegam no mesmo dia útil, todas revistas por uma pessoa.</p>
             <ul class="log mono">
               <li><span>Janela e persiana</span><b>no mesmo sítio ✓</b></li>
               <li><span>Paredes e sancas</span><b>sem alterações ✓</b></li>
@@ -316,10 +314,25 @@ body.ver-qa .qa{opacity:1}
               <li><span>Etiqueta</span><b>Virtual Staging ✓</b></li>
               <li><span>Revista por</span><b>uma pessoa da equipa ✓</b></li>
             </ul>
-            <p class="small muted">Duas revisões de gosto incluídas por foto. Erros nossos corrigimos sempre, sem custo. As horas são de exemplo.</p>
           </div>
         </li>
       </ol>
+
+      <div class="amb reveal" id="ambientes">
+        <h3 class="h2 amb-title">Uma divisão, vários ambientes.</h3>
+        <p class="lead muted">Escolhes o estilo que vende a tua casa. O quarto é o mesmo; muda a mobília, os tecidos e a luz.</p>
+        <div class="amb-frame">
+          <img class="amb-img on" src="img/quarto-1-amostra.jpg?v=3" alt="Nórdico de noite: cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
+          <img class="amb-img" src="img/quarto-estilo-lisboa.jpg" alt="Lisboa de dia: cabeceira em palhinha, linho branco, almofadas em azul azulejo e oliveira" loading="lazy" decoding="async" width="1400" height="1045">
+          <img class="amb-img" src="img/quarto-estilo-luxo.jpg" alt="Quiet luxury ao fim da tarde: cabeceira em bouclé, nogueira, candeeiros de alabastro e um quadro grande" loading="lazy" decoding="async" width="1400" height="1045">
+          <span class="amb-bar" aria-hidden="true"><span></span></span>
+        </div>
+        <div class="amb-tabs" role="tablist" aria-label="Estilos">
+          <button class="amb-tab on" role="tab" aria-selected="true">Nórdico<small>de noite</small></button>
+          <button class="amb-tab" role="tab" aria-selected="false">Lisboa<small>de dia</small></button>
+          <button class="amb-tab" role="tab" aria-selected="false">Quiet luxury<small>fim de tarde</small></button>
+        </div>
+      </div>
       <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a minha amostra grátis</a></div>
     </div>
     </div>
@@ -398,7 +411,7 @@ body.ver-qa .qa{opacity:1}
         <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
         <details><summary>E se a casa ainda estiver habitada?</summary><p>É o caso mais comum. Tiramos a desarrumação e os objetos pessoais e mobilamos de novo, no estilo que escolheres.</p></details>
         <details><summary>Quanto tempo demora?</summary><p>A amostra aparece em cerca de um minuto. Depois de confirmares, a casa toda segue verificada no mesmo dia útil.</p></details>
-        <details><summary>Posso pedir alterações?</summary><p>Sim. Erros nossos corrigimos sempre, sem custo. Mudanças de gosto, como outro sofá ou outra cor, incluem duas por foto.</p></details>
+        <details><summary>E se quiser mudar alguma coisa?</summary><p>Diz-nos o quê. Cada foto inclui dois ajustes de gosto, como outro estilo, outra cor ou outro sofá. Erros nossos corrigimos sempre, sem custo.</p></details>
         <details><summary>Com quem falo se houver um problema?</summary><p>Com a pessoa que tratou das tuas fotos. Sem tickets nem respostas automáticas.</p></details>
       </div>
     </div>
@@ -488,6 +501,26 @@ body.ver-qa .qa{opacity:1}
   const t = document.getElementById("ver-qa");
   t.addEventListener("change", () => document.body.classList.toggle("ver-qa", t.checked));
 }
+
+// Ambientes: troca de estilo com um toque, roda sozinho até o visitante escolher
+(() => {
+  const box = document.getElementById("ambientes"); if (!box) return;
+  const imgs = [...box.querySelectorAll(".amb-img")], tabs = [...box.querySelectorAll(".amb-tab")], bar = box.querySelector(".amb-bar");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, auto = !calmo;
+  const mostrar = (n) => {
+    i = n;
+    imgs.forEach((im, k) => im.classList.toggle("on", k === n));
+    tabs.forEach((t, k) => { t.classList.toggle("on", k === n); t.setAttribute("aria-selected", k === n); });
+  };
+  const ciclo = () => {
+    if (!auto) return;
+    bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+    timer = setTimeout(() => { mostrar((i + 1) % imgs.length); ciclo(); }, 4000);
+  };
+  tabs.forEach((t, k) => t.addEventListener("click", () => { auto = false; clearTimeout(timer); bar.classList.remove("run"); mostrar(k); }));
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { ciclo(); o.disconnect(); } }), { threshold: .5 }).observe(box);
+})();
 </script>
 </body>
 </html>
