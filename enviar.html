@@ -66,7 +66,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
     </div>
     <div class="hero">
       <h1>Envia as fotos da casa.</h1>
-      <p class="lead">Vês uma pré-visualização grátis em cerca de um minuto. Se gostares, a versão final, revista por uma pessoa foto a foto, segue no mesmo dia útil. <span class="hand">a primeira casa tem garantia total</span></p>
+      <p class="lead">Vês uma pré-visualização grátis em cerca de um minuto. Se gostares, a versão final, revista por uma pessoa foto a foto, segue no mesmo dia útil. <span class="hand">só pagas depois de veres a tua casa</span></p>
     </div>
   </div>
 </header>
@@ -189,7 +189,7 @@ footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
-        ? `Estamos a preparar as pré-visualizações (aparecem aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €, com garantia total: se não gostares do resultado final, devolvemos o valor). A versão final segue verificada no mesmo dia útil.`
+        ? `Estamos a preparar as pré-visualizações (aparecem aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €). Assim que estiver pago, a versão final segue verificada no mesmo dia útil. Se alguma foto final tiver um erro, refazemos sem custo.`
         : `Recebemos as fotos. Hoje já preparámos muitas pré-visualizações, por isso a tua segue por email, feita por nós, ainda hoje.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
