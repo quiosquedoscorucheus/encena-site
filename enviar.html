@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encena · Enviar fotos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Caveat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: próxima, confiante, de estúdio pequeno.
+   IDEA: um envelope de revisão — entregas as fotos, recebes-as com marcas de caneta vermelha.
+   PICTURE: a própria ferramenta (zona de largar fotos e depois a grelha de pré-visualizações).
+   COLOUR and TYPE: amarelo elétrico + tinta preta + vermelho de revisor; Archivo 900 + Inter + Caveat.
+   LAYOUT: uma coluna calma; cabeçalho amarelo; resultados em grelha. */
+:root{--y:#F6C343;--ink:#121212;--paper:#FFFDF6;--red:#C2381F;--line:#121212;--muted:#4a4a4a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--y);border-bottom:2px solid var(--line)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.logo{font:900 26px/1 Archivo,sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo span{font:700 20px Caveat,cursive;color:var(--red);margin-left:6px}
+.hero{padding:28px 0 36px}
+h1{font:900 clamp(36px,6vw,58px)/.95 Archivo,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;max-width:620px;margin:0}
+.hand{font:700 24px Caveat,cursive;color:var(--red)}
+main{padding:32px 0 64px}
+form{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,.drop:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.drop{border:2px dashed var(--line);border-radius:14px;background:#fff;padding:28px;text-align:center;cursor:pointer;display:grid;gap:8px;place-items:center}
+.drop.over{background:#FFF4D1}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:2px solid var(--line);display:block}
+.thumbs button{position:absolute;top:6px;right:6px;width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.note{font-size:14px;color:var(--muted);margin:0}
+.btn{font:600 17px Inter,sans-serif;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:16px 24px;min-height:52px;cursor:pointer;justify-self:start}
+.btn[disabled]{opacity:.55;cursor:progress}
+.err{background:#FDE7E3;border:2px solid var(--red);color:#7a1d0e;border-radius:10px;padding:12px 14px;font-weight:600}
+#resultado{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:22px;margin-top:20px}
+.card{border:2px solid var(--line);border-radius:14px;background:#fff;padding:14px;display:grid;gap:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.wm{position:relative;overflow:hidden;border-radius:8px}
+.wm::after{content:"PRÉ-VISUALIZAÇÃO · EM VERIFICAÇÃO   PRÉ-VISUALIZAÇÃO · EM VERIFICAÇÃO   PRÉ-VISUALIZAÇÃO · EM VERIFICAÇÃO";position:absolute;inset:-40%;display:flex;align-items:center;justify-content:center;transform:rotate(-25deg);color:rgba(255,255,255,.55);font:800 13px/2.6 Archivo,sans-serif;letter-spacing:.06em;white-space:pre-wrap;text-align:center;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.wait{aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(45deg,#f3eedf 0 12px,#fbf7ea 12px 24px);display:grid;place-items:center;font-size:14px;font-weight:600;text-align:center;padding:10px}
+@media(prefers-reduced-motion:no-preference){.wait{animation:slide 1.2s linear infinite;background-size:200% 200%}@keyframes slide{to{background-position:68px 0}}}
+.estado{font-size:14px;font-weight:600}
+.ok{color:#1b6b3a}.rev{color:#8a5a00}
+footer{border-top:2px solid var(--line);padding:20px 0;font-size:13px;color:var(--muted)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.btn{justify-self:stretch}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="./">ENCENA<span>feito à mão</span></a>
+      <span class="note" style="color:var(--ink)">Dúvidas? WhatsApp [O TEU NÚMERO]</span>
+    </div>
+    <div class="hero">
+      <h1>Envia as fotos da casa.</h1>
+      <p class="lead">Vês uma pré-visualização em cerca de um minuto. A versão final, revista por uma pessoa foto a foto, segue por email no mesmo dia útil. <span class="hand">a primeira casa é por nossa conta</span></p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="f" novalidate>
+    <div class="row">
+      <label>Nome<input id="nome" name="nome" autocomplete="name" required></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="row">
+      <label>Telemóvel (opcional)<input id="telefone" name="telefone" type="tel" autocomplete="tel"></label>
+      <label>Agência (opcional)<input id="agencia" name="agencia" autocomplete="organization"></label>
+    </div>
+    <label>Estilo
+      <select id="estilo" name="estilo">
+        <optgroup label="Base">
+          <option value="nordico">Nórdico — claro, calmo, madeira clara</option>
+          <option value="contemporaneo">Contemporâneo — linhas limpas, tons de pedra</option>
+          <option value="mid-century">Mid-century — madeiras quentes, terracota e azul</option>
+          <option value="lisboa">Lisboa — linho, carvalho, um toque de azulejo</option>
+        </optgroup>
+        <optgroup label="Premium · imóveis de valor alto">
+          <option value="luxo-quiet">Quiet luxury — travertino, bouclé, nogueira</option>
+          <option value="classico-lisboa">Clássico Lisboa — veludo, latão, peças de época</option>
+          <option value="costeiro">Costeiro — linho, juta, areia e azul suave</option>
+        </optgroup>
+      </select>
+    </label>
+    <div>
+      <label for="ficheiros" style="margin-bottom:6px">Fotos</label>
+      <div class="drop" id="drop">
+        <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple>
+        <strong>Arrasta as fotos para aqui ou clica para escolher</strong>
+        <span class="note">JPG, PNG, WEBP ou HEIC, até 20 MB cada. Na primeira casa tratamos até 3 fotos.</span>
+      </div>
+      <div class="thumbs" id="thumbs" style="margin-top:10px"></div>
+    </div>
+    <label>Notas para nós (opcional)<textarea id="notas" name="notas" placeholder="Ex.: o painel branco na parede é um radiador; o quarto vai ser de criança"></textarea></label>
+    <p class="note">Todas as imagens saem marcadas como “Virtual Staging”. Nunca alteramos janelas, paredes ou outros elementos fixos da casa. Se tivermos dúvidas sobre algum, perguntamos-te antes de entregar.</p>
+    <div id="erro" class="err" role="alert" hidden></div>
+    <button class="btn" id="enviar" type="submit">Enviar e ver a pré-visualização</button>
+  </form>
+
+  <section id="resultado" aria-live="polite">
+    <h2 style="font:900 32px/1 Archivo,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 6px">Recebido.</h2>
+    <p id="resumo" class="lead" style="font-size:17px"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Encena · Feito em Lisboa, para imóveis de todo o país · Todas as imagens são identificadas como Virtual Staging.</div></footer>
+
+<script>
+{
+  const API = "https://xquqgdrpincqehafuekz.supabase.co/functions/v1";
+  const MAX = 3;
+  const $ = (id) => document.getElementById(id);
+  let files = [];
+  const locals = new Map();
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function render() {
+    $("thumbs").innerHTML = files.map((f, i) =>
+      `<figure><img src="${locals.get(f)}" alt="Foto ${i + 1}"><button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button></figure>`).join("");
+  }
+  function add(list) {
+    for (const f of list) {
+      if (!/^image\/(jpeg|png|webp|heic)$/.test(f.type) && !/\.heic$/i.test(f.name)) continue;
+      if (files.length >= 8) break;
+      files.push(f);
+      locals.set(f, URL.createObjectURL(f));
+    }
+    if (files.length > MAX) showErr(`Na primeira casa tratamos as primeiras ${MAX} fotos. As restantes ficam para depois.`);
+    render();
+  }
+  function showErr(msg) { $("erro").textContent = msg; $("erro").hidden = !msg; }
+
+  const drop = $("drop");
+  drop.addEventListener("click", (e) => { if (e.target.tagName !== "INPUT") $("ficheiros").click(); });
+  $("ficheiros").addEventListener("change", (e) => { add(e.target.files); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
+  $("thumbs").addEventListener("click", (e) => {
+    const i = e.target.dataset?.i;
+    if (i === undefined) return;
+    files.splice(Number(i), 1);
+    render();
+    if (files.length <= MAX) showErr("");
+  });
+
+  async function post(path, body) {
+    const r = await fetch(`${API}/${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.erro || "Algo correu mal. Tenta outra vez.");
+    return data;
+  }
+
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showErr("");
+    const nome = $("nome").value.trim(), email = $("email").value.trim();
+    if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr("Indica o teu nome e um email válido.");
+    if (!files.length) return showErr("Escolhe pelo menos uma foto.");
+    const btn = $("enviar");
+    btn.disabled = true; btn.textContent = "A enviar as fotos…";
+    try {
+      const tipo = (f) => f.type || (/\.heic$/i.test(f.name) ? "image/heic" : "image/jpeg");
+      const p = await post("encena-pedido", {
+        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, notas: $("notas").value,
+        ficheiros: files.map((f) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size })),
+      });
+      const usados = files.slice(0, p.uploads.length);
+      await Promise.all(p.uploads.map(async (u, i) => {
+        const r = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(usados[i]), "x-upsert": "true" }, body: usados[i] });
+        if (!r.ok) throw new Error("Não foi possível carregar uma das fotos. Verifica a ligação e tenta outra vez.");
+      }));
+      $("f").style.display = "none";
+      $("resultado").style.display = "block";
+      $("resumo").textContent = p.gratis
+        ? `Estamos a preparar ${p.uploads.length} ${p.uploads.length === 1 ? "foto" : "fotos"}. As pré-visualizações aparecem aqui em cerca de um minuto. Podes fechar a página: a versão final segue para ${email}.`
+        : `Já tratámos a tua primeira casa grátis com este email. Recebemos as fotos e enviamos-te o orçamento hoje.`;
+      $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
+      if (p.gratis) {
+        await Promise.all(p.uploads.map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
+        poll(p.pedido_id, Date.now());
+      }
+    } catch (err) {
+      showErr(err.message);
+      btn.disabled = false; btn.textContent = "Enviar e ver a pré-visualização";
+    }
+  });
+
+  function card(id, i, local) {
+    return `<article class="card" id="c-${id}">
+      <div class="pair"><img src="${local}" alt="Original ${i + 1}"><div class="slot"><div class="wait">A preparar…</div></div></div>
+      <span class="estado">Foto ${i + 1} · a preparar</span></article>`;
+  }
+
+  const MSG = {
+    "a processar": "a preparar a pré-visualização…",
+    "pré-visualização pronta": "pré-visualização pronta · a versão final segue verificada",
+    "em revisão": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
+    "erro": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
+  };
+
+  async function poll(pedido, t0) {
+    let pend = 0;
+    try {
+      const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(pedido)}`);
+      const d = await r.json();
+      for (const f of d.fotos || []) {
+        const c = $("c-" + f.id);
+        if (!c) continue;
+        const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada";
+        if (!done) pend++;
+        c.querySelector(".estado").className = "estado " + (f.preview ? "ok" : done ? "rev" : "");
+        c.querySelector(".estado").textContent = `Foto ${f.ordem} · ${MSG[f.estado] || esc(f.estado)}`;
+        const slot = c.querySelector(".slot");
+        if (f.preview && !slot.dataset.ok) {
+          slot.dataset.ok = "1";
+          slot.innerHTML = `<div class="wm"><img src="${esc(f.preview)}" alt="Pré-visualização ${f.ordem}" oncontextmenu="return false" draggable="false"></div>`;
+        } else if (done && !f.preview) {
+          slot.innerHTML = `<div class="wait">Em revisão pela nossa equipa</div>`;
+        }
+      }
+    } catch { pend = 1; }
+    if (pend && Date.now() - t0 < 6 * 60 * 1000) setTimeout(() => poll(pedido, t0), 4000);
+  }
+}
+</script>
+</body>
+</html>
