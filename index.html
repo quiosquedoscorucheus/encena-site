@@ -91,9 +91,19 @@
   .tl-cta{padding-left:0}.tl-cta .btn{width:100%}
 }
 
+/* Grelha editorial: etiqueta da secção à esquerda, conteúdo à direita */
+.sec{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--s7);align-items:start}
+.sec-label{position:sticky;top:96px}
+.sec-label .eyebrow{padding-top:10px;border-top:2px solid var(--ink)}
+.sec-main>.section-head{margin-bottom:var(--s7)}
+.sec-main .split{gap:var(--s7)}
+
 @media (max-width:900px){
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
   .split{gap:var(--s7)}
+  .sec{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .sec-label{position:static}
+  .sec-label .eyebrow{border-top:0;padding-top:0}
   /* Telemóvel: título, frase, imagem e botão cabem no primeiro ecrã */
   .hero{padding-block:var(--s4) var(--s7)}
   .hero .wrap{gap:var(--s4)}
@@ -157,9 +167,10 @@
   </section>
 
   <section class="section" id="como">
-    <div class="wrap">
+    <div class="wrap sec">
+      <aside class="sec-label"><p class="eyebrow">01 — Como funciona</p></aside>
+      <div class="sec-main">
       <div class="section-head">
-        <p class="eyebrow">01 — Como funciona</p>
         <h2 class="h2">Três passos. Pagas só no último.</h2>
       </div>
       <ol class="steps">
@@ -168,13 +179,15 @@
         <li class="step"><h3 class="h3">Gostas, pagas, recebes</h3><p>Pagas a casa e recebes todas as fotos sem marca, verificadas uma a uma, no mesmo dia útil.</p></li>
       </ol>
     </div>
+    </div>
   </section>
 
 
   <section class="section soft" id="um-dia">
-    <div class="wrap">
+    <div class="wrap sec">
+      <aside class="sec-label"><p class="eyebrow">02 — Um dia de uma casa</p></aside>
+      <div class="sec-main">
       <div class="section-head">
-        <p class="eyebrow">02 — Um dia de uma casa</p>
         <h2 class="h2">Do quarto real à foto final. Com duas revisões pelo meio.</h2>
         <p class="lead muted">Um quarto em Alvalade, fotografado à noite com o telemóvel. Assim decorre um pedido, pedido de alterações incluído.</p>
       </div>
@@ -242,12 +255,14 @@
       </ol>
       <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a amostra grátis da minha casa</a></div>
     </div>
+    </div>
   </section>
 
   <section class="section" id="quem-somos">
-    <div class="wrap split">
+    <div class="wrap sec">
+      <aside class="sec-label"><p class="eyebrow">03 — Quem somos</p></aside>
+      <div class="sec-main split">
       <div class="stack-lg">
-        <p class="eyebrow">03 — Quem somos</p>
         <h2 class="h2">Um estúdio pequeno. De propósito.</h2>
         <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
         <p class="body">Quando tiveres uma dúvida, falas com quem tratou da tua casa. Não com um robô, nem com um centro de apoio.</p>
@@ -264,12 +279,14 @@
         <p class="small muted">Uma imagem que engana o comprador é um problema para ti e para nós. Por isso nenhuma sai daqui sem ser vista.</p>
       </div>
     </div>
+    </div>
   </section>
 
   <section class="section soft" id="precos">
-    <div class="wrap">
+    <div class="wrap sec">
+      <aside class="sec-label"><p class="eyebrow">04 — Preços</p></aside>
+      <div class="sec-main">
       <div class="section-head">
-        <p class="eyebrow">04 — Preços</p>
         <h2 class="h2">Preço por casa. Não por foto.</h2>
         <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
       </div>
@@ -278,30 +295,32 @@
           <h3 class="h3">1 casa</h3>
           <p class="amount">39 €</p>
           <p class="muted">Para vender ou arrendar a tua casa, ou experimentar num imóvel difícil.</p>
-          <a class="btn btn-ghost" href="enviar.html">Começar com a amostra</a>
+          <a class="btn btn-ghost" href="enviar.html">Começar</a>
         </article>
         <article class="price best">
           <span class="badge">O mais pedido</span>
           <h3 class="h3">5 casas</h3>
           <p class="amount">159 €</p>
           <p>31,80 € por casa. Para quem angaria todos os meses.</p>
-          <a class="btn" href="enviar.html">Começar com a amostra</a>
+          <a class="btn" href="enviar.html">Começar</a>
         </article>
         <article class="price">
           <h3 class="h3">10 casas</h3>
           <p class="amount">279 €</p>
           <p class="muted">27,90 € por casa. Para equipas e agências.</p>
-          <a class="btn btn-ghost" href="enviar.html">Começar com a amostra</a>
+          <a class="btn btn-ghost" href="enviar.html">Começar</a>
         </article>
       </div>
       <p class="note-box"><strong>Só pagas depois de ver.</strong> Mostramos-te primeiro uma divisão da tua casa mobilada, com marca de água. Se gostares, pagas e recebes a versão final verificada. Se alguma foto final tiver um erro nosso, refazemos sem custo até ficar certa.</p>
     </div>
+    </div>
   </section>
 
   <section class="section" id="perguntas">
-    <div class="wrap">
+    <div class="wrap sec">
+      <aside class="sec-label"><p class="eyebrow">05 — Perguntas</p></aside>
+      <div class="sec-main">
       <div class="section-head">
-        <p class="eyebrow">05 — Perguntas</p>
         <h2 class="h2">O que nos perguntam mais.</h2>
       </div>
       <div class="faq">
@@ -312,6 +331,7 @@
         <details><summary>Posso pedir alterações?</summary><p>Sim. Erros nossos corrigimos sempre, sem custo. Mudanças de gosto, como outro sofá ou outra cor, incluem duas por foto.</p></details>
         <details><summary>Com quem falo se houver um problema?</summary><p>Com a pessoa que tratou das tuas fotos. Sem tickets nem respostas automáticas.</p></details>
       </div>
+    </div>
     </div>
   </section>
 
