@@ -48,6 +48,7 @@
 .price .amount{font:900 52px/1 Archivo, sans-serif;letter-spacing:-.04em}
 .price .badge{align-self:flex-start;font:600 12px/1 Inter, sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--y);padding:6px 10px;border-radius:999px}
 .price .btn{margin-top:auto}
+.price .per{font-size:12px;letter-spacing:.02em;white-space:nowrap;opacity:.75;margin-top:-6px}
 .note-box{margin-top:var(--s7);border-left:4px solid var(--red);padding:var(--s2) 0 var(--s2) var(--s5);max-width:62ch;font-size:15px}
 
 /* Perguntas */
@@ -175,11 +176,15 @@ body.ver-qa .qa{opacity:1}
   .price .h3{font-size:14px}
   .price .amount{font-size:clamp(24px,7.5vw,30px)}
   .price p:not(.amount){font-size:11.5px;line-height:1.4}
+  .price .per{font-size:11px;margin-top:-4px;letter-spacing:0}
   .price .btn{min-height:40px;padding:8px 6px;font-size:13px;border-radius:9px}
   .price.best{box-shadow:4px 4px 0 var(--ink)}
   .prices .price.best.in,.prices .price.best:not(.tilt){transform:translateY(-8px)}
   .price .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9.5px;padding:5px 8px;white-space:nowrap}
   .price{position:relative}
+  #precos .section-head{margin-bottom:var(--s4)}
+  #precos .note-box{margin-top:var(--s5)}
+  .price p:not(.amount):not(.per){text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;word-spacing:-.02em}
 }
 </style>
 </head>
@@ -266,8 +271,8 @@ body.ver-qa .qa{opacity:1}
           <div class="tl-time"><span class="mono">09:13</span></div>
           <div class="tl-body">
             <h3 class="h3">A amostra está pronta.</h3>
-            <p class="muted">Estilo nórdico, com luz quente em camadas: candeeiros de cabeceira, um pendente no lugar da lâmpada nua e uma vela na cómoda. Mantivemos a noite e a persiana fechada, como na foto real.</p>
-            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=2" alt="Amostra: o mesmo quarto arrumado, cama em carvalho com roupa de linho cinzenta, cómoda de madeira, de noite" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 70%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
+            <p class="muted">Estilo nórdico, pensado para a noite: luz quente em camadas, um pendente de palhinha no lugar da lâmpada nua, velas e uma manta de malha grossa. A persiana ficou fechada, como na foto real.</p>
+            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=3" alt="Amostra: o mesmo quarto arrumado, cama em carvalho com roupa de linho cinzenta, cómoda de madeira, de noite" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 70%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl reveal" data-time="10:40">
@@ -282,7 +287,7 @@ body.ver-qa .qa{opacity:1}
           <div class="tl-body">
             <h3 class="h3">Revisão 1.</h3>
             <p class="muted">Luz de dia, linho em areia e terracota, cabeceira em palhinha e um espelho de pé. A persiana ficou como estava.</p>
-            <figure><div class="rv"><img src="img/quarto-1-amostra.jpg?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-2-revisao1.jpg" alt="Revisão 1: quarto com luz de dia, cabeceira em palhinha, roupa de cama em areia e terracota e espelho de pé" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 74%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">REVISAO_01.JPG · Virtual Staging</figcaption></figure>
+            <figure><div class="rv"><img src="img/quarto-1-amostra.jpg?v=3" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-2-revisao1.jpg" alt="Revisão 1: quarto com luz de dia, cabeceira em palhinha, roupa de cama em areia e terracota e espelho de pé" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓ 74%</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">REVISAO_01.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl reveal" data-time="11:20">
@@ -355,21 +360,24 @@ body.ver-qa .qa{opacity:1}
       <div class="prices">
         <article class="price tilt">
           <h3 class="h3">1 casa</h3>
-          <p class="amount">39 €</p>
+          <p class="amount">39&nbsp;€</p>
+          <p class="per">39&nbsp;€/casa</p>
           <p class="muted">Para a tua casa ou um imóvel difícil.</p>
           <a class="btn btn-ghost" href="enviar.html">Começar</a>
         </article>
         <article class="price best tilt">
           <span class="badge">Mais pedido</span>
           <h3 class="h3">5 casas</h3>
-          <p class="amount">159 €</p>
-          <p>31,80 € por casa. Para quem angaria todos os meses.</p>
+          <p class="amount">159&nbsp;€</p>
+          <p class="per">31,80&nbsp;€/casa</p>
+          <p>Para quem angaria todos os meses.</p>
           <a class="btn" href="enviar.html">Começar</a>
         </article>
         <article class="price tilt">
           <h3 class="h3">10 casas</h3>
-          <p class="amount">279 €</p>
-          <p class="muted">27,90 € por casa. Para equipas e agências.</p>
+          <p class="amount">279&nbsp;€</p>
+          <p class="per">27,90&nbsp;€/casa</p>
+          <p class="muted">Para equipas e agências.</p>
           <a class="btn btn-ghost" href="enviar.html">Começar</a>
         </article>
       </div>
