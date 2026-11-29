@@ -246,7 +246,7 @@ body.escondido .escudo{display:grid}
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
       if (p.gratis) {
-        await Promise.all(p.uploads.slice(0, MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
+        await Promise.all(p.uploads.slice(0, p.isento ? 8 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
         poll(p.pedido_id, Date.now());
       }
     } catch (err) {
