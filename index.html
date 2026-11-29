@@ -7,7 +7,7 @@
 <meta name="description" content="Virtual staging para consultores imobiliários: fotos arrumadas e mobiladas, revistas por uma pessoa e marcadas como Virtual Staging. Amostra grátis de uma divisão: só pagas depois de veres a tua casa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Caveat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
 /* Herói */
@@ -65,6 +65,31 @@
 .closing .wrap>*+*{margin-top:var(--s5)}
 .closing .lead{margin-inline:auto}
 
+/* Um dia de uma casa */
+.timeline{list-style:none;margin:0;padding:0;max-width:880px}
+.tl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s5);position:relative;padding-bottom:var(--s7)}
+.tl::before{content:"";position:absolute;left:44px;top:28px;bottom:0;width:2px;background:rgba(18,18,18,.15)}
+.tl-end::before{display:none}
+.tl-time{position:relative}
+.tl-time .mono{display:inline-block;background:var(--ink);color:var(--y);padding:6px 10px;border-radius:999px;font-size:13px;letter-spacing:.04em}
+.tl-body>*+*{margin-top:var(--s3)}
+.tl-body figure{margin:var(--s4) 0 0}
+.tl-body img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--ink)}
+.tl-body figure{max-width:640px}
+.tl-body figcaption{margin-top:var(--s2);color:var(--muted)}
+.ask{margin:0;background:var(--white);border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:var(--s4) var(--s5);font-size:18px;line-height:1.5;max-width:52ch}
+.log{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);background:var(--white);border-radius:0 0 10px 10px}
+.log li{display:flex;justify-content:space-between;gap:var(--s4);padding:12px var(--s4);border-bottom:1px solid rgba(18,18,18,.12);font-size:12px}
+.log b{font-weight:500;color:#1b6b3a;text-align:right}
+.tl-cta{margin-top:var(--s5);padding-left:calc(96px + var(--s5))}
+.for-who{margin-top:var(--s3)!important}
+@media (max-width:640px){
+  .tl{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-left:var(--s5)}
+  .tl::before{left:0;top:6px}
+  .tl-time .mono{margin-left:calc(-1 * var(--s5) - 1px)}
+  .tl-cta{padding-left:0}.tl-cta .btn{width:100%}
+}
+
 @media (max-width:900px){
   .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
   .split{gap:var(--s7)}
@@ -100,7 +125,8 @@
     <div class="wrap">
       <div class="hero-copy">
         <h1 class="h1 hero-title">Fotos que vendem casas. Revistas à mão.</h1>
-        <p class="lead">Tiramos a tralha e pomos mobília nova nas fotos dos teus imóveis. Uma pessoa revê cada imagem. Vê uma divisão da tua casa grátis, em 1 minuto.</p>
+        <p class="lead">Tiramos a tralha e pomos mobília nova nas fotos da casa que vendes ou arrendas. Uma pessoa revê cada imagem. Vê uma divisão grátis, em 1 minuto.</p>
+        <p class="mono muted for-who">Para consultores, agências e particulares</p>
         <div class="hero-cta">
           <a class="btn btn-lg" href="enviar.html">Ver a amostra grátis</a>
           <span class="hand">Só pagas se gostares</span>
@@ -132,7 +158,7 @@
   <section class="section" id="como">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Como funciona</p>
+        <p class="eyebrow">01 — Como funciona</p>
         <h2 class="h2">Três passos. Pagas só no último.</h2>
       </div>
       <ol class="steps">
@@ -143,13 +169,87 @@
     </div>
   </section>
 
-  <section class="section soft" id="quem-somos">
+
+  <section class="section soft" id="um-dia">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">02 — Um dia de uma casa</p>
+        <h2 class="h2">Do quarto real à foto final. Com duas revisões pelo meio.</h2>
+        <p class="lead muted">Um quarto em Alvalade, fotografado à noite com o telemóvel. Assim decorre um pedido, pedido de alterações incluído.</p>
+      </div>
+      <ol class="timeline">
+        <li class="tl">
+          <div class="tl-time"><span class="mono">09:12</span></div>
+          <div class="tl-body">
+            <h3 class="h3">Recebemos a foto.</h3>
+            <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia. Luz amarela de candeeiro e lente grande-angular.</p>
+            <figure><img src="img/quarto-0-original.jpg" alt="Quarto original: cama com colcha às riscas, roupa amontoada numa poltrona e cómoda cheia de objetos" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">QUARTO_ALVALADE.JPG · original</figcaption></figure>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl-time"><span class="mono">09:13</span></div>
+          <div class="tl-body">
+            <h3 class="h3">A amostra está pronta.</h3>
+            <p class="muted">Estilo nórdico. Mantivemos a noite e a persiana fechada, como na foto real. Sem vistas inventadas.</p>
+            <figure><img src="img/quarto-1-amostra.jpg" alt="Amostra: o mesmo quarto arrumado, cama em carvalho com roupa de linho cinzenta, cómoda de madeira, de noite" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging · janela ✓ chão ✓ sancas ✓</figcaption></figure>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl-time"><span class="mono">10:40</span></div>
+          <div class="tl-body">
+            <h3 class="h3">O cliente pede uma revisão.</h3>
+            <blockquote class="ask">“Pode ficar com luz de dia e tons mais quentes? Gostava de uma cabeceira em palhinha.”</blockquote>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl-time"><span class="mono">11:05</span></div>
+          <div class="tl-body">
+            <h3 class="h3">Revisão 1.</h3>
+            <p class="muted">Luz de dia, linho em areia e terracota, cabeceira em palhinha e um espelho de pé. A persiana ficou como estava.</p>
+            <figure><img src="img/quarto-2-revisao1.jpg" alt="Revisão 1: quarto com luz de dia, cabeceira em palhinha, roupa de cama em areia e terracota e espelho de pé" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">REVISAO_01.JPG · Virtual Staging · janela ✓ chão ✓ sancas ✓</figcaption></figure>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl-time"><span class="mono">11:20</span></div>
+          <div class="tl-body">
+            <h3 class="h3">Mais um pedido.</h3>
+            <blockquote class="ask">“Falta qualquer coisa na parede. E o tapete pode ser maior?”</blockquote>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl-time"><span class="mono">11:48</span></div>
+          <div class="tl-body">
+            <h3 class="h3">Revisão 2.</h3>
+            <p class="muted">Um quadro original por cima da cama e um tapete de juta maior. O resto ficou igual.</p>
+            <figure><img src="img/quarto-3-revisao2.jpg" alt="Revisão 2: o mesmo quarto com um quadro abstrato em terracota por cima da cama e um tapete de juta maior" loading="lazy" decoding="async" width="1400" height="1050"><figcaption class="mono">REVISAO_02.JPG · Virtual Staging · janela ✓ chão ✓ sancas ✓</figcaption></figure>
+          </div>
+        </li>
+        <li class="tl tl-end">
+          <div class="tl-time"><span class="mono">14:30</span></div>
+          <div class="tl-body">
+            <h3 class="h3">Verificada e entregue.</h3>
+            <ul class="log mono">
+              <li><span>Janela e persiana</span><b>no mesmo sítio ✓</b></li>
+              <li><span>Paredes e sancas</span><b>sem alterações ✓</b></li>
+              <li><span>Chão de tacos</span><b>original ✓</b></li>
+              <li><span>Etiqueta</span><b>Virtual Staging ✓</b></li>
+              <li><span>Revista por</span><b>uma pessoa da equipa ✓</b></li>
+            </ul>
+            <p class="small muted">Duas revisões de gosto incluídas por foto. Erros nossos corrigimos sempre, sem custo. Horas de exemplo.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a amostra grátis da minha casa</a></div>
+    </div>
+  </section>
+
+  <section class="section" id="quem-somos">
     <div class="wrap split">
       <div class="stack-lg">
-        <p class="eyebrow">Quem somos</p>
+        <p class="eyebrow">03 — Quem somos</p>
         <h2 class="h2">Um estúdio pequeno. De propósito.</h2>
-        <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender.</p>
-        <p class="body">Quando tiveres uma dúvida, falas com quem tratou do teu imóvel. Não com um robô, nem com um centro de apoio.</p>
+        <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
+        <p class="body">Quando tiveres uma dúvida, falas com quem tratou da tua casa. Não com um robô, nem com um centro de apoio.</p>
       </div>
       <div class="stack-lg">
         <h3 class="h3">O que verificamos em todas as fotos</h3>
@@ -165,18 +265,18 @@
     </div>
   </section>
 
-  <section class="section" id="precos">
+  <section class="section soft" id="precos">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Preços</p>
+        <p class="eyebrow">04 — Preços</p>
         <h2 class="h2">Preço por casa. Não por foto.</h2>
-        <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses, para usares quando tiveres imóveis. Preços sem IVA.</p>
+        <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
       </div>
       <div class="prices">
         <article class="price">
           <h3 class="h3">1 casa</h3>
           <p class="amount">39 €</p>
-          <p class="muted">Para experimentar num imóvel difícil.</p>
+          <p class="muted">Para vender ou arrendar a tua casa, ou experimentar num imóvel difícil.</p>
           <a class="btn btn-ghost" href="enviar.html">Começar com a amostra</a>
         </article>
         <article class="price best">
@@ -197,14 +297,15 @@
     </div>
   </section>
 
-  <section class="section soft" id="perguntas">
+  <section class="section" id="perguntas">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Perguntas</p>
+        <p class="eyebrow">05 — Perguntas</p>
         <h2 class="h2">O que nos perguntam mais.</h2>
       </div>
       <div class="faq">
         <details><summary>Posso pôr estas fotos no Idealista ou no Imovirtual?</summary><p>Sim, desde que fique claro que são Virtual Staging e não escondam defeitos. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura. Se tivermos dúvidas sobre o que é fixo na casa, perguntamos-te antes de entregar.</p></details>
+        <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
         <details><summary>E se a casa ainda estiver habitada?</summary><p>É o caso mais comum. Tiramos a desarrumação e os objetos pessoais e mobilamos de novo, no estilo que escolheres.</p></details>
         <details><summary>Quanto tempo demora?</summary><p>A amostra aparece em cerca de um minuto. Depois do pagamento, a casa toda segue verificada no mesmo dia útil.</p></details>
         <details><summary>Posso pedir alterações?</summary><p>Sim. Erros nossos corrigimos sempre, sem custo. Mudanças de gosto, como outro sofá ou outra cor, incluem duas por foto.</p></details>
