@@ -73,6 +73,17 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:3px solid var
 body.escondido .escudo{display:grid}
 @media print{#resultado,.lb{display:none!important}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.submit .btn{width:100%}}
+.dicas{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13px;color:#57524a}
+.dicas li{position:relative;padding-left:16px;line-height:1.4}
+.dicas li::before{content:"✓";position:absolute;left:0;color:#2f6b3a;font-weight:700}
+.dicas b{color:var(--ink,#111);font-weight:600}
+@media (max-width:560px){.dicas{grid-template-columns:1fr}}
+.ref{display:grid;gap:8px;margin-bottom:18px}
+.ref-t{font-weight:600;font-size:15px}
+.ref-drop{display:flex;align-items:center;gap:14px;border:2px dashed #c9c2b2;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fffdf7;font-weight:400;font-size:13.5px;color:#57524a;line-height:1.45}
+.ref-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ref-drop img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}
+.ref-x{justify-self:start;background:none;border:0;padding:0;font:600 13px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer;color:#57524a}
 </style>
 </head>
 <body>
@@ -102,6 +113,12 @@ body.escondido .escudo{display:grid}
       </div>
       <div class="thumbs" id="thumbs"></div>
       <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar.</p>
+      <ul class="dicas" aria-label="Dicas para a foto">
+        <li><b>Lente normal (1×)</b>, não a grande-angular 0,5×</li>
+        <li><b>Do canto da divisão</b>, à altura do peito</li>
+        <li><b>De dia</b>, com janelas e estores abertos</li>
+        <li><b>Na horizontal</b>, com o telemóvel direito</li>
+      </ul>
     </fieldset>
 
     <fieldset>
@@ -109,7 +126,7 @@ body.escondido .escudo{display:grid}
       <label>Como queres a casa
         <select id="estilo" name="estilo">
           <optgroup label="Base">
-            <option value="nordico">Nórdico — claro, calmo, madeira clara</option>
+            <option value="nordico">Nórdico — madeira cor de mel, linho, luz de fim de tarde</option>
             <option value="contemporaneo">Contemporâneo — linhas limpas, tons de pedra</option>
             <option value="mid-century">Mid-century — madeiras quentes, terracota e azul</option>
             <option value="lisboa">Lisboa — linho, carvalho, um toque de azulejo</option>
@@ -121,6 +138,11 @@ body.escondido .escudo{display:grid}
           </optgroup>
         </select>
       </label>
+      <div class="ref">
+        <span class="ref-t">Uma imagem de um ambiente de que gostas <span class="opt">(opcional)</span></span>
+        <label class="ref-drop" id="ref-drop"><input id="ref" type="file" accept="image/jpeg,image/png,image/webp,image/heic" aria-label="Escolher imagem de referência"><img id="ref-img" alt="" hidden><span id="ref-txt">Do Pinterest, do Instagram, de uma revista… Usamos a luz, as cores e o tipo de móveis. A tua casa fica igual.</span></label>
+        <button type="button" class="ref-x" id="ref-x" hidden>Remover imagem</button>
+      </div>
       <label><span>Notas para nós <span class="opt">(opcional)</span></span><textarea id="notas" name="notas" placeholder="Ex.: o painel branco na parede é um radiador; o quarto vai ser de criança"></textarea></label>
     </fieldset>
 
@@ -212,6 +234,31 @@ body.escondido .escudo{display:grid}
     render();
   });
 
+  // Imagem de referência (opcional): só inspira luz, cores e móveis; a divisão do cliente nunca muda.
+  let refFile = null;
+  $("ref").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    refFile = f; $("ref-img").src = URL.createObjectURL(f); $("ref-img").hidden = false;
+    $("ref-txt").textContent = "Vamos inspirar-nos nesta imagem para a luz, as cores e os móveis."; $("ref-x").hidden = false;
+  });
+  $("ref-x").addEventListener("click", () => {
+    refFile = null; $("ref").value = ""; $("ref-img").hidden = true; $("ref-x").hidden = true;
+    $("ref-txt").textContent = "Do Pinterest, do Instagram, de uma revista… Usamos a luz, as cores e o tipo de móveis. A tua casa fica igual.";
+  });
+  // Fotos muito grandes são reduzidas a 2560 px no telemóvel antes de enviar: sobe mais depressa e não perde qualidade no resultado.
+  async function preparar(f) {
+    try {
+      const bmp = await createImageBitmap(f);
+      const lado = Math.max(bmp.width, bmp.height);
+      if (lado <= 2560 && f.size < 4 * 1024 * 1024 && f.type === "image/jpeg") return f;
+      const k = Math.min(1, 2560 / lado), c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+      return blob ? new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
+    } catch { return f; } // formato que o navegador não abre (ex.: HEIC fora do Safari): segue como está
+  }
+
   async function post(path, body) {
     const r = await fetch(`${API}/${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = await r.json().catch(() => ({}));
@@ -229,22 +276,25 @@ body.escondido .escudo{display:grid}
     btn.disabled = true; btn.textContent = "A enviar as fotos…";
     try {
       const tipo = (f) => f.type || (/\.heic$/i.test(f.name) ? "image/heic" : "image/jpeg");
+      const prontas = await Promise.all(files.map(preparar));
+      const ref = refFile ? await preparar(refFile) : null;
       const p = await post("encena-pedido", {
         nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, notas: $("notas").value,
-        ficheiros: files.map((f) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size })),
+        ficheiros: prontas.map((f) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size })),
+        referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
       });
-      const usados = files.slice(0, p.uploads.length);
-      await Promise.all(p.uploads.map(async (u, i) => {
+      const usados = prontas.slice(0, p.uploads.length);
+      await Promise.all([...p.uploads.map(async (u, i) => {
         const r = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(usados[i]), "x-upsert": "true" }, body: usados[i] });
         if (!r.ok) throw new Error("Não foi possível carregar uma das fotos. Verifica a ligação e tenta outra vez.");
-      }));
+      }), ...(ref && p.ref_upload ? [fetch(p.ref_upload.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(ref), "x-upsert": "true" }, body: ref }).catch(() => null)] : [])]);
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
         ? `Estamos a preparar a tua amostra grátis (aparece aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €). Assim que estiver pago, a versão final segue verificada no mesmo dia útil. Se alguma foto final tiver um erro, refazemos sem custo.`
         : `Recebemos as fotos. Hoje já preparámos muitas amostras, por isso a tua segue por email, feita por nós, até ao fim do próximo dia útil.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
-      $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(usados[i]))).join("");
+      $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(files[i]))).join("");
       if (p.gratis) {
         await Promise.all(p.uploads.slice(0, p.isento ? 8 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
         poll(p.pedido_id, Date.now());
