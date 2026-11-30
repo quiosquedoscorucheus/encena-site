@@ -84,6 +84,9 @@ body.escondido .escudo{display:grid}
 .ref-drop input{position:absolute;width:1px;height:1px;opacity:0}
 .ref-drop img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}
 .ref-x{justify-self:start;background:none;border:0;padding:0;font:600 13px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer;color:#57524a}
+.thumbs figure{position:relative}
+.thumbs figcaption{bottom:auto;top:6px}
+.thumbs .uso{display:block;width:100%;margin-top:6px;font:500 12px/1.2 Inter,sans-serif;padding:5px 6px;border:1.5px solid #c9c2b2;border-radius:8px;background:#fff;color:#111}
 </style>
 </head>
 <body>
@@ -112,7 +115,7 @@ body.escondido .escudo{display:grid}
         <span class="note">Até 8 fotos por casa · JPG, PNG, WEBP ou HEIC até 20 MB</span>
       </div>
       <div class="thumbs" id="thumbs"></div>
-      <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar.</p>
+      <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar. Por baixo de cada foto escolhes como a queres mostrar: um escritório pode virar quarto.</p>
       <ul class="dicas" aria-label="Dicas para a foto">
         <li><b>Lente normal (1×)</b>, não a grande-angular 0,5×</li>
         <li><b>Do canto da divisão</b>, à altura do peito</li>
@@ -203,9 +206,13 @@ body.escondido .escudo{display:grid}
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  // Como mostrar cada divisão (ex.: um escritório como quarto). "auto" = como está na foto.
+  const usos = new Map();
+  const USOS = [["auto", "Como está"], ["quarto", "Quarto"], ["sala", "Sala"], ["escritorio", "Escritório"], ["sala-de-jantar", "Sala de jantar"], ["cozinha", "Cozinha"], ["casa-de-banho", "Casa de banho"]];
   function render() {
     $("thumbs").innerHTML = files.map((f, i) =>
-      `<figure${i === 0 ? ' class="amostra"' : ""}><img src="${locals.get(f)}" alt="Foto ${i + 1}" data-a="${i}">${i === 0 ? "<figcaption>Amostra grátis</figcaption>" : ""}<button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button></figure>`).join("");
+      `<figure${i === 0 ? ' class="amostra"' : ""}><img src="${locals.get(f)}" alt="Foto ${i + 1}" data-a="${i}">${i === 0 ? "<figcaption>Amostra grátis</figcaption>" : ""}<button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button>` +
+      `<select class="uso" data-u="${i}" aria-label="Mostrar a foto ${i + 1} como">${USOS.map(([v, t]) => `<option value="${v}"${(usos.get(f) ?? "auto") === v ? " selected" : ""}>${t}</option>`).join("")}</select></figure>`).join("");
     $("dica-amostra").hidden = files.length < 2;
   }
   function add(list) {
@@ -225,7 +232,9 @@ body.escondido .escudo{display:grid}
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
   ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
+  $("thumbs").addEventListener("change", (e) => { const u = e.target.dataset?.u; if (u !== undefined) usos.set(files[Number(u)], e.target.value); });
   $("thumbs").addEventListener("click", (e) => {
+    if (e.target.tagName === "SELECT") return;
     const a = e.target.dataset?.a;
     if (a !== undefined) { files.unshift(...files.splice(Number(a), 1)); render(); return; } // a amostra fica sempre em 1.º
     const i = e.target.dataset?.i;
@@ -280,7 +289,7 @@ body.escondido .escudo{display:grid}
       const ref = refFile ? await preparar(refFile) : null;
       const p = await post("encena-pedido", {
         nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, notas: $("notas").value,
-        ficheiros: prontas.map((f) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size })),
+        ficheiros: prontas.map((f, i) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size, uso: usos.get(files[i]) ?? "auto" })),
         referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
       });
       const usados = prontas.slice(0, p.uploads.length);
