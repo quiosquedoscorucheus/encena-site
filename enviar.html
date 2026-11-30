@@ -46,7 +46,9 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:3px solid var
 #resultado>*+*{margin-top:var(--s4)}
 #resultado .h2{font-size:clamp(32px, 4vw, 44px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--s5);margin-top:var(--s6)!important}
-.card{border:2px solid var(--ink);border-radius:var(--radius);background:var(--white);padding:var(--s4);display:grid;gap:var(--s3)}
+.card{display:grid;gap:10px}
+.card .stage{box-shadow:0 10px 30px rgba(17,17,17,.14)}
+.card .estado{font-size:13px;color:var(--muted,#57524a);padding:0 2px}
 .wait{aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(45deg,#f3eedf 0 12px,#fbf7ea 12px 24px);display:grid;place-items:center;font-size:14px;font-weight:600;text-align:center;padding:var(--s3)}
 @media(prefers-reduced-motion:no-preference){.wait{animation:slide 1.2s linear infinite;background-size:200% 200%}@keyframes slide{to{background-position:68px 0}}}
 .estado{font-size:14px;font-weight:600}
