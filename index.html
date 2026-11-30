@@ -203,11 +203,11 @@ body.ver-qa .qa{opacity:1}
 .amb-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.15)}
 .amb-bar span{display:block;height:100%;width:0;background:var(--y)}
 .amb-bar.run span{width:100%;transition:width 4s linear}
-.amb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:var(--s4)!important}
+.amb-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:var(--s4)!important}
 .amb-tab{font:700 14px/1.2 Inter,sans-serif;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s,transform .2s}
 .amb-tab small{font:500 10.5px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;opacity:.65}
 .amb-tab.on{background:var(--y);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
-@media (max-width:640px){.amb{margin-top:var(--s7)}.amb-tab{font-size:13px;padding:9px 4px}.amb-tab small{font-size:9.5px}}
+@media (max-width:640px){.amb{margin-top:var(--s7)}.amb-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.amb-tab{font-size:13px;padding:9px 4px}.amb-tab small{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){.amb-img{transition:none;transform:none}.amb-bar{display:none}}
 </style>
 </head>
@@ -298,8 +298,8 @@ body.ver-qa .qa{opacity:1}
           <div class="tl-time"><span class="mono">09:13</span></div>
           <div class="tl-body">
             <h3 class="h3">A amostra está pronta.</h3>
-            <p class="muted">Estilo nórdico, pensado para a noite: luz quente em camadas, um pendente de palhinha no lugar da lâmpada nua, velas e uma manta de malha grossa. A persiana ficou fechada, como na foto real.</p>
-            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=3" alt="Amostra: o mesmo quarto de noite, cama feita com manta de malha, candeeiros acesos, pendente de palhinha e velas na cómoda" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
+            <p class="muted">Estilo nórdico, pensado para a noite: luz quente em camadas, um pendente de palhinha no lugar da lâmpada nua, velas, uma manta de malha grossa e os cortinados corridos para a noite.</p>
+            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=4" alt="Amostra: o mesmo quarto de noite, cortinados corridos, cama feita com manta de malha, candeeiros acesos, pendente de palhinha e velas na cómoda" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
           </div>
         </li>
         <li class="tl tl-end reveal" data-time="14:30">
@@ -320,17 +320,19 @@ body.ver-qa .qa{opacity:1}
 
       <div class="amb reveal" id="ambientes">
         <h3 class="h2 amb-title">Uma divisão, vários ambientes.</h3>
-        <p class="lead muted">Escolhes o estilo que vende a tua casa. O quarto é o mesmo; muda a mobília, os tecidos e a luz.</p>
+        <p class="lead muted">Escolhes o estilo que vende a tua casa. Mesmo quarto, mesma janela, mesmo chão. Muda tudo o resto.</p>
         <div class="amb-frame">
-          <img class="amb-img on" src="img/quarto-1-amostra.jpg?v=3" alt="Nórdico de noite: cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
+          <img class="amb-img on" src="img/quarto-1-amostra.jpg?v=4" alt="Nórdico de noite: cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
           <img class="amb-img" src="img/quarto-estilo-lisboa.jpg" alt="Lisboa de dia: cabeceira em palhinha, linho branco, almofadas em azul azulejo e oliveira" loading="lazy" decoding="async" width="1400" height="1045">
-          <img class="amb-img" src="img/quarto-estilo-luxo.jpg" alt="Quiet luxury ao fim da tarde: cabeceira em bouclé, nogueira, candeeiros de alabastro e um quadro grande" loading="lazy" decoding="async" width="1400" height="1045">
+          <img class="amb-img" src="img/quarto-estilo-midcentury.jpg" alt="Mid-century de dia: cama em nogueira, roupa de cama mostarda e azul, cadeirão de pele, gira-discos e espelho redondo" loading="lazy" decoding="async" width="1400" height="1045">
+          <img class="amb-img" src="img/quarto-estilo-classico.jpg" alt="Clássico de noite: cabeceira em veludo azul-tinta, cortinados de veludo corridos, candeeiros em latão, tapete antigo e uma pintura em moldura dourada" loading="lazy" decoding="async" width="1400" height="1045">
           <span class="amb-bar" aria-hidden="true"><span></span></span>
         </div>
         <div class="amb-tabs" role="tablist" aria-label="Estilos">
           <button class="amb-tab on" role="tab" aria-selected="true">Nórdico<small>de noite</small></button>
           <button class="amb-tab" role="tab" aria-selected="false">Lisboa<small>de dia</small></button>
-          <button class="amb-tab" role="tab" aria-selected="false">Quiet luxury<small>fim de tarde</small></button>
+          <button class="amb-tab" role="tab" aria-selected="false">Mid-century<small>de dia</small></button>
+          <button class="amb-tab" role="tab" aria-selected="false">Clássico<small>de noite</small></button>
         </div>
       </div>
       <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a minha amostra grátis</a></div>
