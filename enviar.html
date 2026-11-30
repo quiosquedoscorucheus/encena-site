@@ -73,12 +73,7 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:3px solid var
 body.escondido .escudo{display:grid}
 @media print{#resultado,.lb{display:none!important}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.submit .btn{width:100%}}
-.dicas{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13px;color:#57524a}
-.dicas li{position:relative;padding-left:16px;line-height:1.4}
-.dicas li::before{content:"✓";position:absolute;left:0;color:#2f6b3a;font-weight:700}
-.dicas b{color:var(--ink,#111);font-weight:600}
-@media (max-width:560px){.dicas{grid-template-columns:1fr}}
-.ref{display:grid;gap:8px;margin-bottom:18px}
+@media (max-width:560px){.ref{display:grid;gap:8px;margin-bottom:18px}
 .ref-t{font-weight:600;font-size:15px}
 .ref-drop{display:flex;align-items:center;gap:14px;border:2px dashed #c9c2b2;border-radius:12px;padding:12px 14px;cursor:pointer;background:#fffdf7;font-weight:400;font-size:13.5px;color:#57524a;line-height:1.45}
 .ref-drop input{position:absolute;width:1px;height:1px;opacity:0}
@@ -116,12 +111,6 @@ body.escondido .escudo{display:grid}
       </div>
       <div class="thumbs" id="thumbs"></div>
       <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar. Por baixo de cada foto escolhes como a queres mostrar: um escritório pode virar quarto.</p>
-      <ul class="dicas" aria-label="Dicas para a foto">
-        <li><b>Lente normal (1×)</b>, não a grande-angular 0,5×</li>
-        <li><b>Do canto da divisão</b>, à altura do peito</li>
-        <li><b>De dia</b>, com janelas e estores abertos</li>
-        <li><b>Na horizontal</b>, com o telemóvel direito</li>
-      </ul>
     </fieldset>
 
     <fieldset>
