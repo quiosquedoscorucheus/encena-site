@@ -208,11 +208,13 @@ body.escondido .escudo{display:grid}
 
   // Como mostrar cada divisão (ex.: um escritório como quarto). "auto" = como está na foto.
   const usos = new Map();
+  const sugeridos = new Map();   // o que o sistema sugere para cada foto
+  const escolhidos = new Set();  // fotos em que o cliente mudou a divisão à mão (a sugestão já não mexe)
   const USOS = [["auto", "Como está"], ["quarto", "Quarto"], ["sala", "Sala"], ["escritorio", "Escritório"], ["sala-de-jantar", "Sala de jantar"], ["cozinha", "Cozinha"], ["casa-de-banho", "Casa de banho"]];
   function render() {
     $("thumbs").innerHTML = files.map((f, i) =>
       `<figure${i === 0 ? ' class="amostra"' : ""}><img src="${locals.get(f)}" alt="Foto ${i + 1}" data-a="${i}">${i === 0 ? "<figcaption>Amostra grátis</figcaption>" : ""}<button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button>` +
-      `<select class="uso" data-u="${i}" aria-label="Mostrar a foto ${i + 1} como">${USOS.map(([v, t]) => `<option value="${v}"${(usos.get(f) ?? "auto") === v ? " selected" : ""}>${t}</option>`).join("")}</select></figure>`).join("");
+      `<select class="uso" data-u="${i}" aria-label="Mostrar a foto ${i + 1} como">${USOS.map(([v, t]) => `<option value="${v}"${(usos.get(f) ?? "auto") === v ? " selected" : ""}>${t}${sugeridos.get(f) === v ? " (sugerido)" : ""}</option>`).join("")}</select></figure>`).join("");
     $("dica-amostra").hidden = files.length < 2;
   }
   function add(list) {
@@ -221,8 +223,25 @@ body.escondido .escudo{display:grid}
       if (files.length >= 8) break;
       files.push(f);
       locals.set(f, URL.createObjectURL(f));
+      sugerir(f);
     }
     render();
+  }
+  // Sugere a divisão de cada foto (uma leitura rápida de uma versão pequena). O cliente pode sempre mudar.
+  async function sugerir(f) {
+    try {
+      const bmp = await createImageBitmap(f);
+      const k = Math.min(1, 512 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const imagem = c.toDataURL("image/jpeg", 0.8).split(",")[1];
+      const r = await fetch(`${API}/encena-sugerir`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imagem }) });
+      const { uso } = await r.json();
+      if (!uso || uso === "outro" || !files.includes(f)) return;
+      sugeridos.set(f, uso);
+      if (!escolhidos.has(f)) usos.set(f, uso);
+      render();
+    } catch { /* sem sugestão: fica "Como está" */ }
   }
   function showErr(msg) { $("erro").textContent = msg; $("erro").hidden = !msg; }
 
@@ -232,7 +251,7 @@ body.escondido .escudo{display:grid}
   ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
   ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
   drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
-  $("thumbs").addEventListener("change", (e) => { const u = e.target.dataset?.u; if (u !== undefined) usos.set(files[Number(u)], e.target.value); });
+  $("thumbs").addEventListener("change", (e) => { const u = e.target.dataset?.u; if (u !== undefined) { usos.set(files[Number(u)], e.target.value); escolhidos.add(files[Number(u)]); } });
   $("thumbs").addEventListener("click", (e) => {
     if (e.target.tagName === "SELECT") return;
     const a = e.target.dataset?.a;
