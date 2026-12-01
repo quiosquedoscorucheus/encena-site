@@ -51,7 +51,6 @@ T = [
 ('[["auto", "Como está"], ["quarto", "Quarto"], ["sala", "Sala"], ["escritorio", "Escritório"], ["sala-de-jantar", "Sala de jantar"], ["cozinha", "Cozinha"], ["casa-de-banho", "Casa de banho"]]',
  '[["auto", "As it is"], ["quarto", "Bedroom"], ["sala", "Living room"], ["escritorio", "Study"], ["sala-de-jantar", "Dining room"], ["cozinha", "Kitchen"], ["casa-de-banho", "Bathroom"]]'),
 ('"Vamos inspirar-nos nesta imagem para a luz, as cores e os móveis."','"We\'ll take the light, colours and furniture from this image."'),
-('"Algo correu mal. Tenta outra vez."','"Something went wrong. Please try again."'),
 ('"Indica o teu nome e um email válido."','"Please enter your name and a valid email."'),
 ('"Escolhe pelo menos uma foto."','"Choose at least one photo."'),
 ('"A enviar as fotos…"','"Sending your photos…"'),
@@ -77,6 +76,7 @@ T = [
 ('"Segue na versão final, depois do pagamento."','"Comes with the final set, after payment."'),
 ('"Está com a nossa equipa: enviamos-ta verificada no mesmo dia útil."','"It\'s with our team: we\'ll send it checked the same working day."'),
 ('"O teu pedido. Guarda este link para voltar a ver as pré-visualizações."','"Your order. Save this link to see your previews again."'),
+('throw new Error(data.erro || "Algo correu mal. Tenta outra vez.")','throw new Error(data.erro_en || data.erro || "Something went wrong. Please try again.")'),
 ]
 falta = [a[:60] for a, b in T if a not in en]
 assert not falta, falta
