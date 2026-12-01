@@ -3,6 +3,14 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 en = (R / "enviar.html").read_text()
 T = [
+('<strong>Para um resultado perfeito:</strong> foto na horizontal, à altura do peito, a partir de um canto · lente 1×, não a 0,5× · de dia, com os estores abertos.',
+ '<strong>For a perfect result:</strong> landscape, at chest height, from a corner · 1× lens, not 0.5× · in daylight, with the blinds open.'),
+('`Foto ${i + 1}: ${a.join(", ")}.`','`Photo ${i + 1}: ${a.join(", ")}.`'),
+('" Com uma foto na horizontal, de dia e com a lente 1×, o resultado fica muito melhor. Se puderes, tira outra; se não, enviamos na mesma."','" A landscape photo, taken in daylight with the 1× lens, gives a much better result. If you can, take another; if not, we\'ll send it anyway."'),
+('" <strong>Para a amostra grátis, escolhe de preferência uma foto sem aviso.</strong>"','" <strong>For the free sample, pick a photo without a warning if you can.</strong>"'),
+('av.push("tirada ao alto")','av.push("taken in portrait")'),
+('av.push("muito escura")','av.push("very dark")'),
+('["tirada com a lente 0,5×", ...av]','["taken with the 0.5× lens", ...av]'),
 ('<html lang="pt-PT">','<html lang="en">'),
 ('<title>encena. · Enviar fotos</title>','<title>encena. · Send your photos</title>'),
 ('href="pt.html" aria-label="encena. — página inicial"','href="./" aria-label="encena. — home"'),

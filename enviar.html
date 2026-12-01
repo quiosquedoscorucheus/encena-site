@@ -37,6 +37,8 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:2px solid var
 .thumbs figcaption{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font:400 11px/1.4 var(--mono);padding:3px 8px;border-radius:999px}
 .thumbs button{position:absolute;top:6px;right:6px;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-weight:500;cursor:pointer}
 .note{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.note.aviso{color:var(--ink);border-left:2px solid currentColor;padding-left:12px;margin-top:12px}
+#dicas{margin:0 0 14px}
 .err{background:#F6E3DD;border:1px solid var(--accent);color:#7a1d0e;border-radius:8px;padding:var(--s3) var(--s4);font-weight:600}
 .submit{display:grid;gap:var(--s3);justify-items:start}
 
@@ -139,12 +141,14 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   <form id="f" novalidate>
     <fieldset>
       <legend>1. As fotos</legend>
+      <p class="note" id="dicas"><strong>Para um resultado perfeito:</strong> foto na horizontal, à altura do peito, a partir de um canto · lente 1×, não a 0,5× · de dia, com os estores abertos.</p>
       <div class="drop" id="drop">
         <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple aria-label="Escolher fotos">
         <strong>Arrasta as fotos para aqui ou toca para escolher</strong>
         <span class="note">Até 8 fotos por casa · JPG, PNG, WEBP ou HEIC até 20 MB</span>
       </div>
       <div class="thumbs" id="thumbs"></div>
+      <p class="note aviso" id="avisos" hidden></p>
       <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar. Por baixo de cada foto escolhes como a queres mostrar: um escritório pode virar quarto.</p>
     </fieldset>
 
@@ -228,6 +232,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   // Como mostrar cada divisão (ex.: um escritório como quarto). "auto" = como está na foto.
   const usos = new Map();
   const sugeridos = new Map();   // o que o sistema sugere para cada foto
+  const avisos = new Map();
   const escolhidos = new Set();  // fotos em que o cliente mudou a divisão à mão (a sugestão já não mexe)
   const USOS = [["auto", "Como está"], ["quarto", "Quarto"], ["sala", "Sala"], ["escritorio", "Escritório"], ["sala-de-jantar", "Sala de jantar"], ["cozinha", "Cozinha"], ["casa-de-banho", "Casa de banho"]];
   function render() {
@@ -235,6 +240,15 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       `<figure${i === 0 ? ' class="amostra"' : ""}><img src="${locals.get(f)}" alt="Foto ${i + 1}" data-a="${i}">${i === 0 ? "<figcaption>Amostra grátis</figcaption>" : ""}<button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button>` +
       `<select class="uso" data-u="${i}" aria-label="Mostrar a foto ${i + 1} como">${USOS.map(([v, t]) => `<option value="${v}"${(usos.get(f) ?? "auto") === v ? " selected" : ""}>${t}${sugeridos.get(f) === v ? " (sugerido)" : ""}</option>`).join("")}</select></figure>`).join("");
     $("dica-amostra").hidden = files.length < 2;
+    // Avisos de fotos difíceis (lente 0,5×, ao alto, escuras): o motor muda a câmara muito mais vezes nestas.
+    const linhas = files.map((f, i) => [i, avisos.get(f) ?? []]).filter(([, a]) => a.length)
+      .map(([i, a]) => `Foto ${i + 1}: ${a.join(", ")}.`);
+    if (linhas.length) {
+      const amostraMa = (avisos.get(files[0]) ?? []).length > 0 && files.some((f) => !(avisos.get(f) ?? []).length);
+      $("avisos").innerHTML = linhas.join(" ") + " Com uma foto na horizontal, de dia e com a lente 1×, o resultado fica muito melhor. Se puderes, tira outra; se não, enviamos na mesma." +
+        (amostraMa ? " <strong>Para a amostra grátis, escolhe de preferência uma foto sem aviso.</strong>" : "");
+    }
+    $("avisos").hidden = !linhas.length;
   }
   // Fotos HEIC (iPhone) passam a JPEG aqui no navegador: o Chrome não as mostra e o gerador de imagens encrava com elas.
   let heicLib = null;
@@ -274,8 +288,17 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
       c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
       const imagem = c.toDataURL("image/jpeg", 0.8).split(",")[1];
+      // Ao alto e escura medem-se aqui; a lente 0,5× vem da leitura rápida no servidor.
+      const px = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      let luz = 0; for (let k = 0; k < px.length; k += 16) luz += 0.299 * px[k] + 0.587 * px[k + 1] + 0.114 * px[k + 2];
+      luz /= px.length / 16;
+      const av = [];
+      if (bmp.height > bmp.width * 1.05) av.push("tirada ao alto");
+      if (luz < 70) av.push("muito escura");
+      if (av.length) { avisos.set(f, av); render(); }
       const r = await fetch(`${API}/encena-sugerir`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imagem }) });
-      const { uso } = await r.json();
+      const { uso, ultra_wide } = await r.json();
+      if (ultra_wide && files.includes(f)) { avisos.set(f, ["tirada com a lente 0,5×", ...av]); render(); }
       if (!uso || uso === "outro" || !files.includes(f)) return;
       sugeridos.set(f, uso);
       if (!escolhidos.has(f)) usos.set(f, uso);
