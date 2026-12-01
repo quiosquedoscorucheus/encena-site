@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>encena. · {{title}}</title>
+<meta name="description" content="{{meta}}">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="pt-PT" href="v5.html">
+<link rel="alternate" hreflang="en" href="v5-en.html">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=20261201a">
+<link rel="stylesheet" href="motion.css?v=1">
+<style>
+/* v5 — uma só letra (Geist), uma frase por ecrã, a imagem manda. */
+:root{--ink:#EDE9E1;--paper:#0B0B0A;--muted:#8C877E;--line:rgba(237,233,225,.12);--line-strong:rgba(237,233,225,.6)}
+::selection{background:#EDE9E1;color:#0B0B0A}
+.btn{background:#EDE9E1;color:#0B0B0A;border-color:#EDE9E1}.btn:hover{background:#fff;color:#0B0B0A}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}.btn-ghost:hover{background:#EDE9E1;color:#0B0B0A}
+.site-header{background:transparent;border:0}
+.nav a:not(.btn){color:rgba(255,255,255,.72)}.logo{color:#fff}
+.lang{font:400 12px/1 var(--mono);color:rgba(255,255,255,.6)!important;text-decoration:none}
+.lis{font:400 12px/1 var(--mono);color:rgba(255,255,255,.7);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.lis i{width:6px;height:6px;border-radius:50%;background:#7BD88F;box-shadow:0 0 0 3px rgba(123,216,143,.2)}
+.lis.fechado i{background:#E0A458;box-shadow:0 0 0 3px rgba(224,164,88,.2)}
+.dark,.site-footer{background:#050505;color:#EDE9E1}
+
+/* Títulos: todos em Geist */
+.t-xl{font:500 clamp(44px,7vw,116px)/.95 var(--sans);letter-spacing:-.055em}
+.t-l{font:500 clamp(34px,5vw,76px)/1 var(--sans);letter-spacing:-.05em}
+.sub{font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--muted);max-width:40ch;letter-spacing:-.01em}
+.center{text-align:center;margin-inline:auto}
+.center .sub{margin-inline:auto}
+.scene{padding-block:clamp(96px,14vw,200px)}
+.scene+.scene{border-top:1px solid var(--line)}
+
+/* 1. Herói */
+.hf{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#000}
+.hf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,transparent 50%,rgba(0,0,0,.72));pointer-events:none}
+.hf .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,5vw,64px)}
+.hf h1{margin-bottom:var(--s5)}
+.hf-row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap}
+.hf-row .sub{color:rgba(255,255,255,.82)}
+.hf-cta{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s5)}
+.hf-cta small{font-size:13px;color:rgba(255,255,255,.65)}
+.pills{list-style:none;margin:0;padding:4px;display:inline-flex;gap:4px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px}
+.pills button{font:400 14px/1 var(--sans);color:#fff;background:transparent;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .35s,color .35s}
+.pills button.on{background:#fff;color:#111}
+.hf-cap{font:400 12px/1.5 var(--mono);color:rgba(255,255,255,.6);margin-top:var(--s3)}
+.hf-pick{text-align:right}
+
+/* 2. Antes/depois */
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:#1a1917;margin-top:var(--s7)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#linha{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.95);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font:400 13px/1 var(--mono);color:#111;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.ba:has(input:focus-visible) .knob{outline:2px solid var(--accent);outline-offset:2px}
+.ba-label{position:absolute;bottom:16px;font:400 12px/1 var(--mono);color:#fff;background:rgba(20,20,20,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px;pointer-events:none}
+.cap{font-size:13px;color:var(--muted);margin-top:var(--s4)}
+
+/* 3. Regras: uma linha de cada vez */
+.rules{list-style:none;margin:var(--s8) 0 0;padding:0}
+.rules li{font:500 clamp(30px,4.6vw,68px)/1.05 var(--sans);letter-spacing:-.05em;padding-block:var(--s4);opacity:.18;transition:opacity .8s ease}
+.rules li.in{opacity:1}
+.rules-end{margin-top:var(--s7);font-size:clamp(17px,1.5vw,21px);color:var(--muted);max-width:44ch}
+.rules-end b{color:var(--ink);font-weight:500}
+
+/* 4. Passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:var(--s8) 0 0;padding:0;border-top:1px solid var(--line);counter-reset:p}
+.step{padding:var(--s5) var(--s5) 0 0;counter-increment:p}
+.step+.step{border-left:1px solid var(--line);padding-left:var(--s5)}
+.step::before{content:counter(p, decimal-leading-zero);display:block;font:400 12px/1 var(--mono);color:var(--muted);margin-bottom:var(--s7)}
+.step h3{font:500 21px/1.25 var(--sans);letter-spacing:-.02em}
+.step p{margin-top:var(--s3);color:var(--muted);font-size:15px;line-height:1.55}
+
+/* 6. Preço */
+.price-big{font:500 clamp(80px,14vw,220px)/.9 var(--sans);letter-spacing:-.07em;margin-top:var(--s7)}
+.price-big small{font-size:.28em;letter-spacing:-.03em;color:var(--muted);margin-left:.2em}
+.price-cap{font:500 clamp(22px,2.4vw,32px)/1.2 var(--sans);letter-spacing:-.03em;margin-top:var(--s4)}
+.price-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:560px;margin:var(--s7) auto 0;border-top:1px solid var(--line);text-align:left}
+.price-cmp div{padding:var(--s4) 0;border-bottom:1px solid var(--line);font-size:15px}
+.price-cmp div:nth-child(even){text-align:right;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.guarantee{margin:var(--s8) auto 0;max-width:30ch;font:500 clamp(26px,3.2vw,44px)/1.1 var(--sans);letter-spacing:-.045em}
+.fine{font-size:13px;color:var(--muted);margin-top:var(--s5)}
+
+/* 7. Perguntas */
+.faq{border-top:1px solid var(--line-strong);margin-top:var(--s8);text-align:left;max-width:860px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);align-items:center;padding:22px 0;font:400 clamp(17px,1.5vw,20px)/1.3 var(--sans);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--muted);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;max-width:62ch;color:var(--muted);font-size:15px}
+
+/* 8. Fecho */
+.closing{padding-block:clamp(110px,16vw,220px)}
+.closing .btn{margin-top:var(--s7)}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.rules li{opacity:1;transition:none}}
+@media (max-width:760px){
+  .lis span{display:none}
+  .hf-pick{text-align:left}
+  .hf-cta .btn{width:100%}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step,.step+.step{border-left:0;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+  .step::before{margin-bottom:var(--s4)}
+  .ba{aspect-ratio:4/3}
+  .closing .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="encena.">encena.</a>
+    <span class="lis" id="lis">Lisboa</span>
+    <nav class="nav" aria-label="{{nav_label}}">
+      <a href="#regras">{{nav_rules}}</a>
+      <a href="#como">{{nav_how}}</a>
+      <a href="#preco">{{nav_price}}</a>
+      <a href="#perguntas">{{nav_faq}}</a>
+      <a class="lang" href="{{other_href}}" hreflang="{{other_lang}}">{{other_label}}</a>
+      <a class="btn btn-sm" href="../enviar.html">{{cta_short}}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- 1. Herói -->
+  <section class="hf" id="hf" aria-label="{{hero_aria}}">
+    <canvas id="hf-cv" role="img" aria-label="{{hero_aria}}"></canvas>
+    <div class="wrap">
+      <h1 class="t-xl">What it is.<br>What it could be.</h1>
+      <div class="hf-row">
+        <div>
+          <p class="sub">{{hero_sub}}</p>
+          <div class="hf-cta">
+            <a class="btn btn-lg btn-arrow" href="../enviar.html">{{hero_btn}}</a>
+            <small>{{hero_micro}}</small>
+          </div>
+        </div>
+        <div class="hf-pick">
+          <ul class="pills" aria-label="{{pills_label}}">
+            <li><button data-k="0">{{before}}</button></li>
+            <li><button data-k="1">Warm Nordic</button></li>
+          </ul>
+          <p class="hf-cap">{{hero_cap}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Antes/depois -->
+  <section class="scene" id="antes-depois">
+    <div class="wrap">
+      <div class="center reveal">
+        <h2 class="t-l">{{ba_title}}</h2>
+        <p class="sub" style="margin-top:var(--s5)">{{ba_sub}}</p>
+      </div>
+      <div class="ba reveal">
+        <img src="../img/depois.jpg" alt="{{ba_alt_after}}">
+        <img src="../img/antes.jpg" alt="{{ba_alt_before}}" id="antesImg" style="clip-path:inset(0 50% 0 0)">
+        <span class="ba-label" style="left:16px">{{before}}</span>
+        <span class="ba-label" style="right:16px">{{after}}</span>
+        <div id="linha"><span class="knob" aria-hidden="true">↔</span></div>
+        <input type="range" min="0" max="100" value="50" id="slider" aria-label="{{ba_slider}}">
+      </div>
+      <p class="cap">{{ba_cap}}</p>
+    </div>
+  </section>
+
+  <!-- 3. Regras -->
+  <section class="scene" id="regras">
+    <div class="wrap">
+      <p class="eyebrow">{{rules_eyebrow}}</p>
+      <ul class="rules">
+        <li>{{rule1}}</li>
+        <li>{{rule2}}</li>
+        <li>{{rule3}}</li>
+      </ul>
+      <p class="rules-end reveal"><b>{{rules_end_b}}</b> {{rules_end}}</p>
+    </div>
+  </section>
+
+  <!-- 4. Como funciona -->
+  <section class="scene" id="como">
+    <div class="wrap">
+      <h2 class="t-l reveal">{{how_title}}</h2>
+      <ol class="steps">
+        <li class="step reveal"><h3>{{s1_t}}</h3><p>{{s1_p}}</p></li>
+        <li class="step reveal"><h3>{{s2_t}}</h3><p>{{s2_p}}</p></li>
+        <li class="step reveal"><h3>{{s3_t}}</h3><p>{{s3_p}}</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Quem faz -->
+  <section class="scene" id="estudio">
+    <div class="wrap center reveal">
+      <h2 class="t-l">{{who_title}}</h2>
+      <p class="sub" style="margin-top:var(--s5)">{{who_text}}</p>
+    </div>
+  </section>
+
+  <!-- 6. Preço -->
+  <section class="scene" id="preco">
+    <div class="wrap center">
+      <p class="eyebrow reveal">{{price_eyebrow}}</p>
+      <p class="price-big reveal">5&nbsp;€<small>{{per_photo}}</small></p>
+      <p class="price-cap reveal">{{price_cap}}</p>
+      <div class="price-cmp reveal" aria-label="{{cmp_label}}">
+        <div>{{cmp_1}}</div><div>5 €</div>
+        <div>{{cmp_8}}</div><div>39 €</div>
+        <div>{{cmp_phys}}</div><div>{{cmp_phys_v}}</div>
+      </div>
+      <p class="guarantee reveal">{{guarantee}}</p>
+      <p class="sub center reveal" style="margin-top:var(--s4)">{{guarantee_sub}}</p>
+      <p class="fine">{{price_fine}}</p>
+    </div>
+  </section>
+
+  <!-- 7. Perguntas -->
+  <section class="scene" id="perguntas">
+    <div class="wrap">
+      <h2 class="t-l center reveal">{{faq_title}}</h2>
+      <div class="faq">
+        {{faq}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Fecho -->
+  <section class="closing dark">
+    <div class="wrap center">
+      <h2 class="t-xl">{{close_title}}</h2>
+      <p class="sub" style="margin-top:var(--s5)">{{close_sub}}</p>
+      <a class="btn btn-lg btn-arrow" href="../enviar.html">{{close_btn}}</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="{{foot_label}}">
+      <a href="#regras">{{nav_rules}}</a>
+      <a href="#como">{{nav_how}}</a>
+      <a href="#preco">{{nav_price}}</a>
+      <a href="#perguntas">{{nav_faq}}</a>
+      <a href="{{other_href}}" hreflang="{{other_lang}}">{{other_label}}</a>
+    </nav>
+    <p class="foot-legal">© 2026 encena. · Lisboa</p>
+  </div>
+  <span class="wordmark" aria-hidden="true">encena.</span>
+</footer>
+
+<script>
+{
+  // Antes/depois arrastável, com uma demonstração sozinha à chegada
+  const s = document.getElementById("slider"), a = document.getElementById("antesImg"), l = document.getElementById("linha");
+  const set = (v) => { a.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)"; l.style.left = v + "%"; };
+  s.addEventListener("input", (e) => set(+e.target.value)); set(50);
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let parar = calmo;
+  ["pointerdown", "touchstart", "keydown"].forEach((ev) => s.addEventListener(ev, () => (parar = true), { once: true, passive: true }));
+  const demo = () => {
+    const passos = [[78, 700], [22, 1500], [50, 900]]; let i = 0, t0 = null, de = 50;
+    const anim = (t) => {
+      if (parar || i >= passos.length) return;
+      if (t0 === null) t0 = t;
+      const [alvo, dur] = passos[i], k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      s.value = de + (alvo - de) * e; set(+s.value);
+      if (k >= 1) { de = alvo; i++; t0 = null; }
+      requestAnimationFrame(anim);
+    };
+    requestAnimationFrame(anim);
+  };
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { o.disconnect(); if (!parar) setTimeout(demo, 500); } }), { threshold: .6 }).observe(s);
+
+  // Entradas suaves; as regras acendem-se uma a uma
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .5, rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".reveal,.rules li").forEach((el) => io.observe(el));
+
+}
+</script>
+<script src="lenis.min.js"></script>
+<script src="motion.js?v=1"></script>
+<script>
+(() => {
+  const M = window.encena, cv = document.getElementById("hf-cv");
+  const srcs = ["../img/quarto-0-original.jpg", "../img/quarto-estilo-nordico-noite.jpg"];
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bts = [...document.querySelectorAll(".pills button")];
+  const E = M.interp(cv); let imgs = [], cur = 0, from = 0, t0 = 0, anim = false, auto = !calmo, timer;
+  const DUR = 1500;
+  const marcar = (k) => bts.forEach((b, i) => b.classList.toggle("on", i === k));
+  const ir = (k) => {
+    if (!imgs[k] || (k === cur && !anim)) { marcar(k); return; }
+    from = anim ? from : cur; cur = k; t0 = performance.now(); anim = !calmo; marcar(k);
+    if (calmo) E.draw(imgs[k]);
+  };
+  M.onFrame(() => {
+    if (!anim) return;
+    const p = Math.min(1, (performance.now() - t0) / DUR);
+    E.draw(imgs[from], imgs[cur], p);
+    if (p >= 1) { anim = false; from = cur; }
+  });
+  const ciclo = () => { clearTimeout(timer); if (!auto) return; timer = setTimeout(() => { ir(cur ? 0 : 1); ciclo(); }, 4500); };
+  bts.forEach((b, k) => b.addEventListener("click", () => { auto = false; clearTimeout(timer); ir(k); }));
+  addEventListener("resize", () => { E.fit(); E.draw(imgs[cur]); });
+  Promise.all(srcs.map(E.loadImg)).then((l) => {
+    imgs = l; E.fit(); E.draw(imgs[0]); marcar(0);
+    setTimeout(() => { ir(1); ciclo(); }, calmo ? 0 : 1100);
+  });
+  // Hora de Lisboa e estado do estúdio
+  const lis = document.getElementById("lis"), T = {{lis_json}};
+  const hora = () => {
+    const f = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(new Date());
+    const g = (k) => (f.find((p) => p.type === k) || {}).value;
+    const h = +g("hour"), util = !/s[áa]b|dom/i.test(g("weekday") || ""), aberto = util && h >= 9 && h < 19;
+    lis.classList.toggle("fechado", !aberto);
+    lis.innerHTML = "<i></i>" + T.city + " " + g("hour") + ":" + g("minute") + "<span>&nbsp;· " + (aberto ? T.open : T.closed) + "</span>";
+  };
+  hora(); setInterval(hora, 20000);
+})();
+</script>
+</body>
+</html>
