@@ -1,0 +1,16 @@
+/* B · Escuro: noite, as fotos brilham */
+:root{--ink:#EDE9E1;--paper:#0F0F0E;--white:#1A1918;--soft:#151413;--muted:#8C877E;--line:rgba(237,233,225,.12);--line-strong:rgba(237,233,225,.7)}
+body{background:var(--paper)}
+.site-header{background:rgba(15,15,14,.8)}
+.btn{background:#EDE9E1;color:#0F0F0E;border-color:#EDE9E1}
+.btn:hover{background:#fff;color:#0F0F0E}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{background:#EDE9E1;color:#0F0F0E}
+.dark,.site-footer{background:#080808;color:#EDE9E1}
+.closing .btn{background:#EDE9E1;color:#0F0F0E}
+.switch-ui{background:#3A3835}
+.switch input:checked+.switch-ui{background:#EDE9E1}
+.hero{background:radial-gradient(80% 60% at 70% 0%,rgba(214,170,110,.16),transparent 70%)}
+.ba,.rv,.amb-frame{box-shadow:0 40px 120px -40px rgba(214,170,110,.35)}
+::selection{background:#EDE9E1;color:#0F0F0E}
+.clock{background:rgba(237,233,225,.92);color:#0F0F0E}.clock-bar{background:rgba(0,0,0,.15)}.clock-bar span{background:#0F0F0E}

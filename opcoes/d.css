@@ -1,0 +1,17 @@
+/* D · Imagem primeiro: a foto ocupa o ecrã, o título por cima */
+.hero{padding:0;position:relative}
+.hero>.wrap{max-width:none;padding:0}
+.hero-top{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:var(--gutter) max(var(--gutter),calc((100vw - var(--max))/2 + var(--gutter))) clamp(40px,5vw,72px);color:#fff;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.35) 35%,rgba(0,0,0,.7))}
+.hero-top a{pointer-events:auto}
+.hero .lead{color:rgba(255,255,255,.88)}
+.hero .hero-note{color:rgba(255,255,255,.7)}
+.hero .btn{background:#fff;color:#141414;border-color:#fff}
+.hero .h1{font-size:clamp(44px,7vw,112px)}
+.compare{margin:0}
+.ba{aspect-ratio:auto;height:calc(100svh - 64px);min-height:560px;border-radius:0}
+.ba-label{top:20px;bottom:auto}
+.compare figcaption{display:none}
+.knob{top:30%}
+.trio{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter);border:0}
+.trio li{border-bottom:1px solid var(--line)}
+@media (max-width:640px){.ba{height:auto;aspect-ratio:3/4;min-height:0}.hero-top{position:relative;color:var(--ink);background:none;padding:var(--s6) var(--gutter)}.hero .lead{color:var(--ink)}.hero .hero-note{color:var(--muted)}.hero .btn{background:var(--ink);color:var(--paper)}}
