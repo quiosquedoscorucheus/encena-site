@@ -56,14 +56,14 @@
   - Não mudamos a planta.
   - Não inventamos vistas.
 - Remate: Se a janela mudou de sítio, a imagem não sai daqui.
-- Nota pequena: Todas as imagens vão marcadas como "Virtual Staging".
+- Nota pequena: Todas as imagens levam a etiqueta “Virtually staged”.
 
 **EN**
 - Title: **What we never do.**
   - We never change the layout.
   - We never invent views.
 - Closing line: If a window moved, the image doesn't leave our studio.
-- Small note: Every image is labelled "Virtual Staging".
+- Small note: Every image carries the label “Virtually staged”.
 
 *Porquê:* Schwartz e Sugarman dizem para levantar a objeção primeiro e admitir limites. Cialdini: admitir uma falha pequena dá credibilidade ao resto. Ogilvy digital: marcas que fazem, não que dizem. É também o nosso mecanismo novo (Schwartz, sofisticação nível 3).
 
@@ -91,11 +91,11 @@
 
 **PT**
 - Título: **Um estúdio pequeno. De propósito.**
-- Texto: Somos de Lisboa. Cada imagem é vista por uma pessoa antes de sair. Quando tiveres uma dúvida, falas com quem tratou da tua casa.
+- Texto: Somos de Lisboa. A nossa equipa revê cada imagem antes de sair. Quando tiveres uma dúvida, falas com quem tratou da tua casa.
 
 **EN**
 - Title: **A small studio. On purpose.**
-- Text: We're based in Lisbon. A person looks at every image before it leaves. Got a question? You talk to whoever worked on your home.
+- Text: We're based in Lisbon. Our team checks every image before it leaves. Got a question? You talk to whoever worked on your home.
 
 *Porquê:* Hopkins e Sugarman: uma voz com rosto. Cialdini: unidade, do mesmo lado, de Lisboa. Ogilvy digital: o que é local ganha.
 
@@ -126,8 +126,8 @@
 ## 7. Perguntas
 
 **PT**
-- **Posso usar estas fotos no anúncio?** Sim, desde que fique claro que são Virtual Staging. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura.
-- **Como fazem as imagens?** Usamos ferramentas de inteligência artificial para criar o mobiliário, e uma pessoa revê cada imagem antes de a entregar.
+- **Posso usar estas fotos no anúncio?** Sim. Todas levam a etiqueta “Virtually staged”, e nunca mudamos a planta nem inventamos vistas.
+- **Como fazem as imagens?** Usamos ferramentas de inteligência artificial para criar o mobiliário, e a nossa equipa revê cada imagem antes de a entregar.
 - **E se a casa estiver cheia de coisas?** É o caso mais comum. Tiramos a desarrumação e os objetos pessoais e mobilamos de novo.
 - **Quanto tempo demora?** A amostra chega em minutos. As pré-visualizações da casa toda, em minutos. Os ajustes, no mesmo dia útil. A versão final, em 24 h depois de aprovares.
 - **E se não gostar?** Diz-nos o quê. Cada foto inclui 3 ajustes de gosto (outro sofá, outra cor, outro estilo). Os erros nossos corrigimos sempre, sem limite. E só pagas quando aprovares.
@@ -136,8 +136,8 @@
 - **Com quem falo?** Com a pessoa que tratou das tuas fotos. Sem tickets nem respostas automáticas.
 
 **EN**
-- **Can I use these photos in my listing?** Yes, as long as it's clear they're Virtual Staging. We label every image and never touch windows, walls or structure.
-- **How are the images made?** We use AI tools to create the furniture, and a person reviews every image before delivery.
+- **Can I use these photos in my listing?** Yes. Every image carries the label “Virtually staged”, and we never change the layout or invent views.
+- **How are the images made?** We use AI tools to create the furniture, and our team reviews every image before delivery.
 - **What if the room is full of stuff?** That's the most common case. We remove clutter and personal items, then furnish it again.
 - **How long does it take?** The sample arrives in minutes. Previews of the whole home, in minutes. Changes, the same working day. The final set, within 24 h of your approval.
 - **What if I don't like it?** Tell us what. Each photo includes 3 style changes (another sofa, colour or style). Our own mistakes are always fixed, no limit. And you only pay once you approve.
