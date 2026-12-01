@@ -78,6 +78,11 @@ T = [
 ('"O teu pedido. Guarda este link para voltar a ver as pré-visualizações."','"Your order. Save this link to see your previews again."'),
 ('throw new Error(data.erro || "Algo correu mal. Tenta outra vez.")','throw new Error(data.erro_en || data.erro || "Something went wrong. Please try again.")'),
 ('"amostra pronta · a dar os últimos retoques"','"sample ready · adding the finishing touches"'),
+('<span class="ref-t">Obras virtuais</span>','<span class="ref-t">Virtual renovation</span>'),
+('<b>Só mobilar</b><small>Móveis e decoração novos, paredes limpas. O resto fica como está.</small>','<b>Furnish only</b><small>New furniture and decor, clean walls. Everything else stays as it is.</small>'),
+('<b>Renovação leve</b><small>Também cor das paredes, portas, rodapés, torneiras e candeeiros.</small>','<b>Light renovation</b><small>Also wall colour, doors, skirting, taps and light fittings.</small>'),
+('<b>Renovação total</b><small>Também chão, azulejos, louças, cozinha e casa de banho.</small>','<b>Full renovation</b><small>Also floors, tiles, sanitaryware, kitchen and bathroom.</small>'),
+('<span class="note">A planta, o tamanho das janelas e a vista nunca mudam.</span>','<span class="note">The layout, the size of the windows and the view never change.</span>'),
 ]
 falta = [a[:60] for a, b in T if a not in en]
 assert not falta, falta

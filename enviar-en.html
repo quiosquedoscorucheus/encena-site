@@ -84,6 +84,11 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:2px solid var
 body.escondido .escudo{display:grid}
 @media print{#resultado,.lb{display:none!important}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.submit .btn{width:100%}}
+.obras{display:grid;gap:8px;margin:4px 0 18px}
+.ob{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(237,233,225,.22);border-radius:8px;padding:12px 14px;cursor:pointer;font-weight:400}
+.ob:has(input:checked){border-color:var(--ink)}
+.ob input{width:auto;min-height:0;margin-top:3px;accent-color:#EDE9E1}
+.ob span{display:grid;gap:2px}.ob b{font-weight:500;font-size:15px}.ob small{color:var(--muted);font-size:13px;line-height:1.4}
 .ref{display:grid;gap:8px;margin-bottom:18px}
 .ref-t{font-weight:500;font-size:14px}
 .ref-drop{display:flex;align-items:center;gap:14px;border:1px dashed rgba(20,20,20,.3);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--white);font-weight:400;font-size:13.5px;color:#57524a;line-height:1.45}
@@ -151,6 +156,13 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
           <option value="contemporaneo">Warm Modern — walnut, concrete and golden sun</option>
         </select>
       </label>
+      <fieldset class="obras">
+        <span class="ref-t">Virtual renovation</span>
+        <label class="ob"><input type="radio" name="obras" value="nenhuma" checked><span><b>Furnish only</b><small>New furniture and decor, clean walls. Everything else stays as it is.</small></span></label>
+        <label class="ob"><input type="radio" name="obras" value="leve"><span><b>Light renovation</b><small>Also wall colour, doors, skirting, taps and light fittings.</small></span></label>
+        <label class="ob"><input type="radio" name="obras" value="total"><span><b>Full renovation</b><small>Also floors, tiles, sanitaryware, kitchen and bathroom.</small></span></label>
+        <span class="note">The layout, the size of the windows and the view never change.</span>
+      </fieldset>
       <div class="ref">
         <span class="ref-t">A room you love <span class="opt">(optional)</span></span>
         <label class="ref-drop" id="ref-drop"><input id="ref" type="file" accept="image/jpeg,image/png,image/webp,image/heic" aria-label="Choose a reference image"><img id="ref-img" alt="" hidden><span id="ref-txt">From Pinterest, Instagram, a magazine… We use the light, colours and kind of furniture. Your home stays the same.</span></label>
@@ -334,7 +346,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       const prontas = await Promise.all(files.map(preparar));
       const ref = refFile ? await preparar(refFile) : null;
       const p = await post("encena-pedido", {
-        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, notas: $("notas").value,
+        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value,
         ficheiros: prontas.map((f, i) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size, uso: usos.get(files[i]) ?? "auto" })),
         referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
       });
