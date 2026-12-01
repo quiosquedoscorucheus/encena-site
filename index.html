@@ -5,210 +5,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>encena. · Virtual staging revisto à mão</title>
 <meta name="description" content="Virtual staging para consultores imobiliários: fotos arrumadas e mobiladas, revistas por uma pessoa e marcadas como Virtual Staging. Amostra grátis de uma divisão: só pagas depois de veres a tua casa.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261129f">
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261201a">
 <style>
-/* Herói */
-.hero{padding-block:clamp(48px, 7vw, 96px) clamp(64px, 9vw, 120px);border-bottom:2px solid var(--ink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px, 6vw, 80px);align-items:center}
-.hero-copy>*+*{margin-top:var(--s5)}
-.hero-cta{position:relative;display:inline-flex;margin-top:var(--s5)!important;margin-bottom:var(--s3)}
-.hero-cta .hand{position:absolute;right:14px;bottom:-13px;background:var(--paper);border:1.5px solid var(--ink);padding:5px 10px;border-radius:999px;font:600 12px/1 Inter, sans-serif;letter-spacing:.02em;color:var(--ink);pointer-events:none;white-space:nowrap}
-.compare{margin:0}
-.frame{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:6px;padding:12px;box-shadow:6px 6px 0 var(--ink)}
-.ba{position:relative;aspect-ratio:4/3;overflow:hidden;background:#EFE9DA;border-radius:2px}
+/* Herói: título enorme, depois a imagem a toda a largura */
+.hero{padding-block:clamp(56px, 9vw, 132px) 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);align-items:end}
+.hero-side>*+*{margin-top:var(--s5)}
+.hero-side .btn{margin-top:var(--s6)}
+.hero-note{font-size:14px;color:var(--muted);margin-left:var(--s4)}
+.compare{margin:clamp(40px, 6vw, 88px) 0 0}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;background:#DCD7CC;border-radius:var(--radius)}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#linha{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:var(--y);pointer-events:none}
-.stamp{position:absolute;right:-16px;bottom:-22px;width:104px;height:104px;transform:rotate(-8deg)}
-.hero-title{font-size:clamp(44px, 5.4vw, 72px)}
-.hero-points{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.hero-points li{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:7px 13px 7px 12px;font:500 14px/1 Inter, sans-serif;box-shadow:2px 2px 0 var(--ink)}
-.hero-points .hp-from{color:#6b6556;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(192,57,43,.7)}
-.hero-points .hp-arrow{font-weight:700}
-.hero-points strong{font-weight:700}
-
 .ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.ba-label{position:absolute;top:10px;font:600 12px/1 Inter, sans-serif;letter-spacing:.06em;text-transform:uppercase;background:rgba(18,18,18,.78);color:#fff;padding:6px 8px;border-radius:6px;pointer-events:none}
-.knob{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--ink)}
-.ba:has(input:focus-visible) .knob{outline:3px solid var(--red);outline-offset:2px}
-.compare figcaption{margin-top:var(--s6);font-size:14px;color:var(--muted)}
+#linha{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.95);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font:400 13px/1 var(--mono);color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.ba:has(input:focus-visible) .knob{outline:2px solid var(--accent);outline-offset:2px}
+.ba-label{position:absolute;bottom:16px;font:400 12px/1 var(--mono);color:#fff;background:rgba(20,20,20,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px;pointer-events:none}
+.compare figcaption{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s4) 0;font-size:13px;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(40px, 6vw, 80px)}
+.trio li{list-style:none;padding:var(--s5) var(--s5) var(--s5) 0;font-size:clamp(18px, 1.7vw, 24px);letter-spacing:-.025em;line-height:1.2}
+.trio li+li{border-left:1px solid var(--line);padding-left:var(--s5)}
+.trio s{color:var(--muted);text-decoration-thickness:1px}
+.trio{padding:0;margin-bottom:0}
 
-/* Passos */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);list-style:none;margin:0;padding:0;counter-reset:passo}
-.step{border:2px solid var(--ink);border-radius:var(--radius);background:var(--white);padding:var(--s5) var(--s5) var(--s6);counter-increment:passo}
-.step::before{content:counter(passo);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--y);border:2px solid var(--ink);font:900 18px Archivo, sans-serif;margin-bottom:var(--s4)}
-.step p{margin-top:var(--s2);color:var(--muted);font-size:15px;line-height:1.55}
+/* Grelha editorial: etiqueta à esquerda, conteúdo à direita */
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gap);align-items:start}
+.sec-label{position:sticky;top:96px;font-size:14px;color:var(--muted)}
+.sec-label p::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin:0 10px 2px 0}
 
-/* Revisto à mão */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px, 6vw, 80px);align-items:start}
-.checks{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.checks li{display:flex;gap:var(--s3);align-items:center;padding:10px 0;border-bottom:1px solid rgba(18,18,18,.18);font-weight:500;font-size:15px}
-.checks li::before{content:"✓";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--y);font-size:14px;font-weight:700}
-
-/* Preços */
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5);align-items:stretch}
-.price{display:flex;flex-direction:column;gap:var(--s3);border:2px solid var(--ink);border-radius:var(--radius);background:var(--white);padding:var(--s6) var(--s5)}
-.price.best{background:var(--y);box-shadow:5px 5px 0 var(--ink)}
-.price .amount{font:900 52px/1 Archivo, sans-serif;letter-spacing:-.04em}
-.price .badge{align-self:flex-start;font:600 12px/1 Inter, sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--y);padding:6px 10px;border-radius:999px}
-.price .btn{margin-top:auto}
-.price .per{font-size:12px;letter-spacing:.02em;white-space:nowrap;opacity:.75;margin-top:-6px}
-.note-box{margin-top:var(--s7);border-left:4px solid var(--red);padding:var(--s2) 0 var(--s2) var(--s5);max-width:62ch;font-size:15px}
-
-/* Perguntas */
-.faq{max-width:760px}
-.faq details{border-bottom:2px solid var(--ink)}
-.faq details:first-of-type{border-top:2px solid var(--ink)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);align-items:center;padding:var(--s4) 0;font:800 17px/1.3 Archivo, sans-serif}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:500 28px/1 Inter, sans-serif;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding-bottom:var(--s4);max-width:58ch;color:var(--muted);font-size:15px}
-
-/* Fecho */
-.closing{text-align:center}
-.closing .wrap>*+*{margin-top:var(--s5)}
-.closing .lead{margin-inline:auto}
+/* Passos: três colunas separadas por linhas */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:passo}
+.step{padding:var(--s5) var(--s5) 0 0;counter-increment:passo}
+.step+.step{border-left:1px solid var(--line);padding-left:var(--s5)}
+.step::before{content:counter(passo, decimal-leading-zero);display:block;font:400 12px/1 var(--mono);color:var(--muted);margin-bottom:var(--s8)}
+.step p{margin-top:var(--s3);color:var(--muted);font-size:15px;line-height:1.55}
 
 /* Um dia de uma casa */
-.tl-note{display:flex;gap:var(--s3);align-items:baseline;max-width:58ch;background:var(--white);border:2px solid var(--ink);border-radius:10px;padding:var(--s3) var(--s4);font-size:14px;line-height:1.5}
-.tl-note .mono{flex:none;background:var(--y);padding:3px 7px;border-radius:4px;font-size:11px}
-.timeline{list-style:none;margin:0;padding:0;max-width:880px}
-.tl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s5);position:relative;padding-bottom:var(--s6)}
-.tl::before{content:"";position:absolute;left:44px;top:28px;bottom:0;width:2px;background:rgba(18,18,18,.15)}
-.tl-end::before{display:none}
-.tl-time{position:relative}
-.tl-time .mono{display:inline-block;background:var(--ink);color:var(--y);padding:5px 9px;border-radius:999px;font-size:11.5px;letter-spacing:.04em}
+.timeline{list-style:none;margin:0;padding:0}
+.tl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s5);padding-block:var(--s6);border-top:1px solid var(--line)}
+.tl-time .mono{font-size:13px;color:var(--muted)}
 .tl-body>*+*{margin-top:var(--s2)}
-.tl-body>p{font-size:15px;line-height:1.55;max-width:52ch}
-.tl-body figure{margin:var(--s4) 0 0}
-.tl-body img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--ink)}
-.tl-body figure{max-width:640px}
-.tl-body figcaption{margin-top:var(--s2);color:var(--muted);font-size:11px}
-.ask{margin:0;background:var(--white);border:2px solid var(--ink);border-radius:16px 16px 16px 4px;padding:var(--s3) var(--s4);font-size:15px;line-height:1.5;max-width:44ch}
-.tl-body .log{list-style:none;margin:var(--s4) 0 0;padding:0;border:2px solid var(--ink);background:var(--white);border-radius:10px;overflow:hidden;max-width:520px}
-.log li{display:flex;justify-content:space-between;gap:var(--s3);padding:10px var(--s3);border-bottom:1px solid rgba(18,18,18,.12);font-size:11px}
-.log li:last-child{border-bottom:0}
-.tl-end .small{margin-top:var(--s3)!important;max-width:44ch}
-.log b{font-weight:500;color:#1b6b3a;text-align:right}
-.tl-cta{margin-top:var(--s6);padding-left:calc(96px + var(--s5))}
-.for-who{margin-top:var(--s3)!important}
-@media (max-width:640px){
-  .tl{grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-left:var(--s5)}
-  .tl::before{left:0;top:6px}
-  .tl-time .mono{margin-left:calc(-1 * var(--s5) - 1px)}
-  .tl-cta{padding-left:0}.tl-cta .btn{width:100%}
-}
+.tl-body>p{font-size:15px;line-height:1.55;max-width:56ch}
+.tl-body figure{margin:var(--s5) 0 0;max-width:720px}
+.tl-body figcaption{margin-top:var(--s2);color:var(--muted);font-size:12px}
+.tl-body .log{list-style:none;margin:var(--s5) 0 0;padding:0;max-width:520px;border-top:1px solid var(--line)}
+.log li{display:flex;justify-content:space-between;gap:var(--s3);padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.log b{font-weight:400;color:var(--ink)}
+.log span{color:var(--muted)}
+.tl-cta{margin-top:var(--s7)}
 
-/* Grelha editorial: etiqueta da secção à esquerda, conteúdo à direita */
-.sec{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--s7);align-items:start}
-.sec-label{position:sticky;top:96px}
-.sec-label .eyebrow{padding-top:10px;border-top:2px solid var(--ink)}
-.sec-main>.section-head{margin-bottom:var(--s7)}
-.sec-main .split{gap:var(--s7)}
-
-/* ---------- Animações ---------- */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-.tilt{opacity:0;transform:perspective(900px) rotateX(14deg) translateY(36px);transform-origin:50% 100%;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.tilt.in{opacity:1;transform:none}
-.steps .tilt:nth-child(2),.prices .tilt:nth-child(2){transition-delay:.12s}
-.steps .tilt:nth-child(3),.prices .tilt:nth-child(3){transition-delay:.24s}
-.rv{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;border:2px solid var(--ink);background:#e9e4d8}
-.rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0!important;border-radius:0!important;aspect-ratio:auto!important}
+.rv{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);background:#DCD7CC}
+.rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rv-top{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
-.rv-line{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1px;background:var(--y);opacity:0;transition:left 1.6s cubic-bezier(.65,0,.35,1),opacity .3s}
+.rv-line{position:absolute;top:0;bottom:0;left:0;width:1px;background:#fff;opacity:0;transition:left 1.6s cubic-bezier(.65,0,.35,1),opacity .3s}
 .rv.go .rv-top{clip-path:inset(0 0 0 0)}
 .rv.go .rv-line{left:100%;opacity:1}
 .rv.done .rv-line{opacity:0}
-/* Modo "Ver como revemos": grelha técnica com as verificações */
+
+/* Ver como revemos: grelha técnica */
 .qa{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
-  background-image:linear-gradient(rgba(194,56,31,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(194,56,31,.55) 1px,transparent 1px),
-  linear-gradient(rgba(194,56,31,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(194,56,31,.22) 1px,transparent 1px);
-  background-size:20% 20%,20% 20%,5% 5%,5% 5%}
+  background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+  background-size:10% 10%,10% 10%}
 body.ver-qa .qa{opacity:1}
-.qa-box{position:absolute;border:2px solid #C2381F;background:rgba(194,56,31,.08)}
+.qa-box{position:absolute;border:1px solid #fff;background:rgba(255,255,255,.08)}
 .qa-ref{border-style:dashed}
-.qa-tag{position:absolute;font:500 10px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;background:#C2381F;color:#fff;padding:4px 6px;border-radius:3px;white-space:nowrap}
-.switch{display:inline-flex;align-items:center;gap:var(--s3);cursor:pointer;margin-bottom:var(--s4);user-select:none}
+.qa-tag{position:absolute;font:400 11px/1 var(--mono);background:#fff;color:var(--ink);padding:5px 7px;border-radius:2px;white-space:nowrap}
+.switch{display:inline-flex;align-items:center;gap:var(--s3);cursor:pointer;user-select:none;font-size:14px}
 .switch input{position:absolute;opacity:0;width:1px;height:1px}
-.switch-ui{width:44px;height:26px;border-radius:999px;background:#d7d0c0;border:2px solid var(--ink);position:relative;transition:background .2s}
-.switch-ui::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--white);border:2px solid var(--ink);transition:transform .2s}
-.switch input:checked+.switch-ui{background:#C2381F}
-.switch input:checked+.switch-ui::after{transform:translateX(18px)}
-.switch input:focus-visible+.switch-ui{outline:3px solid var(--red);outline-offset:2px}
-.switch .mono{font-size:12px;color:var(--ink)}
-/* Relógio fixo da linha do tempo */
-.clock{position:fixed;left:50%;bottom:16px;z-index:30;display:flex;align-items:center;gap:var(--s3);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px;transform:translate(-50%,140%);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.switch-ui{width:36px;height:20px;border-radius:999px;background:#CFCAC0;position:relative;transition:background .2s}
+.switch-ui::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+.switch-ui{background:var(--ink)}
+.switch input:checked+.switch-ui::after{transform:translateX(16px)}
+.switch input:focus-visible+.switch-ui{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Relógio discreto enquanto se lê a linha do tempo */
+.clock{position:fixed;left:50%;bottom:16px;z-index:30;display:flex;align-items:center;gap:var(--s3);background:rgba(20,20,20,.9);color:var(--paper);padding:9px 16px;border-radius:999px;transform:translate(-50%,160%);transition:transform .4s cubic-bezier(.2,.7,.2,1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .clock.on{transform:translate(-50%,0)}
-.clock-t{color:var(--y);font-size:15px;min-width:5ch}
-.clock-end{font-size:11px;opacity:.6}
-.clock-bar{width:120px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
-.clock-bar span{display:block;height:100%;width:0;background:var(--y);transition:width .4s}
+.clock-t{font-size:13px;min-width:5ch}
+.clock-end{font-size:12px;opacity:.5}
+.clock-bar{width:110px;height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.clock-bar span{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+
+/* Ambientes */
+.amb{margin-top:var(--section);padding-top:var(--s7);border-top:1px solid var(--line)}
+.amb-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:end;margin-bottom:var(--s6)}
+.amb-frame{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:#DCD7CC}
+.amb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 1.4s ease}
+.amb-img.on{opacity:1;transform:none}
+.amb-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.25)}
+.amb-bar span{display:block;height:100%;width:0;background:#fff}
+.amb-bar.run span{width:100%;transition:width 4s linear}
+.amb-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;border-top:1px solid var(--line)}
+.amb-tab{font:400 15px/1.2 var(--sans);letter-spacing:-.01em;background:none;color:var(--muted);border:0;border-top:1px solid transparent;margin-top:-1px;padding:14px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;transition:color .2s,border-color .2s}
+.amb-tab small{font:400 12px/1 var(--mono);opacity:.8}
+.amb-tab:hover{color:var(--ink)}
+.amb-tab.on{color:var(--ink);border-top-color:var(--ink)}
+
+/* Quem somos */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.checks li{display:flex;justify-content:space-between;gap:var(--s3);padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.checks li::after{content:"Sempre";font:400 12px/1.6 var(--mono);color:var(--muted)}
+
+/* Preços: uma tabela, não cartões */
+.prices{border-top:1px solid var(--line-strong)}
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) auto;gap:var(--s5);align-items:center;padding:var(--s6) 0;border-bottom:1px solid var(--line)}
+.price .h3{font-size:clamp(20px, 2vw, 26px);letter-spacing:-.03em}
+.price .amount{font:500 clamp(36px, 4vw, 56px)/1 var(--sans);letter-spacing:-.05em}
+.price .per{font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:6px}
+.price .desc{color:var(--muted);font-size:15px}
+.price .tag{font:400 12px/1 var(--mono);color:var(--muted);display:block;margin-top:8px}
+.note-box{margin-top:var(--s6);max-width:62ch;font-size:15px;color:var(--muted)}
+.note-box strong{color:var(--ink);font-weight:500}
+
+/* Perguntas */
+.faq{border-top:1px solid var(--line-strong)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);align-items:center;padding:22px 0;font:400 clamp(17px, 1.5vw, 20px)/1.3 var(--sans);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--muted);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;max-width:60ch;color:var(--muted);font-size:15px}
+
+/* Fecho escuro */
+.closing{padding-block:var(--section)}
+.closing .h1{max-width:12ch}
+.closing-row{display:flex;justify-content:space-between;align-items:end;gap:var(--gap);margin-top:var(--s7);flex-wrap:wrap}
+.closing .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.closing .btn:hover{background:#fff}
+
+/* Entradas suaves */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .reveal,.tilt{opacity:1;transform:none;transition:none}
+  .reveal{opacity:1;transform:none;transition:none}
   .rv-top{clip-path:none;transition:none}.rv-line{display:none}
   .clock{transition:none}
+  .amb-img{transition:none;transform:none}.amb-bar{display:none}
 }
 
 @media (max-width:900px){
-  .hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
-  .split{gap:var(--s7)}
-  .sec{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+  .hero-top,.split,.amb-head{grid-template-columns:minmax(0,1fr)}
+  .sec{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
   .sec-label{position:static}
-  .sec-label .eyebrow{border-top:0;padding-top:0}
-  /* Telemóvel: título, frase, imagem e botão cabem no primeiro ecrã */
-  .hero{padding-block:var(--s4) var(--s7)}
-  .hero .wrap{gap:var(--s4)}
-  .hero-copy{display:contents}
-  .hero-copy>*{margin:0!important}
-  .hero-title{order:1;font-size:clamp(32px, 9vw, 44px)}
-  .compare{order:2;margin:var(--s2) 0 var(--s2)}
-  .hero .lead{order:3;font-size:16px}
-  .hero-points{order:3;gap:6px}
-  .hero-points li{font-size:13px;padding:6px 11px}
-  .hero-cta{order:4;display:flex;margin-top:var(--s5)!important}
-  .hero-cta .btn{flex:1 1 auto}
-  .frame{padding:8px;box-shadow:4px 4px 0 var(--ink)}
-  .compare figcaption{display:none}
   .steps{grid-template-columns:minmax(0,1fr)}
-  .stamp{right:-10px;bottom:-18px;width:84px;height:84px}
+  .step,.step+.step{border-left:0;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+  .step::before{margin-bottom:var(--s4)}
+  .price{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s3)}
+  .price .desc{grid-column:1/-1;order:3}
+  .price .btn{grid-column:1/-1;order:4;justify-self:start}
 }
-
 @media (max-width:640px){
-  /* Preços: três colunas compactas, do mais barato para o mais caro */
-  .prices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;padding-top:14px}
-  .price{padding:var(--s4) 10px var(--s3);gap:6px;border-radius:12px}
-  .price .h3{font-size:14px}
-  .price .amount{font-size:clamp(24px,7.5vw,30px)}
-  .price p:not(.amount){font-size:11.5px;line-height:1.4}
-  .price .per{font-size:11px;margin-top:-4px;letter-spacing:0}
-  .price .btn{min-height:40px;padding:8px 6px;font-size:13px;border-radius:9px}
-  .price.best{box-shadow:4px 4px 0 var(--ink)}
-  .prices .price.best.in,.prices .price.best:not(.tilt){transform:translateY(-8px)}
-  .price .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9.5px;padding:5px 8px;white-space:nowrap}
-  .price{position:relative}
-  #precos .section-head{margin-bottom:var(--s4)}
-  #precos .note-box{margin-top:var(--s5)}
-  .price p:not(.amount):not(.per){text-align:justify;text-align-last:left;-webkit-hyphens:auto;hyphens:auto;word-spacing:-.02em}
+  .hero{padding-top:var(--s7)}
+  .hero-side .btn{margin-top:var(--s4);width:100%}
+  .hero-note{display:block;margin:10px 0 0;text-align:center}
+  .ba{aspect-ratio:4/3}
+  .compare{margin-top:var(--s6)}
+  .compare figcaption span+span{display:none}
+  .trio{grid-template-columns:minmax(0,1fr);margin-top:var(--s5)}
+  .trio li,.trio li+li{border-left:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tl{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .amb-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl-cta .btn,.closing .btn{width:100%}
 }
-.amb{margin-top:var(--s8, 96px);max-width:760px}
-.amb-title{font-size:clamp(26px,3vw,38px)}
-.amb>*+*{margin-top:var(--s3)}
-.amb-frame{position:relative;aspect-ratio:4/3;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#e9e4d8;box-shadow:5px 5px 0 var(--ink);margin-top:var(--s5)!important}
-.amb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .9s ease,transform 1.4s ease}
-.amb-img.on{opacity:1;transform:none}
-.amb-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.15)}
-.amb-bar span{display:block;height:100%;width:0;background:var(--y)}
-.amb-bar.run span{width:100%;transition:width 4s linear}
-.amb-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:var(--s4)!important}
-.amb-tab{font:700 14px/1.2 Inter,sans-serif;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .2s,transform .2s}
-.amb-tab small{font:500 10.5px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;opacity:.65}
-.amb-tab.on{background:var(--y);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
-@media (max-width:640px){.amb{margin-top:var(--s7)}.amb-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.amb-tab{font-size:13px;padding:9px 4px}.amb-tab small{font-size:9.5px}}
-@media (prefers-reduced-motion:reduce){.amb-img{transition:none;transform:none}.amb-bar{display:none}}
 </style>
 </head>
 <body>
@@ -216,215 +176,211 @@ body.ver-qa .qa{opacity:1}
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="encena. — página inicial">encena.</a>
-    <a class="btn btn-sm" href="enviar.html">Amostra grátis</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#um-dia">Exemplo</a>
+      <a href="#precos">Preços</a>
+      <a href="#perguntas">Perguntas</a>
+      <a class="btn btn-sm" href="enviar.html">Amostra grátis</a>
+    </nav>
   </div>
 </header>
 
 <main id="topo">
-  <section class="hero yellow">
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-copy">
-        <h1 class="h1 hero-title">Fotos que vendem casas. Revistas à mão.</h1>
-        <p class="lead">Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista. Quem procura casa <span style="white-space:nowrap">apaixona-se</span> antes de a visitar.</p>
-        <ul class="hero-points" aria-label="O que fazemos">
-          <li><span class="hp-from">Vazia</span><span class="hp-arrow" aria-hidden="true">→</span><strong>mobilada</strong></li>
-          <li><span class="hp-from">Com tralha</span><span class="hp-arrow" aria-hidden="true">→</span><strong>arrumada</strong></li>
-          <li><span class="hp-from">Escura</span><span class="hp-arrow" aria-hidden="true">→</span><strong>cheia de luz</strong></li>
-        </ul>
-        <div class="hero-cta">
-          <a class="btn btn-lg" href="enviar.html">Ver a amostra grátis</a>
-          <span class="hand">Sem compromisso</span>
+      <div class="hero-top">
+        <h1 class="h1">Fotos que vendem casas. Revistas à mão.</h1>
+        <div class="hero-side">
+          <p class="lead">Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista. Quem procura casa <span style="white-space:nowrap">apaixona-se</span> antes de a visitar.</p>
+          <p><a class="btn btn-lg btn-arrow" href="enviar.html">Ver a amostra grátis</a><span class="hero-note">Sem compromisso</span></p>
         </div>
       </div>
 
       <figure class="compare">
-        <div class="frame">
-          <div class="ba">
-            <img src="img/depois.jpg" alt="O mesmo escritório depois: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
-            <img src="img/antes.jpg" alt="O escritório antes: sacos, roupa e cabos espalhados" id="antesImg" style="clip-path:inset(0 50% 0 0)">
-            <span class="ba-label" style="left:10px">Antes</span>
-            <span class="ba-label" style="right:10px">Depois</span>
-            <div id="linha"><span class="knob" aria-hidden="true">⇆</span></div>
-            <input type="range" min="0" max="100" value="50" id="slider" aria-label="Arrasta para comparar o antes e o depois">
-          </div>
-          <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="47" fill="#FFFDF6" stroke="#C2381F" stroke-width="3"/>
-            <text x="50" y="42" text-anchor="middle" font-family="Archivo, system-ui, sans-serif" font-weight="900" font-size="15" letter-spacing="1" fill="#C2381F" textLength="66" lengthAdjust="spacingAndGlyphs">REVISTO</text>
-            <text x="50" y="62" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="22" fill="#C2381F">à mão</text>
-            <text x="50" y="76" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="9" fill="#C2381F" textLength="58" lengthAdjust="spacingAndGlyphs">encena. lisboa</text>
-          </svg>
+        <div class="ba">
+          <img src="img/depois.jpg" alt="O mesmo escritório depois: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
+          <img src="img/antes.jpg" alt="O escritório antes: sacos, roupa e cabos espalhados" id="antesImg" style="clip-path:inset(0 50% 0 0)">
+          <span class="ba-label" style="left:16px">Antes</span>
+          <span class="ba-label" style="right:16px">Depois</span>
+          <div id="linha"><span class="knob" aria-hidden="true">↔</span></div>
+          <input type="range" min="0" max="100" value="50" id="slider" aria-label="Arrasta para comparar o antes e o depois">
         </div>
-        <figcaption>Arrasta a imagem para comparar. Escritório em Alvalade, Lisboa, fotografado com o telemóvel.</figcaption>
+        <figcaption><span>Escritório em Alvalade, Lisboa. Fotografado com o telemóvel.</span><span>Arrasta para comparar</span></figcaption>
       </figure>
+
+      <ul class="trio" aria-label="O que fazemos">
+        <li><s>Vazia</s> → mobilada</li>
+        <li><s>Com tralha</s> → arrumada</li>
+        <li><s>Escura</s> → cheia de luz</li>
+      </ul>
     </div>
   </section>
 
   <section class="section" id="como">
     <div class="wrap sec">
-      <aside class="sec-label"><p class="eyebrow">01 — Como funciona</p></aside>
+      <aside class="sec-label"><p>Como funciona</p></aside>
       <div class="sec-main">
-      <div class="section-head">
-        <h2 class="h2">Três passos. Do telemóvel ao anúncio.</h2>
+        <div class="section-head">
+          <h2 class="h2">Três passos. Do telemóvel ao anúncio.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><h3 class="h3">Envias as fotos</h3><p>Até 8 fotos da casa, tiradas com o telemóvel. Escolhes uma para a amostra grátis e o estilo que queres.</p></li>
+          <li class="step reveal"><h3 class="h3">Vês a amostra</h3><p>Em cerca de um minuto aparece essa divisão arrumada e mobilada, com marca de água, para veres o resultado na tua casa.</p></li>
+          <li class="step reveal"><h3 class="h3">Recebes a casa pronta</h3><p>Se gostares da amostra, tratamos de todas as fotos e entregamo-las sem marca, verificadas uma a uma, no mesmo dia útil.</p></li>
+        </ol>
       </div>
-      <ol class="steps">
-        <li class="step tilt"><h3 class="h3">Envias as fotos</h3><p>Até 8 fotos da casa, tiradas com o telemóvel. Escolhes uma para a amostra grátis e o estilo que queres.</p></li>
-        <li class="step tilt"><h3 class="h3">Vês a amostra</h3><p>Em cerca de um minuto aparece essa divisão arrumada e mobilada, com marca de água, para veres o resultado na tua casa.</p></li>
-        <li class="step tilt"><h3 class="h3">Recebes a casa pronta</h3><p>Se gostares da amostra, tratamos de todas as fotos e entregamo-las sem marca, verificadas uma a uma, no mesmo dia útil.</p></li>
-      </ol>
-    </div>
     </div>
   </section>
 
-
-  <section class="section soft" id="um-dia">
+  <section class="section" id="um-dia">
     <div class="wrap sec">
-      <aside class="sec-label"><p class="eyebrow">02 — Um dia de uma casa</p></aside>
+      <aside class="sec-label"><p>Um dia de uma casa</p></aside>
       <div class="sec-main">
-      <div class="section-head">
-        <h2 class="h2">Do telemóvel ao anúncio. A amostra chega num minuto.</h2>
-        <p class="lead muted">Um quarto em Alvalade, fotografado à noite, com a cama por fazer. Foi isto que o cliente recebeu à primeira.</p>
-        <label class="switch"><input type="checkbox" id="ver-qa"><span class="switch-ui" aria-hidden="true"></span><span class="mono">Ver como revemos</span></label>
-      </div>
-      <ol class="timeline">
-        <li class="tl reveal" data-time="09:12">
-          <div class="tl-time"><span class="mono">09:12</span></div>
-          <div class="tl-body">
-            <h3 class="h3">Recebemos a foto.</h3>
-            <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia e uma lâmpada nua no teto.</p>
-            <figure><div class="rv rv-static"><img src="img/quarto-0-original.jpg" alt="Quarto original: cama com colcha às riscas, roupa amontoada numa poltrona e cómoda cheia de objetos" loading="lazy" decoding="async" width="1400" height="1050"><div class="qa" aria-hidden="true"><span class="qa-box qa-ref" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela · referência</span></div></div><figcaption class="mono">QUARTO_ALVALADE.JPG · original</figcaption></figure>
-          </div>
-        </li>
-        <li class="tl reveal" data-time="09:13">
-          <div class="tl-time"><span class="mono">09:13</span></div>
-          <div class="tl-body">
-            <h3 class="h3">A amostra está pronta.</h3>
-            <p class="muted">Estilo nórdico, cheio de luz: linho, carvalho claro, uma manta de malha grossa e um pendente de palhinha no lugar da lâmpada nua. A foto foi tirada à noite; a amostra chega de dia, como pedem os anúncios.</p>
-            <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=5" alt="Amostra: o mesmo quarto de dia, luminoso, cama feita com roupa de linho e manta de malha, pendente de palhinha e cómoda em carvalho" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">AMOSTRA_01.JPG · Virtual Staging</figcaption></figure>
-          </div>
-        </li>
-        <li class="tl tl-end reveal" data-time="14:30">
-          <div class="tl-time"><span class="mono">14:30</span></div>
-          <div class="tl-body">
-            <h3 class="h3">A casa toda, verificada e entregue.</h3>
-            <p class="muted">As outras fotos da casa são tratadas ao mesmo tempo. Com 1 ou com 8, chegam no mesmo dia útil, todas revistas por uma pessoa.</p>
-            <ul class="log mono">
-              <li><span>Janela e persiana</span><b>no mesmo sítio ✓</b></li>
-              <li><span>Paredes e sancas</span><b>sem alterações ✓</b></li>
-              <li><span>Chão de tacos</span><b>original ✓</b></li>
-              <li><span>Etiqueta</span><b>Virtual Staging ✓</b></li>
-              <li><span>Revista por</span><b>uma pessoa da equipa ✓</b></li>
-            </ul>
-          </div>
-        </li>
-      </ol>
+        <div class="section-head">
+          <h2 class="h2">Do telemóvel ao anúncio. A amostra chega num minuto.</h2>
+          <p class="lead muted">Um quarto em Alvalade, fotografado à noite, com a cama por fazer. Foi isto que o cliente recebeu à primeira.</p>
+          <label class="switch"><input type="checkbox" id="ver-qa"><span class="switch-ui" aria-hidden="true"></span><span>Ver como revemos</span></label>
+        </div>
+        <ol class="timeline">
+          <li class="tl reveal" data-time="09:12">
+            <div class="tl-time"><span class="mono">09:12</span></div>
+            <div class="tl-body">
+              <h3 class="h3">Recebemos a foto.</h3>
+              <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia e uma lâmpada nua no teto.</p>
+              <figure><div class="rv rv-static"><img src="img/quarto-0-original.jpg" alt="Quarto original: cama com colcha às riscas, roupa amontoada numa poltrona e cómoda cheia de objetos" loading="lazy" decoding="async" width="1400" height="1050"><div class="qa" aria-hidden="true"><span class="qa-box qa-ref" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela · referência</span></div></div><figcaption class="mono">quarto_alvalade.jpg · original</figcaption></figure>
+            </div>
+          </li>
+          <li class="tl reveal" data-time="09:13">
+            <div class="tl-time"><span class="mono">09:13</span></div>
+            <div class="tl-body">
+              <h3 class="h3">A amostra está pronta.</h3>
+              <p class="muted">Estilo nórdico, cheio de luz: linho, carvalho claro, uma manta de malha grossa e um pendente de palhinha no lugar da lâmpada nua. A foto foi tirada à noite; a amostra chega de dia, como pedem os anúncios.</p>
+              <figure><div class="rv"><img src="img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="img/quarto-1-amostra.jpg?v=5" alt="Amostra: o mesmo quarto de dia, luminoso, cama feita com roupa de linho e manta de malha, pendente de palhinha e cómoda em carvalho" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">amostra_01.jpg · Virtual Staging</figcaption></figure>
+            </div>
+          </li>
+          <li class="tl tl-end reveal" data-time="14:30">
+            <div class="tl-time"><span class="mono">14:30</span></div>
+            <div class="tl-body">
+              <h3 class="h3">A casa toda, verificada e entregue.</h3>
+              <p class="muted">As outras fotos da casa são tratadas ao mesmo tempo. Com 1 ou com 8, chegam no mesmo dia útil, todas revistas por uma pessoa.</p>
+              <ul class="log">
+                <li><span>Janela e persiana</span><b>no mesmo sítio</b></li>
+                <li><span>Paredes e sancas</span><b>sem alterações</b></li>
+                <li><span>Chão de tacos</span><b>original</b></li>
+                <li><span>Etiqueta</span><b>Virtual Staging</b></li>
+                <li><span>Revista por</span><b>uma pessoa da equipa</b></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
 
-      <div class="amb reveal" id="ambientes">
-        <h3 class="h2 amb-title">Uma divisão, vários ambientes.</h3>
-        <p class="lead muted">Escolhes o estilo que vende a tua casa. Mesmo quarto, mesma janela, mesmo chão. Muda tudo o resto.</p>
-        <div class="amb-frame">
-          <img class="amb-img on" src="img/quarto-estilo-nordico-noite.jpg" alt="Nórdico de noite: cortinados corridos, cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
-          <img class="amb-img" src="img/quarto-estilo-lisboa.jpg" alt="Lisboa de dia: cabeceira em palhinha, linho branco, almofadas em azul azulejo e oliveira" loading="lazy" decoding="async" width="1400" height="1045">
-          <img class="amb-img" src="img/quarto-estilo-midcentury.jpg" alt="Mid-century de dia: cama em nogueira, roupa de cama mostarda e azul, cadeirão de pele, gira-discos e espelho redondo" loading="lazy" decoding="async" width="1400" height="1045">
-          <img class="amb-img" src="img/quarto-estilo-classico.jpg" alt="Clássico de noite: cabeceira em veludo azul-tinta, cortinados de veludo corridos, candeeiros em latão, tapete antigo e uma pintura em moldura dourada" loading="lazy" decoding="async" width="1400" height="1045">
-          <span class="amb-bar" aria-hidden="true"><span></span></span>
+        <div class="amb reveal" id="ambientes">
+          <div class="amb-head">
+            <h3 class="h2">Uma divisão, vários ambientes.</h3>
+            <p class="muted">Escolhes o estilo que vende a tua casa. Mesmo quarto, mesma janela, mesmo chão. Muda tudo o resto.</p>
+          </div>
+          <div class="amb-frame">
+            <img class="amb-img on" src="img/quarto-estilo-nordico-noite.jpg" alt="Nórdico de noite: cortinados corridos, cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
+            <img class="amb-img" src="img/quarto-estilo-lisboa.jpg" alt="Lisboa de dia: cabeceira em palhinha, linho branco, almofadas em azul azulejo e oliveira" loading="lazy" decoding="async" width="1400" height="1045">
+            <img class="amb-img" src="img/quarto-estilo-midcentury.jpg" alt="Mid-century de dia: cama em nogueira, roupa de cama mostarda e azul, cadeirão de pele, gira-discos e espelho redondo" loading="lazy" decoding="async" width="1400" height="1045">
+            <img class="amb-img" src="img/quarto-estilo-classico.jpg" alt="Clássico de noite: cabeceira em veludo azul-tinta, cortinados de veludo corridos, candeeiros em latão, tapete antigo e uma pintura em moldura dourada" loading="lazy" decoding="async" width="1400" height="1045">
+            <span class="amb-bar" aria-hidden="true"><span></span></span>
+          </div>
+          <div class="amb-tabs" role="tablist" aria-label="Estilos">
+            <button class="amb-tab on" role="tab" aria-selected="true">Nórdico<small>de noite</small></button>
+            <button class="amb-tab" role="tab" aria-selected="false">Lisboa<small>de dia</small></button>
+            <button class="amb-tab" role="tab" aria-selected="false">Mid-century<small>de dia</small></button>
+            <button class="amb-tab" role="tab" aria-selected="false">Clássico<small>de noite</small></button>
+          </div>
         </div>
-        <div class="amb-tabs" role="tablist" aria-label="Estilos">
-          <button class="amb-tab on" role="tab" aria-selected="true">Nórdico<small>de noite</small></button>
-          <button class="amb-tab" role="tab" aria-selected="false">Lisboa<small>de dia</small></button>
-          <button class="amb-tab" role="tab" aria-selected="false">Mid-century<small>de dia</small></button>
-          <button class="amb-tab" role="tab" aria-selected="false">Clássico<small>de noite</small></button>
-        </div>
+        <div class="tl-cta"><a class="btn btn-lg btn-arrow" href="enviar.html">Ver a minha amostra grátis</a></div>
       </div>
-      <div class="tl-cta"><a class="btn btn-lg" href="enviar.html">Ver a minha amostra grátis</a></div>
-    </div>
     </div>
   </section>
 
   <section class="section" id="quem-somos">
     <div class="wrap sec">
-      <aside class="sec-label"><p class="eyebrow">03 — Quem somos</p></aside>
-      <div class="sec-main split">
-      <div class="stack-lg">
-        <h2 class="h2">Um estúdio pequeno. De propósito.</h2>
-        <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
-        <p class="body">Quando tiveres uma dúvida, falas com quem tratou da tua casa. Não com um robô, nem com um centro de apoio.</p>
+      <aside class="sec-label"><p>Quem somos</p></aside>
+      <div class="sec-main">
+        <div class="section-head"><h2 class="h2">Um estúdio pequeno. De propósito.</h2></div>
+        <div class="split">
+          <div class="stack-lg">
+            <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
+            <p class="body">Quando tiveres uma dúvida, falas com quem tratou da tua casa. Não com um robô, nem com um centro de apoio.</p>
+          </div>
+          <div class="stack-lg">
+            <ul class="checks" aria-label="O que verificamos em todas as fotos">
+              <li>Janelas e portas no mesmo sítio</li>
+              <li>Paredes e divisões sem alterações</li>
+              <li>Chão e tetos originais</li>
+              <li>Nenhum defeito escondido</li>
+              <li>Marcada como Virtual Staging</li>
+            </ul>
+            <p class="small muted">Uma imagem que engana o comprador é um problema para ti e para nós. Por isso nenhuma sai daqui sem ser vista.</p>
+          </div>
+        </div>
       </div>
-      <div class="stack-lg">
-        <h3 class="h3">O que verificamos em todas as fotos</h3>
-        <ul class="checks">
-          <li>Janelas e portas no mesmo sítio</li>
-          <li>Paredes e divisões sem alterações</li>
-          <li>Chão e tetos originais</li>
-          <li>Nenhum defeito escondido</li>
-          <li>Marcada como Virtual Staging</li>
-        </ul>
-        <p class="small muted">Uma imagem que engana o comprador é um problema para ti e para nós. Por isso nenhuma sai daqui sem ser vista.</p>
-      </div>
-    </div>
     </div>
   </section>
 
-  <section class="section soft" id="precos">
+  <section class="section" id="precos">
     <div class="wrap sec">
-      <aside class="sec-label"><p class="eyebrow">04 — Preços</p></aside>
+      <aside class="sec-label"><p>Preços</p></aside>
       <div class="sec-main">
-      <div class="section-head">
-        <h2 class="h2">Preço por casa. Não por foto.</h2>
-        <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
+        <div class="section-head">
+          <h2 class="h2">Preço por casa. Não por foto.</h2>
+          <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
+        </div>
+        <div class="prices">
+          <article class="price reveal">
+            <h3 class="h3">1 casa</h3>
+            <div><p class="amount">39&nbsp;€</p><p class="per">39 €/casa</p></div>
+            <p class="desc">Para a tua casa ou um imóvel difícil.</p>
+            <a class="btn btn-ghost btn-arrow" href="enviar.html">Começar</a>
+          </article>
+          <article class="price reveal">
+            <h3 class="h3">5 casas<span class="tag">o mais escolhido</span></h3>
+            <div><p class="amount">159&nbsp;€</p><p class="per">31,80 €/casa</p></div>
+            <p class="desc">Para quem angaria todos os meses.</p>
+            <a class="btn btn-arrow" href="enviar.html">Começar</a>
+          </article>
+          <article class="price reveal">
+            <h3 class="h3">10 casas</h3>
+            <div><p class="amount">279&nbsp;€</p><p class="per">27,90 €/casa</p></div>
+            <p class="desc">Para equipas e agências.</p>
+            <a class="btn btn-ghost btn-arrow" href="enviar.html">Começar</a>
+          </article>
+        </div>
+        <p class="note-box"><strong>Só pagas depois de ver.</strong> Mostramos-te primeiro uma divisão da tua casa mobilada, com marca de água. Se gostares, avançamos e recebes a versão final verificada. Se alguma foto final tiver um erro nosso, refazemos sem custo até ficar certa.</p>
       </div>
-      <div class="prices">
-        <article class="price tilt">
-          <h3 class="h3">1 casa</h3>
-          <p class="amount">39&nbsp;€</p>
-          <p class="per">39&nbsp;€/casa</p>
-          <p class="muted">Para a tua casa ou um imóvel difícil.</p>
-          <a class="btn btn-ghost" href="enviar.html">Começar</a>
-        </article>
-        <article class="price best tilt">
-          <span class="badge">Mais pedido</span>
-          <h3 class="h3">5 casas</h3>
-          <p class="amount">159&nbsp;€</p>
-          <p class="per">31,80&nbsp;€/casa</p>
-          <p>Para quem angaria todos os meses.</p>
-          <a class="btn" href="enviar.html">Começar</a>
-        </article>
-        <article class="price tilt">
-          <h3 class="h3">10 casas</h3>
-          <p class="amount">279&nbsp;€</p>
-          <p class="per">27,90&nbsp;€/casa</p>
-          <p class="muted">Para equipas e agências.</p>
-          <a class="btn btn-ghost" href="enviar.html">Começar</a>
-        </article>
-      </div>
-      <p class="note-box"><strong>Só pagas depois de ver.</strong> Mostramos-te primeiro uma divisão da tua casa mobilada, com marca de água. Se gostares, avançamos e recebes a versão final verificada. Se alguma foto final tiver um erro nosso, refazemos sem custo até ficar certa.</p>
-    </div>
     </div>
   </section>
 
   <section class="section" id="perguntas">
     <div class="wrap sec">
-      <aside class="sec-label"><p class="eyebrow">05 — FAQs</p></aside>
+      <aside class="sec-label"><p>Perguntas</p></aside>
       <div class="sec-main">
-      <div class="section-head">
-        <h2 class="h2">O que nos perguntam mais.</h2>
+        <div class="section-head"><h2 class="h2">O que nos perguntam mais.</h2></div>
+        <div class="faq">
+          <details><summary>Posso pôr estas fotos no Idealista ou no Imovirtual?</summary><p>Sim, desde que fique claro que são Virtual Staging e não escondam defeitos. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura. Se tivermos dúvidas sobre o que é fixo na casa, perguntamos-te antes de entregar.</p></details>
+          <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
+          <details><summary>E se a casa ainda estiver habitada?</summary><p>É o caso mais comum. Tiramos a desarrumação e os objetos pessoais e mobilamos de novo, no estilo que escolheres.</p></details>
+          <details><summary>Quanto tempo demora?</summary><p>A amostra aparece em cerca de um minuto. Depois de confirmares, a casa toda segue verificada no mesmo dia útil.</p></details>
+          <details><summary>E se quiser mudar alguma coisa?</summary><p>Diz-nos o quê. Cada foto inclui dois ajustes de gosto, como outro estilo, outra cor ou outro sofá. Erros nossos corrigimos sempre, sem custo.</p></details>
+          <details><summary>Com quem falo se houver um problema?</summary><p>Com a pessoa que tratou das tuas fotos. Sem tickets nem respostas automáticas.</p></details>
+        </div>
       </div>
-      <div class="faq">
-        <details><summary>Posso pôr estas fotos no Idealista ou no Imovirtual?</summary><p>Sim, desde que fique claro que são Virtual Staging e não escondam defeitos. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura. Se tivermos dúvidas sobre o que é fixo na casa, perguntamos-te antes de entregar.</p></details>
-        <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
-        <details><summary>E se a casa ainda estiver habitada?</summary><p>É o caso mais comum. Tiramos a desarrumação e os objetos pessoais e mobilamos de novo, no estilo que escolheres.</p></details>
-        <details><summary>Quanto tempo demora?</summary><p>A amostra aparece em cerca de um minuto. Depois de confirmares, a casa toda segue verificada no mesmo dia útil.</p></details>
-        <details><summary>E se quiser mudar alguma coisa?</summary><p>Diz-nos o quê. Cada foto inclui dois ajustes de gosto, como outro estilo, outra cor ou outro sofá. Erros nossos corrigimos sempre, sem custo.</p></details>
-        <details><summary>Com quem falo se houver um problema?</summary><p>Com a pessoa que tratou das tuas fotos. Sem tickets nem respostas automáticas.</p></details>
-      </div>
-    </div>
     </div>
   </section>
 
-  <section class="section closing yellow">
+  <section class="closing dark">
     <div class="wrap">
-      <h2 class="h2">Vê a tua casa mobilada.<br>Em um minuto.</h2>
-      <p class="lead">Escolhe uma foto e recebe a amostra em cerca de um minuto. Sem cartão, sem compromisso.</p>
-      <a class="btn btn-lg" href="enviar.html">Ver a amostra grátis</a>
+      <h2 class="h1">Vê a tua casa mobilada.</h2>
+      <div class="closing-row">
+        <p class="lead muted">Escolhe uma foto e recebe a amostra em cerca de um minuto. Sem cartão, sem compromisso.</p>
+        <a class="btn btn-lg btn-arrow" href="enviar.html">Ver a amostra grátis</a>
+      </div>
     </div>
   </section>
 </main>
@@ -436,10 +392,12 @@ body.ver-qa .qa{opacity:1}
       <a href="#como">Como funciona</a>
       <a href="#quem-somos">Quem somos</a>
       <a href="#precos">Preços</a>
-      <a href="#perguntas">FAQs</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="enviar.html">Amostra grátis</a>
     </nav>
     <p class="foot-legal">© 2026 encena. · Lisboa</p>
   </div>
+  <span class="wordmark" aria-hidden="true">encena.</span>
 </footer>
 
 <script>
@@ -480,7 +438,7 @@ body.ver-qa .qa{opacity:1}
     else el.classList.add("in");
     io.unobserve(el);
   }), { threshold: .35 });
-  document.querySelectorAll(".reveal,.tilt,.rv:not(.rv-static)").forEach((el) => io.observe(el));
+  document.querySelectorAll(".reveal,.rv:not(.rv-static)").forEach((el) => io.observe(el));
   // 1) Relógio fixo enquanto se lê "Um dia de uma casa"
   const sec = document.getElementById("um-dia"), clock = document.getElementById("clock");
   const items = [...document.querySelectorAll(".tl[data-time]")];
