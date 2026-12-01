@@ -39,6 +39,9 @@ PT = dict(
     cmp_label="Pacotes", cmp_1="1 casa", v_1="39 €", cmp_5="5 casas", v_5="169 € · 33,80 €/casa", cmp_10="10 casas", v_10="299 € · 29,90 €/casa",
     guarantee="Só pagas quando aprovares.",
     guarantee_sub="Se não ficar bem, não pagas nada.",
+    shoot_eyebrow="Também fotografamos", shoot_title="Em Lisboa, vamos lá e fotografamos a casa.",
+    shoot_text="149 € por casa: até 15 fotos editadas e o virtual staging de até 3 divisões vazias, incluído. No concelho de Lisboa; noutras cidades, fala connosco. Sem IVA.",
+    shoot_btn="Pedir uma sessão", shoot_href="sessao.html",
     price_fine="Preço de lançamento até 31 de março de 2027. Sem IVA. Os pacotes valem 6 meses, e cada casa só gasta um crédito quando a aprovares.",
     faq_title="Perguntas.",
     faq=faq([
@@ -85,6 +88,9 @@ EN = dict(
     cmp_label="Packs", cmp_1="1 home", v_1="€39", cmp_5="5 homes", v_5="€169 · €33.80/home", cmp_10="10 homes", v_10="€299 · €29.90/home",
     guarantee="You only pay once you approve.",
     guarantee_sub="If it isn't right, you pay nothing.",
+    shoot_eyebrow="We also shoot", shoot_title="In Lisbon, we come over and photograph the home.",
+    shoot_text="€149 a home: up to 15 edited photos and virtual staging of up to 3 empty rooms, included. In the city of Lisbon; elsewhere, get in touch. Excl. VAT.",
+    shoot_btn="Book a shoot", shoot_href="sessao-en.html",
     price_fine="Launch price until 31 March 2027. Excl. VAT. Packs last 6 months, and each home only uses a credit once you approve it.",
     faq_title="Questions.",
     faq=faq([
