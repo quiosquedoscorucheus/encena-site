@@ -224,14 +224,34 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       `<select class="uso" data-u="${i}" aria-label="Mostrar a foto ${i + 1} como">${USOS.map(([v, t]) => `<option value="${v}"${(usos.get(f) ?? "auto") === v ? " selected" : ""}>${t}${sugeridos.get(f) === v ? " (sugerido)" : ""}</option>`).join("")}</select></figure>`).join("");
     $("dica-amostra").hidden = files.length < 2;
   }
-  function add(list) {
-    for (const f of list) {
-      if (!/^image\/(jpeg|png|webp|heic)$/.test(f.type) && !/\.heic$/i.test(f.name)) continue;
+  // Fotos HEIC (iPhone) passam a JPEG aqui no navegador: o Chrome não as mostra e o gerador de imagens encrava com elas.
+  let heicLib = null;
+  const carregarHeic = () => heicLib ??= new Promise((ok, falha) => {
+    const s = document.createElement("script");
+    s.src = "js/heic2any.min.js";
+    s.onload = () => ok(window.heic2any); s.onerror = falha; document.head.appendChild(s);
+  });
+  const ehHeic = (f) => /^image\/hei[cf]$/.test(f.type) || /\.hei[cf]$/i.test(f.name);
+  async function paraJpeg(f) {
+    if (!ehHeic(f)) return f;
+    try {
+      const conv = await (await carregarHeic())({ blob: f, toType: "image/jpeg", quality: 0.9 });
+      const blob = Array.isArray(conv) ? conv[0] : conv;
+      return new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+    } catch { return f; }
+  }
+  async function add(list) {
+    const novos = [...list].filter((f) => /^image\/(jpeg|png|webp|heic|heif)$/.test(f.type) || /\.hei[cf]$/i.test(f.name));
+    if (novos.some(ehHeic)) { $("enviar").disabled = true; }
+    for (const original of novos) {
       if (files.length >= 8) break;
+      const f = await paraJpeg(original);
       files.push(f);
       locals.set(f, URL.createObjectURL(f));
       sugerir(f);
+      render();
     }
+    $("enviar").disabled = false;
     render();
   }
   // Sugere a divisão de cada foto (uma leitura rápida de uma versão pequena). O cliente pode sempre mudar.
