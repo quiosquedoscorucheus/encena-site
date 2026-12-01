@@ -72,11 +72,12 @@ T = [
 ('"erro": "esta fica com a nossa equipa · enviamos-ta verificada no mesmo dia útil"','"erro": "this one is with our team · we\'ll send it checked the same working day"'),
 ('"Não foi possível mostrar. Atualiza a página."','"Couldn\'t show this. Please refresh the page."'),
 ('`encena. · pedido ${PEDIDO.slice(0, 6).toUpperCase()} · pré-visualização`','`encena. · order ${PEDIDO.slice(0, 6).toUpperCase()} · preview`'),
-('`Foto ${f.ordem} · ${MSG[f.estado] || esc(f.estado)}`','`Photo ${f.ordem} · ${MSG[f.estado] || esc(f.estado)}`'),
+('`Foto ${f.ordem} · ${f.preview && !done','`Photo ${f.ordem} · ${f.preview && !done'),
 ('"Segue na versão final, depois do pagamento."','"Comes with the final set, after payment."'),
 ('"Está com a nossa equipa: enviamos-ta verificada no mesmo dia útil."','"It\'s with our team: we\'ll send it checked the same working day."'),
 ('"O teu pedido. Guarda este link para voltar a ver as pré-visualizações."','"Your order. Save this link to see your previews again."'),
 ('throw new Error(data.erro || "Algo correu mal. Tenta outra vez.")','throw new Error(data.erro_en || data.erro || "Something went wrong. Please try again.")'),
+('"amostra pronta · a dar os últimos retoques"','"sample ready · adding the finishing touches"'),
 ]
 falta = [a[:60] for a, b in T if a not in en]
 assert not falta, falta

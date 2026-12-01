@@ -489,11 +489,18 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
         if (!done) pend++;
         if (f.estado === "em revisão" || f.estado === "erro") rev++;
         c.querySelector(".estado").className = "estado " + (f.preview ? "ok" : done ? "rev" : "");
-        c.querySelector(".estado").textContent = `Photo ${f.ordem} · ${MSG[f.estado] || esc(f.estado)}`;
+        c.querySelector(".estado").textContent = `Photo ${f.ordem} · ${f.preview && !done ? "sample ready · adding the finishing touches" : (MSG[f.estado] || esc(f.estado))}`;
         const stage = c.querySelector(".stage");
+        const fonte = f.preview ? f.preview.split("?")[0] : "";
         if (f.preview && !stage.dataset.ok) {
-          stage.dataset.ok = "1";
+          stage.dataset.ok = "1"; stage.dataset.src = fonte;
           revelar(stage, f.id, f.preview);
+        } else if (f.preview && stage.dataset.src !== fonte) {
+          // A versão acabada substitui a pré-visualização rápida, no mesmo sítio.
+          stage.dataset.src = fonte;
+          const cv = stage.querySelector("canvas"); if (cv) carregar(f.id, f.preview, cv);
+        } else if (f.preview) {
+          // já mostrada: nada a fazer
         } else if (f.estado === "aguarda pagamento") {
           semPreview(stage, "Comes with the final set, after payment.");
         } else if (done && !f.preview) {
