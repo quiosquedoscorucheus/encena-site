@@ -170,43 +170,61 @@ body.ver-qa .qa{opacity:1}
   .tl-cta .btn,.closing .btn{width:100%}
 }
 </style>
-<style>@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+<link rel="stylesheet" href="motion.css?v=1">
+<style>@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
 @font-face{font-family:"Anton";src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--ink:#EDE9E1;--paper:#0B0B0A;--white:#161514;--soft:#121110;--muted:#8C877E;--line:rgba(237,233,225,.12);--line-strong:rgba(237,233,225,.6)}
-.site-header{background:rgba(11,11,10,.78)}
+.site-header{background:transparent;border:0}
 .btn{background:#EDE9E1;color:#0B0B0A;border-color:#EDE9E1}.btn:hover{background:#fff;color:#0B0B0A}
 .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}.btn-ghost:hover{background:#EDE9E1;color:#0B0B0A}
 .dark,.site-footer{background:#050505;color:#EDE9E1}
-.closing .btn{background:#EDE9E1;color:#0B0B0A}
-.switch-ui{background:#3A3835}.switch input:checked+.switch-ui{background:#EDE9E1}
-.clock{background:rgba(237,233,225,.92);color:#0B0B0A}.clock-bar{background:rgba(0,0,0,.15)}.clock-bar span{background:#0B0B0A}
 ::selection{background:#EDE9E1;color:#0B0B0A}
 
-.site-header{position:fixed;left:0;right:0;background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-.lis{font:400 12px/1 var(--mono);color:rgba(255,255,255,.75);white-space:nowrap}
-.nav a:not(.btn){color:rgba(255,255,255,.8)}.nav a:not(.btn):hover{color:#fff}.logo{color:#fff}
-.hf{position:relative;min-height:100svh;color:#fff;overflow:hidden;background:#000}
-.hf-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.1s ease,transform 2.4s ease;filter:brightness(.62)}
-.hf-img.on{opacity:1;transform:none}
-.hf .wrap{position:relative;z-index:1;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:var(--s6);padding-top:110px;padding-bottom:clamp(40px,6vw,80px)}
+.lis{font:400 12px/1 var(--mono);color:rgba(255,255,255,.75);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.lis i{width:6px;height:6px;border-radius:50%;background:#7BD88F;box-shadow:0 0 0 3px rgba(123,216,143,.2)}
+.lis.fechado i{background:#E0A458;box-shadow:0 0 0 3px rgba(224,164,88,.2)}
+.nav a:not(.btn){color:rgba(255,255,255,.78)}.logo{color:#fff}
+.hf{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:#000}
+.hf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%,transparent 55%,rgba(0,0,0,.6));pointer-events:none}
+.hf .wrap{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:var(--s6);padding-top:110px;padding-bottom:clamp(28px,4vw,56px)}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;align-self:center}
-.pills button{font:400 14px/1 var(--sans);color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-radius:999px;padding:10px 14px;cursor:pointer;transition:background .25s,color .25s}
-.pills button:hover{background:rgba(255,255,255,.24)}
-.pills button.on{background:#fff;color:#111}
-.hf-side{align-self:start;justify-self:end;max-width:30ch;font-size:15px;line-height:1.5;color:rgba(255,255,255,.85)}
+.pills button{position:relative;overflow:hidden;font:400 14px/1 var(--sans);color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:0;border-radius:999px;padding:11px 15px;cursor:pointer;transition:background .35s,color .35s,padding .45s cubic-bezier(.2,.7,.2,1)}
+.pills button:hover{background:rgba(255,255,255,.24);padding-left:22px}
+.pills button.on{background:#fff;color:#111;padding-left:22px}
+.pills button::before{content:"";position:absolute;left:10px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .3s}
+.pills button.on::before,.pills button:hover::before{opacity:1}
+.pills button .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:#111;opacity:.25}
+.pills button.on .bar.run{width:100%;transition:width var(--dur,4.5s) linear}
+.hf-side{align-self:start;justify-self:end;max-width:31ch;font-size:15px;line-height:1.5;color:rgba(255,255,255,.88);min-height:6.5em}
+.hf-side p{transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.hf-side p.out{opacity:0;transform:translateY(6px)}
 .hf-side .btn{margin-top:var(--s5)}
-.hf h1{grid-column:1/-1;align-self:end;font:300 clamp(56px,9.5vw,152px)/.92 "Newsreader",serif;letter-spacing:-.03em}
-.hf h1 span{display:block}.hf h1 span+span{padding-left:22%}
+.hf-title{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:end;gap:var(--s5)}
+.hf h1{font:300 clamp(56px,9vw,150px)/.9 "Newsreader",serif;letter-spacing:-.035em;position:relative}
+.hf h1 .l{display:block;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.hf h1 .l+.l{padding-left:22%}
 .hf h1 em{font-style:italic}
-.ba-sec{padding-top:clamp(80px,10vw,140px)}
+.hf h1 .st{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;transform:translateY(30%);filter:blur(8px);font-style:italic}
+.hf.estilo h1 .l{opacity:0;transform:translateY(-20%);filter:blur(8px)}
+.hf.estilo h1 .st{opacity:1;transform:none;filter:none;transition:opacity .6s .1s,transform .8s .1s cubic-bezier(.2,.7,.2,1),filter .6s .1s}
+.hf-cap{font:400 12px/1.5 var(--mono);color:rgba(255,255,255,.65);text-align:right;white-space:nowrap}
+.ba-sec{padding-block:clamp(80px,10vw,140px) 0}
 .ba-sec .h2{margin-bottom:var(--s6)}
-.h2{font-family:"Newsreader",serif;font-weight:300;letter-spacing:-.025em}
+.h2{font-family:"Newsreader",serif;font-weight:300;letter-spacing:-.03em}
 .price .amount{font-family:"Newsreader",serif;font-weight:300}
-.ba,.rv,.amb-frame{border-radius:12px}
-@media (max-width:760px){.hf .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}.hf-side{justify-self:start}.pills{flex-direction:row;flex-wrap:wrap;align-self:start}.hf h1 span+span{padding-left:12%}}
+.ba{border-radius:14px}
+@media (max-width:760px){
+  .hf .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-top:84px;gap:var(--s4)}
+  .hf-side{justify-self:start;min-height:0;order:2}
+  .pills{flex-direction:row;flex-wrap:wrap;align-self:start;order:1}
+  .pills button{padding:9px 12px;font-size:13px}.pills button:hover,.pills button.on{padding-left:18px}.pills button::before{left:8px}
+  .hf-title{order:3;flex-direction:column;align-items:flex-start}
+  .hf-cap{text-align:left}
+  .hf h1 .l+.l{padding-left:14%}
+  .lis span{display:none}
+}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -218,7 +236,6 @@ body.ver-qa .qa{opacity:1}
     <span class="lis" id="lis">Lisboa</span>
     <nav class="nav" aria-label="Principal">
       <a href="#como">Como funciona</a>
-      <a href="#um-dia">Exemplo</a>
       <a href="#precos">Preços</a>
       <a href="#perguntas">Perguntas</a>
       <a class="btn btn-sm" href="../enviar.html">Amostra grátis</a>
@@ -227,27 +244,31 @@ body.ver-qa .qa{opacity:1}
 </header>
 
 <main id="topo">
-  <section class="hf" id="hf">
-    <img class="hf-img on" src="../img/quarto-estilo-nordico-noite.jpg" alt="Quarto em estilo nórdico, de noite">
-    <img class="hf-img" src="../img/quarto-estilo-lisboa.jpg" alt="O mesmo quarto em estilo Lisboa" loading="lazy">
-    <img class="hf-img" src="../img/quarto-estilo-midcentury.jpg" alt="O mesmo quarto em estilo mid-century" loading="lazy">
-    <img class="hf-img" src="../img/quarto-estilo-classico.jpg" alt="O mesmo quarto em estilo clássico" loading="lazy">
+  <section class="hf" id="hf" aria-label="Um quarto em Alvalade, antes e em quatro estilos">
+    <canvas id="hf-cv" role="img" aria-label="O mesmo quarto: antes e mobilado em vários estilos"></canvas>
     <div class="wrap">
-      <ul class="pills" aria-label="Estilos">
-        <li><button class="on">Nórdico</button></li><li><button>Lisboa</button></li><li><button>Mid-century</button></li><li><button>Clássico</button></li><li><button data-all>Ver antes e depois ↓</button></li>
+      <ul class="pills" aria-label="Ver o quarto">
+        <li><button data-k="0">Antes<span class="bar"></span></button></li>
+        <li><button data-k="1">Nórdico<span class="bar"></span></button></li>
+        <li><button data-k="2">Lisboa<span class="bar"></span></button></li>
+        <li><button data-k="3">Mid-century<span class="bar"></span></button></li>
+        <li><button data-k="4">Clássico<span class="bar"></span></button></li>
       </ul>
       <div class="hf-side">
-        <p>Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista. Cada foto é revista à mão.</p>
+        <p id="hf-desc">Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista. Cada foto é revista à mão.</p>
         <a class="btn btn-arrow" href="../enviar.html">Ver a amostra grátis</a>
       </div>
-      <h1><span>Vendemos</span><span>o <em>sonho.</em></span></h1>
+      <div class="hf-title">
+        <h1><span class="l">Vendemos</span><span class="l">o <em>sonho.</em></span><span class="st" id="hf-st" aria-hidden="true"></span></h1>
+        <p class="hf-cap" id="hf-cap">Quarto em Alvalade<br>fotografado com o telemóvel</p>
+      </div>
     </div>
   </section>
   <section class="ba-sec" id="antes-depois">
     <div class="wrap">
-      <h2 class="h2">Mesmo quarto, mesma janela. Arrasta.</h2>
+      <h2 class="h2" data-split>Mesmo escritório, mesma janela. Arrasta.</h2>
       <figure class="compare">
-        <div class="ba">
+        <div class="ba" data-cursor="Arrasta" data-reveal>
           <img src="../img/depois.jpg" alt="O mesmo escritório depois: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
           <img src="../img/antes.jpg" alt="O escritório antes: sacos, roupa e cabos espalhados" id="antesImg" style="clip-path:inset(0 50% 0 0)">
           <span class="ba-label" style="left:16px">Antes</span>
@@ -265,9 +286,9 @@ body.ver-qa .qa{opacity:1}
       <aside class="sec-label"><p>Como funciona</p></aside>
       <div class="sec-main">
         <div class="section-head">
-          <h2 class="h2">Três passos. Do telemóvel ao anúncio.</h2>
+          <h2 class="h2" data-split>Três passos. Do telemóvel ao anúncio.</h2>
         </div>
-        <ol class="steps">
+        <ol class="steps" data-track>
           <li class="step reveal"><h3 class="h3">Envias as fotos</h3><p>Até 8 fotos da casa, tiradas com o telemóvel. Escolhes uma para a amostra grátis e o estilo que queres.</p></li>
           <li class="step reveal"><h3 class="h3">Vês a amostra</h3><p>Em cerca de um minuto aparece essa divisão arrumada e mobilada, com marca de água, para veres o resultado na tua casa.</p></li>
           <li class="step reveal"><h3 class="h3">Recebes a casa pronta</h3><p>Se gostares da amostra, tratamos de todas as fotos e entregamo-las sem marca, verificadas uma a uma, no mesmo dia útil.</p></li>
@@ -276,77 +297,12 @@ body.ver-qa .qa{opacity:1}
     </div>
   </section>
 
-  <section class="section" id="um-dia">
-    <div class="wrap sec">
-      <aside class="sec-label"><p>Um dia de uma casa</p></aside>
-      <div class="sec-main">
-        <div class="section-head">
-          <h2 class="h2">Do telemóvel ao anúncio. A amostra chega num minuto.</h2>
-          <p class="lead muted">Um quarto em Alvalade, fotografado à noite, com a cama por fazer. Foi isto que o cliente recebeu à primeira.</p>
-          <label class="switch"><input type="checkbox" id="ver-qa"><span class="switch-ui" aria-hidden="true"></span><span>Ver como revemos</span></label>
-        </div>
-        <ol class="timeline">
-          <li class="tl reveal" data-time="09:12">
-            <div class="tl-time"><span class="mono">09:12</span></div>
-            <div class="tl-body">
-              <h3 class="h3">Recebemos a foto.</h3>
-              <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia e uma lâmpada nua no teto.</p>
-              <figure><div class="rv rv-static"><img src="../img/quarto-0-original.jpg" alt="Quarto original: cama com colcha às riscas, roupa amontoada numa poltrona e cómoda cheia de objetos" loading="lazy" decoding="async" width="1400" height="1050"><div class="qa" aria-hidden="true"><span class="qa-box qa-ref" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela · referência</span></div></div><figcaption class="mono">quarto_alvalade.jpg · original</figcaption></figure>
-            </div>
-          </li>
-          <li class="tl reveal" data-time="09:13">
-            <div class="tl-time"><span class="mono">09:13</span></div>
-            <div class="tl-body">
-              <h3 class="h3">A amostra está pronta.</h3>
-              <p class="muted">Estilo nórdico, cheio de luz: linho, carvalho claro, uma manta de malha grossa e um pendente de palhinha no lugar da lâmpada nua. A foto foi tirada à noite; a amostra chega de dia, como pedem os anúncios.</p>
-              <figure><div class="rv"><img src="../img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="../img/quarto-1-amostra.jpg?v=5" alt="Amostra: o mesmo quarto de dia, luminoso, cama feita com roupa de linho e manta de malha, pendente de palhinha e cómoda em carvalho" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">amostra_01.jpg · Virtual Staging</figcaption></figure>
-            </div>
-          </li>
-          <li class="tl tl-end reveal" data-time="14:30">
-            <div class="tl-time"><span class="mono">14:30</span></div>
-            <div class="tl-body">
-              <h3 class="h3">A casa toda, verificada e entregue.</h3>
-              <p class="muted">As outras fotos da casa são tratadas ao mesmo tempo. Com 1 ou com 8, chegam no mesmo dia útil, todas revistas por uma pessoa.</p>
-              <ul class="log">
-                <li><span>Janela e persiana</span><b>no mesmo sítio</b></li>
-                <li><span>Paredes e sancas</span><b>sem alterações</b></li>
-                <li><span>Chão de tacos</span><b>original</b></li>
-                <li><span>Etiqueta</span><b>Virtual Staging</b></li>
-                <li><span>Revista por</span><b>uma pessoa da equipa</b></li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-
-        <div class="amb reveal" id="ambientes">
-          <div class="amb-head">
-            <h3 class="h2">Uma divisão, vários ambientes.</h3>
-            <p class="muted">Escolhes o estilo que vende a tua casa. Mesmo quarto, mesma janela, mesmo chão. Muda tudo o resto.</p>
-          </div>
-          <div class="amb-frame">
-            <img class="amb-img on" src="../img/quarto-estilo-nordico-noite.jpg" alt="Nórdico de noite: cortinados corridos, cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
-            <img class="amb-img" src="../img/quarto-estilo-lisboa.jpg" alt="Lisboa de dia: cabeceira em palhinha, linho branco, almofadas em azul azulejo e oliveira" loading="lazy" decoding="async" width="1400" height="1045">
-            <img class="amb-img" src="../img/quarto-estilo-midcentury.jpg" alt="Mid-century de dia: cama em nogueira, roupa de cama mostarda e azul, cadeirão de pele, gira-discos e espelho redondo" loading="lazy" decoding="async" width="1400" height="1045">
-            <img class="amb-img" src="../img/quarto-estilo-classico.jpg" alt="Clássico de noite: cabeceira em veludo azul-tinta, cortinados de veludo corridos, candeeiros em latão, tapete antigo e uma pintura em moldura dourada" loading="lazy" decoding="async" width="1400" height="1045">
-            <span class="amb-bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="amb-tabs" role="tablist" aria-label="Estilos">
-            <button class="amb-tab on" role="tab" aria-selected="true">Nórdico<small>de noite</small></button>
-            <button class="amb-tab" role="tab" aria-selected="false">Lisboa<small>de dia</small></button>
-            <button class="amb-tab" role="tab" aria-selected="false">Mid-century<small>de dia</small></button>
-            <button class="amb-tab" role="tab" aria-selected="false">Clássico<small>de noite</small></button>
-          </div>
-        </div>
-        <div class="tl-cta"><a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a minha amostra grátis</a></div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="quem-somos">
     <div class="wrap sec">
       <aside class="sec-label"><p>Quem somos</p></aside>
       <div class="sec-main">
-        <div class="section-head"><h2 class="h2">Um estúdio pequeno. De propósito.</h2></div>
+        <div class="section-head"><h2 class="h2" data-split>Um estúdio pequeno. De propósito.</h2></div>
         <div class="split">
           <div class="stack-lg">
             <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
@@ -372,7 +328,7 @@ body.ver-qa .qa{opacity:1}
       <aside class="sec-label"><p>Preços</p></aside>
       <div class="sec-main">
         <div class="section-head">
-          <h2 class="h2">Preço por casa. Não por foto.</h2>
+          <h2 class="h2" data-split>Preço por casa. Não por foto.</h2>
           <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
         </div>
         <div class="prices">
@@ -404,7 +360,7 @@ body.ver-qa .qa{opacity:1}
     <div class="wrap sec">
       <aside class="sec-label"><p>Perguntas</p></aside>
       <div class="sec-main">
-        <div class="section-head"><h2 class="h2">O que nos perguntam mais.</h2></div>
+        <div class="section-head"><h2 class="h2" data-split>O que nos perguntam mais.</h2></div>
         <div class="faq">
           <details><summary>Posso pôr estas fotos no Idealista ou no Imovirtual?</summary><p>Sim, desde que fique claro que são Virtual Staging e não escondam defeitos. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura. Se tivermos dúvidas sobre o que é fixo na casa, perguntamos-te antes de entregar.</p></details>
           <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
@@ -419,7 +375,7 @@ body.ver-qa .qa{opacity:1}
 
   <section class="closing dark">
     <div class="wrap">
-      <h2 class="h1">Vê a tua casa mobilada.</h2>
+      <h2 class="h1" data-split>Vê a tua casa mobilada.</h2>
       <div class="closing-row">
         <p class="lead muted">Escolhe uma foto e recebe a amostra em cerca de um minuto. Sem cartão, sem compromisso.</p>
         <a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a amostra grátis</a>
@@ -427,7 +383,6 @@ body.ver-qa .qa{opacity:1}
     </div>
   </section>
 </main>
-<div class="clock" id="clock" aria-hidden="true"><span class="mono clock-t" id="clock-t">09:12</span><span class="clock-bar"><span id="clock-fill"></span></span><span class="mono clock-end">14:30</span></div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -482,27 +437,7 @@ body.ver-qa .qa{opacity:1}
     io.unobserve(el);
   }), { threshold: .35 });
   document.querySelectorAll(".reveal,.rv:not(.rv-static)").forEach((el) => io.observe(el));
-  // 1) Relógio fixo enquanto se lê "Um dia de uma casa"
-  const sec = document.getElementById("um-dia"), clock = document.getElementById("clock");
-  const items = [...document.querySelectorAll(".tl[data-time]")];
-  const tEl = document.getElementById("clock-t"), fill = document.getElementById("clock-fill");
-  const min = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
-  const ini = min(items[0].dataset.time), fim = min(items[items.length - 1].dataset.time);
-  let tick = false;
-  const atualizar = () => {
-    tick = false;
-    const r = sec.getBoundingClientRect(), vh = innerHeight;
-    clock.classList.toggle("on", r.top < vh * .5 && r.bottom > vh * .6);
-    let atual = items[0];
-    for (const li of items) if (li.getBoundingClientRect().top < vh * .6) atual = li;
-    tEl.textContent = atual.dataset.time;
-    fill.style.width = ((min(atual.dataset.time) - ini) / (fim - ini) * 100) + "%";
-  };
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(atualizar); } }, { passive: true });
-  atualizar();
-  // 5) Ver como revemos
-  const t = document.getElementById("ver-qa");
-  t.addEventListener("change", () => document.body.classList.toggle("ver-qa", t.checked));
+
 }
 
 // Ambientes: troca de estilo com um toque, roda sozinho até o visitante escolher
@@ -525,7 +460,68 @@ body.ver-qa .qa{opacity:1}
   new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { ciclo(); o.disconnect(); } }), { threshold: .5 }).observe(box);
 })();
 </script>
-<script>{const im=[...document.querySelectorAll('.hf-img')],bt=[...document.querySelectorAll('.pills button')];let i=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;const show=n=>{i=n;im.forEach((x,k)=>x.classList.toggle('on',k===n));bt.forEach((x,k)=>x.classList.toggle('on',k===n))};bt.forEach((b,k)=>b.addEventListener('click',()=>{if(b.dataset.all){document.getElementById('antes-depois').scrollIntoView({behavior:'smooth'});return}auto=false;clearInterval(t);show(k)}));if(auto)t=setInterval(()=>show((i+1)%im.length),3500);
-const c=document.getElementById('lis');const f=()=>c.textContent='Lisboa '+new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit'}).format(new Date());if(c){f();setInterval(f,20000)}}</script>
+<script src="lenis.min.js"></script>
+<script src="motion.js?v=1"></script>
+<script>
+(() => {
+  const M = window.encena, cv = document.getElementById("hf-cv"), hf = document.getElementById("hf");
+  const srcs = ["../img/quarto-0-original.jpg", "../img/quarto-estilo-nordico-noite.jpg", "../img/quarto-estilo-lisboa.jpg", "../img/quarto-estilo-midcentury.jpg", "../img/quarto-estilo-classico.jpg"];
+  const nomes = ["Antes", "Nórdico", "Lisboa", "Mid-century", "Clássico"];
+  const desc = [
+    "A foto que o cliente nos enviou: à noite, com a cama por fazer e a roupa na poltrona.",
+    "Madeira cor de mel, linho e malha grossa. Candeeiros acesos e velas, ao fim do dia.",
+    "Cabeceira em palhinha, linho branco e almofadas azul azulejo. Luz de manhã.",
+    "Nogueira, mostarda e azul. Um cadeirão de pele e um gira-discos no canto.",
+    "Veludo azul-tinta, latão e uma pintura antiga. Cortinados corridos, à noite."];
+  const base = document.getElementById("hf-desc").textContent;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bts = [...document.querySelectorAll(".pills button")];
+  const st = document.getElementById("hf-st"), dEl = document.getElementById("hf-desc");
+  const E = M.interp(cv); let imgs = [], cur = 0, from = 0, t0 = 0, anim = false, auto = !calmo, timer;
+  const DUR = 1500;
+  const texto = (s) => { dEl.classList.add("out"); setTimeout(() => { dEl.textContent = s; dEl.classList.remove("out"); }, 250); };
+  const marcar = (k) => bts.forEach((b, i) => { b.classList.toggle("on", i === k); const bar = b.querySelector(".bar"); bar.classList.remove("run"); if (i === k && auto) { void bar.offsetWidth; bar.classList.add("run"); } });
+  const ir = (k, mostrarNome) => {
+    if (!imgs[k] || k === cur && !anim) { marcar(k); return; }
+    from = anim ? from : cur; cur = k; t0 = performance.now(); anim = !calmo; marcar(k);
+    if (calmo) E.draw(imgs[k]);
+    hf.classList.toggle("estilo", !!mostrarNome);
+    if (mostrarNome) { st.textContent = nomes[k]; texto(desc[k]); }
+  };
+  M.onFrame((t) => {
+    if (!anim) return;
+    const p = Math.min(1, (performance.now() - t0) / DUR);
+    E.draw(imgs[from], imgs[cur], p);
+    if (p >= 1) { anim = false; from = cur; }
+  });
+  const ciclo = () => { clearTimeout(timer); if (!auto) return; timer = setTimeout(() => { ir(cur >= 4 ? 1 : cur + 1); ciclo(); }, 4500); };
+  bts.forEach((b, k) => {
+    b.addEventListener("click", () => { auto = false; clearTimeout(timer); ir(k, true); });
+    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { auto = false; clearTimeout(timer); ir(k, true); } });
+  });
+  document.querySelector(".pills").addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    setTimeout(() => { if (!document.querySelector(".pills:hover")) { hf.classList.remove("estilo"); texto(base); } }, 900);
+  });
+  const resize = () => { E.fit(); E.draw(imgs[cur]); };
+  addEventListener("resize", resize);
+  Promise.all(srcs.map(E.loadImg)).then((l) => {
+    imgs = l; E.fit(); E.draw(imgs[0]); marcar(0);
+    // a chegada: o quarto desarrumado transforma-se no nórdico
+    setTimeout(() => { ir(1); ciclo(); }, calmo ? 0 : 1100);
+  });
+  // hora de Lisboa e estado do estúdio
+  const lis = document.getElementById("lis");
+  const hora = () => {
+    const f = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(new Date());
+    const g = (k) => (f.find((p) => p.type === k) || {}).value;
+    const h = +g("hour"), wd = g("weekday"), util = !/s[áa]b|dom/i.test(wd || "");
+    const aberto = util && h >= 9 && h < 19;
+    lis.classList.toggle("fechado", !aberto);
+    lis.innerHTML = "<i></i>Lisboa " + g("hour") + ":" + g("minute") + "<span>&nbsp;· " + (aberto ? "estúdio aberto" : "respondemos às 9h") + "</span>";
+  };
+  if (lis) { hora(); setInterval(hora, 20000); }
+})();
+</script>
 </body>
 </html>

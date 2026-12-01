@@ -170,26 +170,55 @@ body.ver-qa .qa{opacity:1}
   .tl-cta .btn,.closing .btn{width:100%}
 }
 </style>
-<style>@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+<link rel="stylesheet" href="motion.css?v=1">
+<style>@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
 @font-face{font-family:"Anton";src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{--paper:#E9E6DF;--soft:#E1DDD4}
-.hh{padding:clamp(24px,3vw,40px) 0 clamp(64px,8vw,110px);overflow:hidden}
-.mega{font:400 29vw/.82 "Anton",sans-serif;letter-spacing:-.01em;margin:0;text-align:center;white-space:nowrap;color:#141414;user-select:none}
-.hh .stage-wrap{position:relative;margin-top:-17vw;display:grid;place-items:center}
+body{padding-top:0}
+.hh{position:relative;padding:96px 0 clamp(56px,7vw,100px);overflow:hidden}
+.mega{font:400 29vw/.82 "Anton",sans-serif;letter-spacing:-.01em;margin:0;text-align:center;white-space:nowrap;color:#141414;user-select:none;will-change:transform}
+.mega .ch{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.1,1);transition-delay:calc(var(--i) * 70ms)}
+.mega-clip{overflow:hidden;padding-top:2vw}
+.hh.in .mega .ch{transform:none}
+.hh .stage-wrap{position:relative;margin-top:-17vw;display:grid;place-items:center;will-change:transform}
 .hh .compare{width:min(72vw,1000px);margin:0;position:relative;z-index:1}
-.hh .ba{aspect-ratio:4/3;border-radius:2px;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
+.hh .ba{aspect-ratio:4/3;border-radius:2px;box-shadow:0 40px 90px -30px rgba(0,0,0,.45)}
 .hh .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap);align-items:end;margin-top:clamp(40px,5vw,72px)}
-.hh .row .h3{font:400 clamp(28px,3.2vw,48px)/1 "Anton",sans-serif;text-transform:uppercase;letter-spacing:0}
+.hh .row .h3{font:400 clamp(28px,3.2vw,48px)/1.02 "Anton",sans-serif;text-transform:uppercase;letter-spacing:0}
 .hh .lead{margin-top:var(--s4)}
 .h2{font:400 clamp(40px,6vw,96px)/1.02 "Anton",sans-serif;text-transform:uppercase;letter-spacing:0}
-.closing .h1{font:400 clamp(56px,10vw,170px)/.88 "Anton",sans-serif;text-transform:uppercase;letter-spacing:0;max-width:none}
+.closing .h1{font:400 clamp(56px,10vw,170px)/.92 "Anton",sans-serif;text-transform:uppercase;letter-spacing:0;max-width:none}
 .price .amount{font:400 clamp(44px,5vw,72px)/1 "Anton",sans-serif;letter-spacing:0}
 .wordmark{font-family:"Anton",sans-serif;font-weight:400;letter-spacing:0;font-size:clamp(80px,24vw,380px)}
 .btn{border-radius:2px}
-@media (max-width:640px){.hh .compare{width:100%}.hh .stage-wrap{margin-top:-6vw}.hh .row{grid-template-columns:minmax(0,1fr)}.hh .btn{width:100%}}
+.outline{color:transparent;-webkit-text-stroke:1.5px #141414}
+.interp .outline{-webkit-text-stroke-color:#EDE9E1}
+.interp-stage{height:100%;width:auto;max-width:100%;aspect-ratio:4/3;justify-self:center}
+.interp-sticky{justify-items:stretch}
+.interp-head h2{font:400 clamp(36px,5vw,80px)/.95 "Anton",sans-serif;text-transform:uppercase;letter-spacing:0;max-width:none}
+/* Nuvem de fotos à volta do título (estilos) */
+.cloud{position:relative;height:220vh}
+.cloud-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.cloud-c{position:relative;z-index:2;text-align:center;max-width:640px;padding:0 var(--gutter)}
+.cloud-c h2{font:400 clamp(40px,6.4vw,104px)/.92 "Anton",sans-serif;text-transform:uppercase}
+.cloud-c p{margin:var(--s5) auto 0;max-width:36ch;color:var(--muted)}
+.cloud-c .btn{margin-top:var(--s6)}
+.cl{position:absolute;margin:0;will-change:transform;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.cl img{width:100%;height:100%;object-fit:cover}
+.cl figcaption{position:absolute;left:10px;bottom:8px;font:400 11px/1 var(--mono);color:#fff;background:rgba(0,0,0,.45);padding:4px 6px}
+@media (max-width:640px){
+  .interp-stage{height:auto;width:100%;align-self:center}
+  .cl{width:30vw!important}
+  .cl:nth-of-type(2),.cl:nth-of-type(3),.cl:nth-of-type(7),.cl:nth-of-type(8){display:none}
+  .cl:nth-of-type(1){left:4%!important;top:9%!important}
+  .cl:nth-of-type(4){right:4%!important;left:auto!important;top:13%!important}
+  .cl:nth-of-type(5){right:6%!important;left:auto!important;top:74%!important}
+  .cl:nth-of-type(6){left:5%!important;right:auto!important;top:78%!important}
+  .cloud-c h2{font-size:44px}
+}
+@media (max-width:640px){.hh{padding-top:76px}.hh .compare{width:100%}.hh .stage-wrap{margin-top:-6vw}.hh .row{grid-template-columns:minmax(0,1fr)}.hh .btn{width:100%}.cl figcaption{display:none}}
+@media (prefers-reduced-motion:reduce){.mega .ch{transform:none;transition:none}.cloud{height:auto}.cloud-sticky{position:relative}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -200,7 +229,6 @@ body.ver-qa .qa{opacity:1}
     <a class="logo" href="#topo" aria-label="encena. — página inicial">encena.</a>
     <nav class="nav" aria-label="Principal">
       <a href="#como">Como funciona</a>
-      <a href="#um-dia">Exemplo</a>
       <a href="#precos">Preços</a>
       <a href="#perguntas">Perguntas</a>
       <a class="btn btn-sm" href="../enviar.html">Amostra grátis</a>
@@ -209,12 +237,12 @@ body.ver-qa .qa{opacity:1}
 </header>
 
 <main id="topo">
-  <section class="hh">
+  <section class="hh" id="hh">
     <div class="wrap">
-      <p class="mega" aria-hidden="true">encena.</p>
-      <div class="stage-wrap">
+      <div class="mega-clip"><p class="mega" id="mega" aria-hidden="true"><span class="ch" style="--i:0">e</span><span class="ch" style="--i:1">n</span><span class="ch" style="--i:2">c</span><span class="ch" style="--i:3">e</span><span class="ch" style="--i:4">n</span><span class="ch" style="--i:5">a</span><span class="ch" style="--i:6">.</span></p></div>
+      <div class="stage-wrap" id="hh-stage">
       <figure class="compare">
-        <div class="ba">
+        <div class="ba" data-cursor="Arrasta" data-reveal>
           <img src="../img/depois.jpg" alt="O mesmo escritório depois: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
           <img src="../img/antes.jpg" alt="O escritório antes: sacos, roupa e cabos espalhados" id="antesImg" style="clip-path:inset(0 50% 0 0)">
           <span class="ba-label" style="left:16px">Antes</span>
@@ -226,9 +254,50 @@ body.ver-qa .qa{opacity:1}
       </figure>
       </div>
       <div class="row">
-        <div><h1 class="h3">Fotos que vendem casas. Revistas à mão.</h1>
+        <div><h1 class="h3" data-split>Fotos que vendem casas. Revistas à mão.</h1>
         <p class="lead muted">Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista.</p></div>
         <a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a amostra grátis</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto">
+    <div class="wrap">
+      <span class="mono">( o que fazemos )</span>
+      <p data-fill>Uma foto tirada com o telemóvel entra. Sai uma casa arrumada, mobilada e cheia de luz, igual à verdadeira: as mesmas janelas, o mesmo chão, as mesmas paredes. Cada foto é vista por uma pessoa antes de chegar até ti.</p>
+    </div>
+  </section>
+
+  <section class="interp" id="interp">
+    <div class="interp-sticky">
+      <div class="interp-head">
+        <h2>Desce. <span class="outline">Vê acontecer.</span></h2>
+        <span class="interp-meter">antes <i></i> amostra</span>
+      </div>
+      <div class="interp-stage" id="interp-stage">
+        <canvas id="interp-cv" role="img" aria-label="Quarto em Alvalade a passar de desarrumado, à noite, para mobilado em estilo nórdico, de dia"></canvas>
+        <div class="callout" data-x="53" data-y="28" data-tx="16" data-ty="-12"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Janela e persiana</b>no mesmo sítio</span></div>
+        <div class="callout" data-x="24" data-y="5" data-tx="4" data-ty="14"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Sancas</b>sem alterações</span></div>
+        <div class="callout" data-x="46" data-y="90" data-tx="20" data-ty="-8"><span class="dot"></span><span class="ln"></span><span class="tx"><b>Chão de tacos</b>original</span></div>
+      </div>
+      <div class="interp-foot"><span>Quarto em Alvalade, fotografado à noite com o telemóvel.</span><span>Amostra pronta em cerca de um minuto</span></div>
+    </div>
+  </section>
+
+  <section class="cloud" id="ambientes">
+    <div class="cloud-sticky">
+      <figure class="cl" data-d="1.0" style="left:6%;top:8%;width:15vw;aspect-ratio:3/4"><img src="../img/quarto-estilo-lisboa.jpg" alt="" loading="lazy"><figcaption>Lisboa</figcaption></figure>
+      <figure class="cl" data-d="1.6" style="left:24%;top:58%;width:13vw;aspect-ratio:4/3"><img src="../img/quarto-0-original.jpg" alt="" loading="lazy"><figcaption>Antes</figcaption></figure>
+      <figure class="cl" data-d="0.7" style="left:9%;top:66%;width:11vw;aspect-ratio:1"><img src="../img/antes.jpg" alt="" loading="lazy"><figcaption>Antes</figcaption></figure>
+      <figure class="cl" data-d="1.3" style="right:7%;top:6%;width:13vw;aspect-ratio:1"><img src="../img/quarto-estilo-midcentury.jpg" alt="" loading="lazy"><figcaption>Mid-century</figcaption></figure>
+      <figure class="cl" data-d="0.8" style="right:13%;top:38%;width:11vw;aspect-ratio:3/4"><img src="../img/quarto-estilo-classico.jpg" alt="" loading="lazy"><figcaption>Clássico</figcaption></figure>
+      <figure class="cl" data-d="1.8" style="right:5%;top:66%;width:16vw;aspect-ratio:4/3"><img src="../img/quarto-estilo-nordico-noite.jpg" alt="" loading="lazy"><figcaption>Nórdico</figcaption></figure>
+      <figure class="cl" data-d="1.2" style="left:40%;top:3%;width:10vw;aspect-ratio:4/3"><img src="../img/depois.jpg" alt="" loading="lazy"><figcaption>Depois</figcaption></figure>
+      <figure class="cl" data-d="2.1" style="left:44%;top:78%;width:12vw;aspect-ratio:4/3"><img src="../img/quarto-1-amostra.jpg" alt="" loading="lazy"><figcaption>Amostra</figcaption></figure>
+      <div class="cloud-c">
+        <h2>Quatro estilos.<br>Um deles é <span class="outline">o teu.</span></h2>
+        <p>Nórdico, Lisboa, Mid-century ou Clássico. A mesma divisão, a mesma janela, o mesmo chão.</p>
+        <a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a minha amostra grátis</a>
       </div>
     </div>
   </section>
@@ -238,9 +307,9 @@ body.ver-qa .qa{opacity:1}
       <aside class="sec-label"><p>Como funciona</p></aside>
       <div class="sec-main">
         <div class="section-head">
-          <h2 class="h2">Três passos. Do telemóvel ao anúncio.</h2>
+          <h2 class="h2" data-split>Três passos. Do telemóvel ao anúncio.</h2>
         </div>
-        <ol class="steps">
+        <ol class="steps" data-track>
           <li class="step reveal"><h3 class="h3">Envias as fotos</h3><p>Até 8 fotos da casa, tiradas com o telemóvel. Escolhes uma para a amostra grátis e o estilo que queres.</p></li>
           <li class="step reveal"><h3 class="h3">Vês a amostra</h3><p>Em cerca de um minuto aparece essa divisão arrumada e mobilada, com marca de água, para veres o resultado na tua casa.</p></li>
           <li class="step reveal"><h3 class="h3">Recebes a casa pronta</h3><p>Se gostares da amostra, tratamos de todas as fotos e entregamo-las sem marca, verificadas uma a uma, no mesmo dia útil.</p></li>
@@ -249,77 +318,12 @@ body.ver-qa .qa{opacity:1}
     </div>
   </section>
 
-  <section class="section" id="um-dia">
-    <div class="wrap sec">
-      <aside class="sec-label"><p>Um dia de uma casa</p></aside>
-      <div class="sec-main">
-        <div class="section-head">
-          <h2 class="h2">Do telemóvel ao anúncio. A amostra chega num minuto.</h2>
-          <p class="lead muted">Um quarto em Alvalade, fotografado à noite, com a cama por fazer. Foi isto que o cliente recebeu à primeira.</p>
-          <label class="switch"><input type="checkbox" id="ver-qa"><span class="switch-ui" aria-hidden="true"></span><span>Ver como revemos</span></label>
-        </div>
-        <ol class="timeline">
-          <li class="tl reveal" data-time="09:12">
-            <div class="tl-time"><span class="mono">09:12</span></div>
-            <div class="tl-body">
-              <h3 class="h3">Recebemos a foto.</h3>
-              <p class="muted">Cama por fazer, roupa na poltrona, cómoda cheia e uma lâmpada nua no teto.</p>
-              <figure><div class="rv rv-static"><img src="../img/quarto-0-original.jpg" alt="Quarto original: cama com colcha às riscas, roupa amontoada numa poltrona e cómoda cheia de objetos" loading="lazy" decoding="async" width="1400" height="1050"><div class="qa" aria-hidden="true"><span class="qa-box qa-ref" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela · referência</span></div></div><figcaption class="mono">quarto_alvalade.jpg · original</figcaption></figure>
-            </div>
-          </li>
-          <li class="tl reveal" data-time="09:13">
-            <div class="tl-time"><span class="mono">09:13</span></div>
-            <div class="tl-body">
-              <h3 class="h3">A amostra está pronta.</h3>
-              <p class="muted">Estilo nórdico, cheio de luz: linho, carvalho claro, uma manta de malha grossa e um pendente de palhinha no lugar da lâmpada nua. A foto foi tirada à noite; a amostra chega de dia, como pedem os anúncios.</p>
-              <figure><div class="rv"><img src="../img/quarto-0-original.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1050"><img class="rv-top" src="../img/quarto-1-amostra.jpg?v=5" alt="Amostra: o mesmo quarto de dia, luminoso, cama feita com roupa de linho e manta de malha, pendente de palhinha e cómoda em carvalho" loading="lazy" decoding="async" width="1400" height="1050"><span class="rv-line" aria-hidden="true"></span><div class="qa" aria-hidden="true"><span class="qa-box" style="top:15.3%;left:46.7%;width:12.8%;height:26.4%"></span><span class="qa-tag" style="top:9%;left:61%">janela ✓</span><span class="qa-tag" style="top:3%;left:22%">sancas ✓</span><span class="qa-tag" style="bottom:7%;left:40%">chão ✓</span></div></div><figcaption class="mono">amostra_01.jpg · Virtual Staging</figcaption></figure>
-            </div>
-          </li>
-          <li class="tl tl-end reveal" data-time="14:30">
-            <div class="tl-time"><span class="mono">14:30</span></div>
-            <div class="tl-body">
-              <h3 class="h3">A casa toda, verificada e entregue.</h3>
-              <p class="muted">As outras fotos da casa são tratadas ao mesmo tempo. Com 1 ou com 8, chegam no mesmo dia útil, todas revistas por uma pessoa.</p>
-              <ul class="log">
-                <li><span>Janela e persiana</span><b>no mesmo sítio</b></li>
-                <li><span>Paredes e sancas</span><b>sem alterações</b></li>
-                <li><span>Chão de tacos</span><b>original</b></li>
-                <li><span>Etiqueta</span><b>Virtual Staging</b></li>
-                <li><span>Revista por</span><b>uma pessoa da equipa</b></li>
-              </ul>
-            </div>
-          </li>
-        </ol>
-
-        <div class="amb reveal" id="ambientes">
-          <div class="amb-head">
-            <h3 class="h2">Uma divisão, vários ambientes.</h3>
-            <p class="muted">Escolhes o estilo que vende a tua casa. Mesmo quarto, mesma janela, mesmo chão. Muda tudo o resto.</p>
-          </div>
-          <div class="amb-frame">
-            <img class="amb-img on" src="../img/quarto-estilo-nordico-noite.jpg" alt="Nórdico de noite: cortinados corridos, cama com manta de malha, candeeiros acesos e velas" loading="lazy" decoding="async" width="1400" height="1045">
-            <img class="amb-img" src="../img/quarto-estilo-lisboa.jpg" alt="Lisboa de dia: cabeceira em palhinha, linho branco, almofadas em azul azulejo e oliveira" loading="lazy" decoding="async" width="1400" height="1045">
-            <img class="amb-img" src="../img/quarto-estilo-midcentury.jpg" alt="Mid-century de dia: cama em nogueira, roupa de cama mostarda e azul, cadeirão de pele, gira-discos e espelho redondo" loading="lazy" decoding="async" width="1400" height="1045">
-            <img class="amb-img" src="../img/quarto-estilo-classico.jpg" alt="Clássico de noite: cabeceira em veludo azul-tinta, cortinados de veludo corridos, candeeiros em latão, tapete antigo e uma pintura em moldura dourada" loading="lazy" decoding="async" width="1400" height="1045">
-            <span class="amb-bar" aria-hidden="true"><span></span></span>
-          </div>
-          <div class="amb-tabs" role="tablist" aria-label="Estilos">
-            <button class="amb-tab on" role="tab" aria-selected="true">Nórdico<small>de noite</small></button>
-            <button class="amb-tab" role="tab" aria-selected="false">Lisboa<small>de dia</small></button>
-            <button class="amb-tab" role="tab" aria-selected="false">Mid-century<small>de dia</small></button>
-            <button class="amb-tab" role="tab" aria-selected="false">Clássico<small>de noite</small></button>
-          </div>
-        </div>
-        <div class="tl-cta"><a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a minha amostra grátis</a></div>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="quem-somos">
     <div class="wrap sec">
       <aside class="sec-label"><p>Quem somos</p></aside>
       <div class="sec-main">
-        <div class="section-head"><h2 class="h2">Um estúdio pequeno. De propósito.</h2></div>
+        <div class="section-head"><h2 class="h2" data-split>Um estúdio pequeno. De propósito.</h2></div>
         <div class="split">
           <div class="stack-lg">
             <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
@@ -345,7 +349,7 @@ body.ver-qa .qa{opacity:1}
       <aside class="sec-label"><p>Preços</p></aside>
       <div class="sec-main">
         <div class="section-head">
-          <h2 class="h2">Preço por casa. Não por foto.</h2>
+          <h2 class="h2" data-split>Preço por casa. Não por foto.</h2>
           <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
         </div>
         <div class="prices">
@@ -377,7 +381,7 @@ body.ver-qa .qa{opacity:1}
     <div class="wrap sec">
       <aside class="sec-label"><p>Perguntas</p></aside>
       <div class="sec-main">
-        <div class="section-head"><h2 class="h2">O que nos perguntam mais.</h2></div>
+        <div class="section-head"><h2 class="h2" data-split>O que nos perguntam mais.</h2></div>
         <div class="faq">
           <details><summary>Posso pôr estas fotos no Idealista ou no Imovirtual?</summary><p>Sim, desde que fique claro que são Virtual Staging e não escondam defeitos. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura. Se tivermos dúvidas sobre o que é fixo na casa, perguntamos-te antes de entregar.</p></details>
           <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
@@ -392,7 +396,7 @@ body.ver-qa .qa{opacity:1}
 
   <section class="closing dark">
     <div class="wrap">
-      <h2 class="h1">Vê a tua casa mobilada.</h2>
+      <h2 class="h1" data-split>Vê a tua casa mobilada.</h2>
       <div class="closing-row">
         <p class="lead muted">Escolhe uma foto e recebe a amostra em cerca de um minuto. Sem cartão, sem compromisso.</p>
         <a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a amostra grátis</a>
@@ -400,7 +404,6 @@ body.ver-qa .qa{opacity:1}
     </div>
   </section>
 </main>
-<div class="clock" id="clock" aria-hidden="true"><span class="mono clock-t" id="clock-t">09:12</span><span class="clock-bar"><span id="clock-fill"></span></span><span class="mono clock-end">14:30</span></div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -455,27 +458,7 @@ body.ver-qa .qa{opacity:1}
     io.unobserve(el);
   }), { threshold: .35 });
   document.querySelectorAll(".reveal,.rv:not(.rv-static)").forEach((el) => io.observe(el));
-  // 1) Relógio fixo enquanto se lê "Um dia de uma casa"
-  const sec = document.getElementById("um-dia"), clock = document.getElementById("clock");
-  const items = [...document.querySelectorAll(".tl[data-time]")];
-  const tEl = document.getElementById("clock-t"), fill = document.getElementById("clock-fill");
-  const min = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
-  const ini = min(items[0].dataset.time), fim = min(items[items.length - 1].dataset.time);
-  let tick = false;
-  const atualizar = () => {
-    tick = false;
-    const r = sec.getBoundingClientRect(), vh = innerHeight;
-    clock.classList.toggle("on", r.top < vh * .5 && r.bottom > vh * .6);
-    let atual = items[0];
-    for (const li of items) if (li.getBoundingClientRect().top < vh * .6) atual = li;
-    tEl.textContent = atual.dataset.time;
-    fill.style.width = ((min(atual.dataset.time) - ini) / (fim - ini) * 100) + "%";
-  };
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(atualizar); } }, { passive: true });
-  atualizar();
-  // 5) Ver como revemos
-  const t = document.getElementById("ver-qa");
-  t.addEventListener("change", () => document.body.classList.toggle("ver-qa", t.checked));
+
 }
 
 // Ambientes: troca de estilo com um toque, roda sozinho até o visitante escolher
@@ -498,6 +481,57 @@ body.ver-qa .qa{opacity:1}
   new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { ciclo(); o.disconnect(); } }), { threshold: .5 }).observe(box);
 })();
 </script>
-
+<script src="lenis.min.js"></script>
+<script src="motion.js?v=1"></script>
+<script>
+(() => {
+  const M = window.encena, calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hh = document.getElementById("hh"); requestAnimationFrame(() => setTimeout(() => hh.classList.add("in"), 120));
+  const mega = document.getElementById("mega"), stg = document.getElementById("hh-stage");
+  // interpolação presa ao scroll
+  const sec = document.getElementById("interp"), cv = document.getElementById("interp-cv"), meter = document.querySelector(".interp-meter");
+  const E = M.interp(cv); let A, B, lastP = -1;
+  const calls = [...document.querySelectorAll(".callout")];
+  const posCalls = () => {
+    const r = cv.getBoundingClientRect();
+    calls.forEach((c) => {
+      const x = r.width * c.dataset.x / 100, y = r.height * c.dataset.y / 100;
+      const tx = x + r.width * c.dataset.tx / 100, ty = y + r.height * c.dataset.ty / 100;
+      c.style.left = "0px"; c.style.top = "0px";
+      const dot = c.querySelector(".dot"), ln = c.querySelector(".ln"), tt = c.querySelector(".tx");
+      dot.style.left = x + "px"; dot.style.top = y + "px";
+      const dx = tx - x, dy = ty - y; ln.style.left = x + "px"; ln.style.top = y + "px";
+      ln.style.width = Math.hypot(dx, dy) + "px"; ln.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
+      tt.style.left = (dx < 0 ? tx - tt.offsetWidth : tx) + "px"; tt.style.top = (ty - tt.offsetHeight / 2) + "px";
+    });
+  };
+  // a imagem do topo usa as mesmas proporções do canvas: 4:3 dentro da área
+  const fitStage = () => { E.fit(); posCalls(); lastP = -1; };
+  Promise.all(["../img/quarto-0-original.jpg", "../img/quarto-1-amostra.jpg?v=5"].map(E.loadImg)).then(([a, b]) => { A = a; B = b; fitStage(); });
+  addEventListener("resize", fitStage);
+  // nuvem de fotos
+  const cloud = document.getElementById("ambientes"), cls = [...cloud.querySelectorAll(".cl")];
+  M.onFrame((t, y, vh) => {
+    // herói: as letras ficam para trás, a foto avança
+    const hp = Math.min(1, y / vh);
+    if (!calmo) { mega.style.transform = "translateY(" + (hp * 22) + "%)"; stg.style.transform = "scale(" + (1 + hp * 0.06) + ")"; }
+    // interpolação
+    if (A) {
+      const r = sec.getBoundingClientRect();
+      const p = calmo ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - vh) * 1.15 - 0.05));
+      if (Math.abs(p - lastP) > 0.001) {
+        E.draw(A, B, p); lastP = p; meter.style.setProperty("--p", p);
+        calls.forEach((c, i) => c.classList.toggle("on", p > 0.92 + i * 0.02 || (calmo && true)));
+      }
+    }
+    // nuvem: cada foto com a sua profundidade
+    const cr = cloud.getBoundingClientRect();
+    if (cr.top < vh && cr.bottom > 0 && !calmo) {
+      const q = (vh - cr.top) / (cr.height + vh) - 0.5;
+      cls.forEach((c) => { const d = +c.dataset.d; c.style.transform = "translate3d(0," + (-q * d * 420) + "px,0) scale(" + (1 + Math.max(0, -q) * 0.15 * d) + ")"; });
+    }
+  });
+})();
+</script>
 </body>
 </html>
