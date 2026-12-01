@@ -3,6 +3,15 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 en = (R / "enviar.html").read_text()
 T = [
+('"aprovada": "versão final pronta",','"aprovada": "final version ready",'),
+('<h3>As tuas fotos finais.</h3><p>Em alta resolução, com a etiqueta “Virtually staged”. Os links valem 24 horas: volta a esta página para gerar novos.</p>','<h3>Your final photos.</h3><p>High resolution, with the “Virtually staged” label. Links last 24 hours: come back to this page for new ones.</p>'),
+('>Foto ${f.ordem}</a>','>Photo ${f.ordem}</a>'),
+('<h3>Pagamento recebido.</h3><p>Estamos a fazer a casa toda. A nossa equipa revê cada foto antes de a entregar, e as fotos finais aparecem aqui em 24 horas.</p>','<h3>Payment received.</h3><p>We are doing the whole home. Our team checks every photo before delivery, and the final photos appear here within 24 hours.</p>'),
+('<h3>Recebido.</h3><p>Vamos contactar-te para combinar o pagamento (${valor} €, sem IVA). Depois fazemos a casa toda e entregamos em 24 horas.</p>','<h3>Received.</h3><p>We will contact you to arrange payment (€${valor}, excl. VAT). Then we do the whole home and deliver within 24 hours.</p>'),
+('<h3>Gostas? Fazemos a casa toda.</h3><p>${fotos.length > 1 ? `As tuas ${fotos.length} fotos` : "A casa toda"} por ${valor} € (5 € por foto, nunca mais de 39 €, sem IVA). Só pagas depois de veres a amostra, e a nossa equipa revê cada foto antes de a entregar.</p>',
+ '<h3>Like it? We do the whole home.</h3><p>${fotos.length > 1 ? `Your ${fotos.length} photos` : "The whole home"} for €${valor} (€5 a photo, never more than €39, excl. VAT). You only pay after seeing the sample, and our team checks every photo before delivery.</p>'),
+('>Fazer a casa toda · ${valor} €</button>','>Do the whole home · €${valor}</button>'),
+('b.textContent = "Não conseguimos registar. Tenta outra vez.";','b.textContent = "We could not register it. Please try again.";'),
 ('"nova foto pedida": "precisamos de outra foto desta divisão",','"nova foto pedida": "we need another photo of this room",'),
 ('(f.mensagem || "Precisamos de outra foto desta divisão.") + " Volta a enviar em encena."','(f.mensagem || "We need another photo of this room.") + " Please send it again on encena."'),
 ('<strong>Para um resultado perfeito:</strong> foto na horizontal, à altura do peito, a partir de um canto · lente 1×, não a 0,5× · de dia, com os estores abertos.',

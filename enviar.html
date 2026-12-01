@@ -46,6 +46,10 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:2px solid var
 #resultado{display:none}
 #resultado>*+*{margin-top:var(--s4)}
 #resultado .h2{font-size:clamp(32px, 4vw, 52px)}
+.casa{margin-top:var(--s7);padding:var(--s6);border:1px solid var(--line);border-radius:16px;display:grid;gap:var(--s4)}
+.casa h3{font:500 clamp(24px,3vw,34px)/1.15 var(--sans);letter-spacing:-.035em}
+.casa p{color:var(--muted)}
+.casa .dl{display:flex;flex-wrap:wrap;gap:var(--s3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--s5);margin-top:var(--s6)!important}
 .card{display:grid;gap:10px}
 .card .stage{box-shadow:0 10px 30px rgba(17,17,17,.14)}
@@ -198,6 +202,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     <h2 class="h2">Recebido.</h2>
     <p id="resumo" class="lead"></p>
     <div class="grid" id="grid"></div>
+    <div class="casa" id="casa" hidden></div>
   </section>
 </div></main>
 
@@ -448,6 +453,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     "aguarda pagamento": "segue na versão final, depois do pagamento",
     "erro": "esta fica com a nossa equipa · enviamos-ta verificada no mesmo dia útil",
     "nova foto pedida": "precisamos de outra foto desta divisão",
+    "aprovada": "versão final pronta",
   };
 
   // ---------- Pré-visualização: desenhada num canvas (sem link direto para a imagem), com o n.º do pedido por cima ----------
@@ -512,6 +518,35 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   window.addEventListener("focus", () => document.body.classList.remove("escondido"));
   document.addEventListener("visibilitychange", () => { if (document.hidden && bmps.size) esconder(); else document.body.classList.remove("escondido"); });
 
+  // "Fazer a casa toda": aparece quando a amostra está pronta; depois mostra o pagamento, a revisão e, no fim, os downloads.
+  function casa(d, pedido) {
+    const p = d.pedido || {}, fotos = d.fotos || [], el = $("casa");
+    const amostra = fotos.some((f) => f.preview);
+    const valor = p.valor_eur || Math.min(39, 5 * Math.max(1, fotos.length));
+    let html = "";
+    if (p.entregue_em) {
+      html = `<h3>As tuas fotos finais.</h3><p>Em alta resolução, com a etiqueta “Virtually staged”. Os links valem 24 horas: volta a esta página para gerar novos.</p>
+        <div class="dl">${fotos.filter((f) => f.final).map((f) => `<a class="btn btn-sm" href="${esc(f.final)}" download>Foto ${f.ordem}</a>`).join("")}</div>`;
+    } else if (p.pago_em) {
+      html = `<h3>Pagamento recebido.</h3><p>Estamos a fazer a casa toda. A nossa equipa revê cada foto antes de a entregar, e as fotos finais aparecem aqui em 24 horas.</p>`;
+    } else if (p.avancar_em) {
+      html = `<h3>Recebido.</h3><p>Vamos contactar-te para combinar o pagamento (${valor} €, sem IVA). Depois fazemos a casa toda e entregamos em 24 horas.</p>`;
+    } else if (amostra) {
+      html = `<h3>Gostas? Fazemos a casa toda.</h3><p>${fotos.length > 1 ? `As tuas ${fotos.length} fotos` : "A casa toda"} por ${valor} € (5 € por foto, nunca mais de 39 €, sem IVA). Só pagas depois de veres a amostra, e a nossa equipa revê cada foto antes de a entregar.</p>
+        <div><button class="btn btn-arrow" type="button" id="avancar">Fazer a casa toda · ${valor} €</button></div>`;
+    }
+    el.innerHTML = html; el.hidden = !html;
+    const b = $("avancar");
+    if (b) b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await fetch(`${API}/encena-avancar`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pedido }) });
+        if (!r.ok) throw 0;
+        casa({ ...d, pedido: { ...p, avancar_em: new Date().toISOString(), valor_eur: valor } }, pedido);
+      } catch { b.disabled = false; b.textContent = "Não conseguimos registar. Tenta outra vez."; }
+    };
+  }
+
   async function poll(pedido, t0) {
     PEDIDO = pedido;
     let pend = 0, rev = 0;
@@ -545,6 +580,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
           semPreview(stage, "Está com a nossa equipa: enviamos-ta verificada no mesmo dia útil.");
         } else if (!done) espera(stage, f.id);
       }
+      casa(d, pedido);
     } catch { pend = 1; }
     const t = Date.now() - t0;
     if (pend && t < 20 * 60 * 1000) setTimeout(() => poll(pedido, t0), 4000);

@@ -57,7 +57,11 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
     <span class="linha"><button id="atualizar">Atualizar</button><button id="sair">Sair</button></span>
   </div></header>
   <main><div class="wrap">
-    <h2>Fotos</h2>
+    <h2>Por pagar</h2>
+    <div id="porpagar"></div>
+    <h2>Por entregar</h2>
+    <div id="porentregar"></div>
+    <h2>Fotos em revisão</h2>
     <div id="fotos"></div>
     <h2>Pedidos de sessão</h2>
     <div id="sessoes"></div>
@@ -112,11 +116,33 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
       ${s.morada ? `<p class="meta">Morada: ${esc(s.morada)}</p>` : ""}${s.disponibilidade ? `<p class="meta">Disponível: ${esc(s.disponibilidade)}</p>` : ""}${s.notas ? `<p class="meta">Notas: ${esc(s.notas)}</p>` : ""}
       <p class="linha" style="margin-top:10px"><select data-s="${s.id}">${op}</select></p></article>`;
   }
+  function porPagar(p) {
+    return `<article class="card"><h3>${esc(p.nome)} · ${esc(p.valor_eur)} €</h3>
+      <p class="meta">pediu ${ha(p.avancar_em)} · ${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""}${p.agencia ? " · " + esc(p.agencia) : ""}</p>
+      <p class="meta"><a href="${esc(p.link_cliente)}" target="_blank" rel="noopener">Página do cliente</a> · <a href="#" data-copiar="${esc(p.link_cliente)}">copiar link</a></p>
+      <div class="linha" style="margin-top:12px"><button class="p" data-pago="${p.id}">Marcar como pago e fazer a casa</button><span class="msg" id="pp-${p.id}"></span></div></article>`;
+  }
+  function porEntregar(p) {
+    const todas = p.fotos.length && p.fotos.every((f) => f.final);
+    const fs = p.fotos.map((f) => `<div class="imgs" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+        <figure><img src="${esc(f.original)}" alt="" loading="lazy"><figcaption><b>Foto ${f.ordem}</b> · original</figcaption></figure>
+        ${f.aprovada ? `<figure><img src="${esc(f.aprovada)}" alt="" loading="lazy"><figcaption>aprovada</figcaption></figure>` : `<figure><figcaption><span class="tag rev">${esc(f.estado)}</span>${f.erro ? esc(f.erro) : "ainda a preparar"}</figcaption></figure>`}
+        ${f.final ? `<figure><img src="${esc(f.final)}" alt="" loading="lazy"><figcaption><span class="tag ok">final</span><a href="${esc(f.final)}" target="_blank" rel="noopener">abrir</a></figcaption></figure>` : ""}
+        <figure><figcaption>${f.aprovada ? `<button class="${f.final ? "" : "p"}" data-final="${f.id}">${f.final ? "Refazer a final" : "Gerar versão final"}</button>` : ""}<span class="msg" id="s-${f.id}"></span></figcaption></figure>
+      </div>`).join("");
+    return `<article class="card"><h3>${esc(p.nome)} · ${esc(p.valor_eur)} € · pago ${ha(p.pago_em)}</h3>
+      <p class="meta">${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""} · <a href="${esc(p.link_cliente)}" target="_blank" rel="noopener">Página do cliente</a> · <a href="#" data-copiar="${esc(p.link_cliente)}">copiar link</a></p>
+      <p class="meta">As fotos com problemas aparecem também em "Fotos em revisão", com as ferramentas para as corrigir.</p>
+      ${fs}
+      <div class="linha" style="margin-top:12px"><button class="p" data-entregar="${p.id}" ${todas ? "" : "disabled"}>Entregar a casa ao cliente</button><span class="msg" id="pe-${p.id}">${todas ? "" : "Falta gerar a versão final de todas as fotos."}</span></div></article>`;
+  }
   async function carregar() {
     try {
       const d = await api();
       $("entrar").hidden = true; $("painel").hidden = false;
       $("fotos").innerHTML = d.fotos.length ? d.fotos.map(cartao).join("") : '<p class="vazio">Nada para rever.</p>';
+      $("porpagar").innerHTML = d.por_pagar.length ? d.por_pagar.map(porPagar).join("") : '<p class="vazio">Ninguém à espera de pagamento.</p>';
+      $("porentregar").innerHTML = d.por_entregar.length ? d.por_entregar.map(porEntregar).join("") : '<p class="vazio">Nada por entregar.</p>';
       $("sessoes").innerHTML = d.sessoes.length ? d.sessoes.map(sessao).join("") : '<p class="vazio">Sem pedidos.</p>';
     } catch (e) { if (e.message !== "401") alert("Não consegui carregar: " + e.message); }
   }
@@ -139,6 +165,26 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
     const t = e.target;
     if (t.matches(".imgs img")) { const d = document.createElement("div"); d.className = "lb"; d.innerHTML = `<img src="${t.src}">`; d.onclick = () => d.remove(); document.body.appendChild(d); return; }
     if (t.dataset.copiar) { e.preventDefault(); navigator.clipboard?.writeText(t.dataset.copiar); t.textContent = "copiado"; return; }
+    if (t.dataset.pago) {
+      if (!confirm("Confirmas que o pagamento já entrou? As restantes fotos vão ser feitas agora.")) return;
+      t.disabled = true; $("pp-" + t.dataset.pago).textContent = "A lançar as fotos…";
+      api({ acao: "pago", pedido_id: t.dataset.pago }).then((r) => { $("pp-" + t.dataset.pago).textContent = `Feito: ${r.lancadas} fotos a ser feitas.`; setTimeout(carregar, 2500); })
+        .catch((x) => { $("pp-" + t.dataset.pago).textContent = "Falhou: " + x.message; t.disabled = false; });
+      return;
+    }
+    if (t.dataset.final) {
+      const id = t.dataset.final; t.disabled = true; $("s-" + id).textContent = "A gerar a 2K e a pôr a etiqueta (até 1 min)…";
+      api({ acao: "final", foto_id: id }).then((r) => { $("s-" + id).textContent = r.nota === "2K" ? "Pronta, a 2K." : "Pronta. Nota: " + r.nota; setTimeout(carregar, 1500); })
+        .catch((x) => { $("s-" + id).textContent = "Falhou: " + x.message; t.disabled = false; });
+      return;
+    }
+    if (t.dataset.entregar) {
+      if (!confirm("Viste todas as fotos finais? O cliente passa a poder descarregá-las.")) return;
+      t.disabled = true;
+      api({ acao: "entregar", pedido_id: t.dataset.entregar }).then((r) => { $("pe-" + t.dataset.entregar).textContent = "Entregue. Link para o cliente copiado."; navigator.clipboard?.writeText(r.link); setTimeout(carregar, 2500); })
+        .catch((x) => { $("pe-" + t.dataset.entregar).textContent = "Falhou: " + x.message; t.disabled = false; });
+      return;
+    }
     const a = t.dataset.a, f = t.dataset.f;
     if (!a || t.type === "file") return;
     if (a === "aprovar") agir(t, { acao: a, foto_id: f, path: t.dataset.p }, "A aprovar e a retocar (1–3 min)…");
