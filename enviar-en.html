@@ -447,6 +447,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     "em revisão": "this one is with our team · we'll send it checked the same working day",
     "aguarda pagamento": "comes with the final set, after payment",
     "erro": "this one is with our team · we'll send it checked the same working day",
+    "nova foto pedida": "we need another photo of this room",
   };
 
   // ---------- Pré-visualização: desenhada num canvas (sem link direto para a imagem), com o n.º do pedido por cima ----------
@@ -520,7 +521,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       for (const f of d.fotos || []) {
         const c = $("c-" + f.id);
         if (!c) continue;
-        const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada" || f.estado === "aguarda pagamento";
+        const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada" || f.estado === "aguarda pagamento" || f.estado === "nova foto pedida";
         if (!done) pend++;
         if (f.estado === "em revisão" || f.estado === "erro") rev++;
         c.querySelector(".estado").className = "estado " + (f.preview ? "ok" : done ? "rev" : "");
@@ -536,6 +537,8 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
           const cv = stage.querySelector("canvas"); if (cv) carregar(f.id, f.preview, cv);
         } else if (f.preview) {
           // já mostrada: nada a fazer
+        } else if (f.estado === "nova foto pedida") {
+          semPreview(stage, (f.mensagem || "We need another photo of this room.") + " Please send it again on encena.");
         } else if (f.estado === "aguarda pagamento") {
           semPreview(stage, "Comes with the final set, after payment.");
         } else if (done && !f.preview) {

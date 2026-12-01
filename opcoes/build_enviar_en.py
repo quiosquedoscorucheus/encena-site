@@ -3,6 +3,8 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 en = (R / "enviar.html").read_text()
 T = [
+('"nova foto pedida": "precisamos de outra foto desta divisão",','"nova foto pedida": "we need another photo of this room",'),
+('(f.mensagem || "Precisamos de outra foto desta divisão.") + " Volta a enviar em encena."','(f.mensagem || "We need another photo of this room.") + " Please send it again on encena."'),
 ('<strong>Para um resultado perfeito:</strong> foto na horizontal, à altura do peito, a partir de um canto · lente 1×, não a 0,5× · de dia, com os estores abertos.',
  '<strong>For a perfect result:</strong> landscape, at chest height, from a corner · 1× lens, not 0.5× · in daylight, with the blinds open.'),
 ('`Foto ${i + 1}: ${a.join(", ")}.`','`Photo ${i + 1}: ${a.join(", ")}.`'),
