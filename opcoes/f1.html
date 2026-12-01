@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>encena. · opção F · Geist</title>
+<meta name="description" content="Virtual staging para consultores imobiliários: fotos arrumadas e mobiladas, revistas por uma pessoa e marcadas como Virtual Staging. Amostra grátis de uma divisão: só pagas depois de veres a tua casa.">
+<link rel="preload" href="../fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=20261201a">
+<style>
+/* Herói: título enorme, depois a imagem a toda a largura */
+.hero{padding-block:clamp(56px, 9vw, 132px) 0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);align-items:end}
+.hero-side>*+*{margin-top:var(--s5)}
+.hero-side .btn{margin-top:var(--s6)}
+.hero-note{font-size:14px;color:var(--muted);margin-left:var(--s4)}
+.compare{margin:clamp(40px, 6vw, 88px) 0 0}
+.ba{position:relative;aspect-ratio:16/10;overflow:hidden;background:#DCD7CC;border-radius:var(--radius)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#linha{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.95);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font:400 13px/1 var(--mono);color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.ba:has(input:focus-visible) .knob{outline:2px solid var(--accent);outline-offset:2px}
+.ba-label{position:absolute;bottom:16px;font:400 12px/1 var(--mono);color:#fff;background:rgba(20,20,20,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px;pointer-events:none}
+.compare figcaption{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s4) 0;font-size:13px;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(40px, 6vw, 80px)}
+.trio li{list-style:none;padding:var(--s5) var(--s5) var(--s5) 0;font-size:clamp(18px, 1.7vw, 24px);letter-spacing:-.025em;line-height:1.2}
+.trio li+li{border-left:1px solid var(--line);padding-left:var(--s5)}
+.trio s{color:var(--muted);text-decoration-thickness:1px}
+.trio{padding:0;margin-bottom:0}
+
+/* Grelha editorial: etiqueta à esquerda, conteúdo à direita */
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gap);align-items:start}
+.sec-label{position:sticky;top:96px;font-size:14px;color:var(--muted)}
+.sec-label p::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin:0 10px 2px 0}
+
+/* Passos: três colunas separadas por linhas */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:passo}
+.step{padding:var(--s5) var(--s5) 0 0;counter-increment:passo}
+.step+.step{border-left:1px solid var(--line);padding-left:var(--s5)}
+.step::before{content:counter(passo, decimal-leading-zero);display:block;font:400 12px/1 var(--mono);color:var(--muted);margin-bottom:var(--s8)}
+.step p{margin-top:var(--s3);color:var(--muted);font-size:15px;line-height:1.55}
+
+/* Um dia de uma casa */
+.timeline{list-style:none;margin:0;padding:0}
+.tl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s5);padding-block:var(--s6);border-top:1px solid var(--line)}
+.tl-time .mono{font-size:13px;color:var(--muted)}
+.tl-body>*+*{margin-top:var(--s2)}
+.tl-body>p{font-size:15px;line-height:1.55;max-width:56ch}
+.tl-body figure{margin:var(--s5) 0 0;max-width:720px}
+.tl-body figcaption{margin-top:var(--s2);color:var(--muted);font-size:12px}
+.tl-body .log{list-style:none;margin:var(--s5) 0 0;padding:0;max-width:520px;border-top:1px solid var(--line)}
+.log li{display:flex;justify-content:space-between;gap:var(--s3);padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.log b{font-weight:400;color:var(--ink)}
+.log span{color:var(--muted)}
+.tl-cta{margin-top:var(--s7)}
+
+.rv{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);background:#DCD7CC}
+.rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-top{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
+.rv-line{position:absolute;top:0;bottom:0;left:0;width:1px;background:#fff;opacity:0;transition:left 1.6s cubic-bezier(.65,0,.35,1),opacity .3s}
+.rv.go .rv-top{clip-path:inset(0 0 0 0)}
+.rv.go .rv-line{left:100%;opacity:1}
+.rv.done .rv-line{opacity:0}
+
+/* Ver como revemos: grelha técnica */
+.qa{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+  background-size:10% 10%,10% 10%}
+body.ver-qa .qa{opacity:1}
+.qa-box{position:absolute;border:1px solid #fff;background:rgba(255,255,255,.08)}
+.qa-ref{border-style:dashed}
+.qa-tag{position:absolute;font:400 11px/1 var(--mono);background:#fff;color:var(--ink);padding:5px 7px;border-radius:2px;white-space:nowrap}
+.switch{display:inline-flex;align-items:center;gap:var(--s3);cursor:pointer;user-select:none;font-size:14px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-ui{width:36px;height:20px;border-radius:999px;background:#CFCAC0;position:relative;transition:background .2s}
+.switch-ui::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+.switch-ui{background:var(--ink)}
+.switch input:checked+.switch-ui::after{transform:translateX(16px)}
+.switch input:focus-visible+.switch-ui{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Relógio discreto enquanto se lê a linha do tempo */
+.clock{position:fixed;left:50%;bottom:16px;z-index:30;display:flex;align-items:center;gap:var(--s3);background:rgba(20,20,20,.9);color:var(--paper);padding:9px 16px;border-radius:999px;transform:translate(-50%,160%);transition:transform .4s cubic-bezier(.2,.7,.2,1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.clock.on{transform:translate(-50%,0)}
+.clock-t{font-size:13px;min-width:5ch}
+.clock-end{font-size:12px;opacity:.5}
+.clock-bar{width:110px;height:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.clock-bar span{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+
+/* Ambientes */
+.amb{margin-top:var(--section);padding-top:var(--s7);border-top:1px solid var(--line)}
+.amb-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:end;margin-bottom:var(--s6)}
+.amb-frame{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:#DCD7CC}
+.amb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity .9s ease,transform 1.4s ease}
+.amb-img.on{opacity:1;transform:none}
+.amb-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.25)}
+.amb-bar span{display:block;height:100%;width:0;background:#fff}
+.amb-bar.run span{width:100%;transition:width 4s linear}
+.amb-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;border-top:1px solid var(--line)}
+.amb-tab{font:400 15px/1.2 var(--sans);letter-spacing:-.01em;background:none;color:var(--muted);border:0;border-top:1px solid transparent;margin-top:-1px;padding:14px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;transition:color .2s,border-color .2s}
+.amb-tab small{font:400 12px/1 var(--mono);opacity:.8}
+.amb-tab:hover{color:var(--ink)}
+.amb-tab.on{color:var(--ink);border-top-color:var(--ink)}
+
+/* Quem somos */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.checks li{display:flex;justify-content:space-between;gap:var(--s3);padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.checks li::after{content:"Sempre";font:400 12px/1.6 var(--mono);color:var(--muted)}
+
+/* Preços: uma tabela, não cartões */
+.prices{border-top:1px solid var(--line-strong)}
+.price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr) auto;gap:var(--s5);align-items:center;padding:var(--s6) 0;border-bottom:1px solid var(--line)}
+.price .h3{font-size:clamp(20px, 2vw, 26px);letter-spacing:-.03em}
+.price .amount{font:500 clamp(36px, 4vw, 56px)/1 var(--sans);letter-spacing:-.05em}
+.price .per{font:400 12px/1.4 var(--mono);color:var(--muted);margin-top:6px}
+.price .desc{color:var(--muted);font-size:15px}
+.price .tag{font:400 12px/1 var(--mono);color:var(--muted);display:block;margin-top:8px}
+.note-box{margin-top:var(--s6);max-width:62ch;font-size:15px;color:var(--muted)}
+.note-box strong{color:var(--ink);font-weight:500}
+
+/* Perguntas */
+.faq{border-top:1px solid var(--line-strong)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);align-items:center;padding:22px 0;font:400 clamp(17px, 1.5vw, 20px)/1.3 var(--sans);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--muted);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:22px;max-width:60ch;color:var(--muted);font-size:15px}
+
+/* Fecho escuro */
+.closing{padding-block:var(--section)}
+.closing .h1{max-width:12ch}
+.closing-row{display:flex;justify-content:space-between;align-items:end;gap:var(--gap);margin-top:var(--s7);flex-wrap:wrap}
+.closing .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.closing .btn:hover{background:#fff}
+
+/* Entradas suaves */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .rv-top{clip-path:none;transition:none}.rv-line{display:none}
+  .clock{transition:none}
+  .amb-img{transition:none;transform:none}.amb-bar{display:none}
+}
+
+@media (max-width:900px){
+  .hero-top,.split,.amb-head{grid-template-columns:minmax(0,1fr)}
+  .sec{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .sec-label{position:static}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step,.step+.step{border-left:0;padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+  .step::before{margin-bottom:var(--s4)}
+  .price{grid-template-columns:minmax(0,1fr) auto;row-gap:var(--s3)}
+  .price .desc{grid-column:1/-1;order:3}
+  .price .btn{grid-column:1/-1;order:4;justify-self:start}
+}
+@media (max-width:640px){
+  .hero{padding-top:var(--s7)}
+  .hero-side .btn{margin-top:var(--s4);width:100%}
+  .hero-note{display:block;margin:10px 0 0;text-align:center}
+  .ba{aspect-ratio:4/3}
+  .compare{margin-top:var(--s6)}
+  .compare figcaption span+span{display:none}
+  .trio{grid-template-columns:minmax(0,1fr);margin-top:var(--s5)}
+  .trio li,.trio li+li{border-left:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tl{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .amb-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl-cta .btn,.closing .btn{width:100%}
+}
+</style>
+<link rel="stylesheet" href="motion.css?v=1">
+<style>@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-latin-300-italic.woff2) format("woff2");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Anton";src:url(../fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#EDE9E1;--paper:#0B0B0A;--white:#161514;--soft:#121110;--muted:#8C877E;--line:rgba(237,233,225,.12);--line-strong:rgba(237,233,225,.6)}
+.site-header{background:transparent;border:0}
+.btn{background:#EDE9E1;color:#0B0B0A;border-color:#EDE9E1}.btn:hover{background:#fff;color:#0B0B0A}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}.btn-ghost:hover{background:#EDE9E1;color:#0B0B0A}
+.dark,.site-footer{background:#050505;color:#EDE9E1}
+::selection{background:#EDE9E1;color:#0B0B0A}
+
+.lis{font:400 12px/1 var(--mono);color:rgba(255,255,255,.75);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.lis i{width:6px;height:6px;border-radius:50%;background:#7BD88F;box-shadow:0 0 0 3px rgba(123,216,143,.2)}
+.lis.fechado i{background:#E0A458;box-shadow:0 0 0 3px rgba(224,164,88,.2)}
+.nav a:not(.btn){color:rgba(255,255,255,.78)}.logo{color:#fff}
+.hf{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:#000}
+.hf canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%,transparent 55%,rgba(0,0,0,.6));pointer-events:none}
+.hf .wrap{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:var(--s6);padding-top:110px;padding-bottom:clamp(28px,4vw,56px)}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;align-self:center}
+.pills button{position:relative;overflow:hidden;font:400 14px/1 var(--sans);color:#fff;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:0;border-radius:999px;padding:11px 15px;cursor:pointer;transition:background .35s,color .35s,padding .45s cubic-bezier(.2,.7,.2,1)}
+.pills button:hover{background:rgba(255,255,255,.24);padding-left:22px}
+.pills button.on{background:#fff;color:#111;padding-left:22px}
+.pills button::before{content:"";position:absolute;left:10px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .3s}
+.pills button.on::before,.pills button:hover::before{opacity:1}
+.pills button .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:#111;opacity:.25}
+.pills button.on .bar.run{width:100%;transition:width var(--dur,4.5s) linear}
+.hf-side{align-self:start;justify-self:end;max-width:31ch;font-size:15px;line-height:1.5;color:rgba(255,255,255,.88);min-height:6.5em}
+.hf-side p{transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.hf-side p.out{opacity:0;transform:translateY(6px)}
+.hf-side .btn{margin-top:var(--s5)}
+.hf-title{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:end;gap:var(--s5)}
+.hf h1{font:300 clamp(56px,9vw,150px)/.9 "Newsreader",serif;letter-spacing:-.035em;position:relative}
+.hf h1 .l{display:block;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
+.hf h1 .l+.l{padding-left:22%}
+.hf h1 em{font-style:italic}
+.hf h1 .st{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;transform:translateY(30%);filter:blur(8px);font-style:italic}
+.hf.estilo h1 .l{opacity:0;transform:translateY(-20%);filter:blur(8px)}
+.hf.estilo h1 .st{opacity:1;transform:none;filter:none;transition:opacity .6s .1s,transform .8s .1s cubic-bezier(.2,.7,.2,1),filter .6s .1s}
+.hf-cap{font:400 12px/1.5 var(--mono);color:rgba(255,255,255,.65);text-align:right;white-space:nowrap}
+.ba-sec{padding-block:clamp(80px,10vw,140px) 0}
+.ba-sec .h2{margin-bottom:var(--s6)}
+.h2{font-family:"Newsreader",serif;font-weight:300;letter-spacing:-.03em}
+.price .amount{font-family:"Newsreader",serif;font-weight:300}
+.ba{border-radius:14px}
+@media (max-width:760px){
+  .hf .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-top:84px;gap:var(--s4)}
+  .hf-side{justify-self:start;min-height:0;order:2}
+  .pills{flex-direction:row;flex-wrap:wrap;align-self:start;order:1}
+  .pills button{padding:9px 12px;font-size:13px}.pills button:hover,.pills button.on{padding-left:18px}.pills button::before{left:8px}
+  .hf-title{order:3;flex-direction:column;align-items:flex-start}
+  .hf-cap{text-align:left}
+  .hf h1 .l+.l{padding-left:14%}
+  .lis span{display:none}
+}
+</style>
+<meta name="robots" content="noindex">
+<style>.hf h1,.h2,.price .amount{font-family:"Geist",sans-serif!important;font-weight:500!important;letter-spacing:-.055em!important}.hf h1 .st{font-style:normal!important}.hf h1 em{font-style:normal}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="encena. — página inicial">encena.</a>
+    <span class="lis" id="lis">Lisboa</span>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como">Como funciona</a>
+      <a href="#precos">Preços</a>
+      <a href="#perguntas">Perguntas</a>
+      <a class="btn btn-sm" href="../enviar.html">Amostra grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hf" id="hf" aria-label="Um quarto em Alvalade, antes e em quatro estilos">
+    <canvas id="hf-cv" role="img" aria-label="O mesmo quarto: antes e mobilado em vários estilos"></canvas>
+    <div class="wrap">
+      <ul class="pills" aria-label="Ver o quarto">
+        <li><button data-k="0">Antes<span class="bar"></span></button></li>
+        <li><button data-k="1">Nórdico<span class="bar"></span></button></li>
+        <li><button data-k="2">Lisboa<span class="bar"></span></button></li>
+        <li><button data-k="3">Mid-century<span class="bar"></span></button></li>
+        <li><button data-k="4">Clássico<span class="bar"></span></button></li>
+      </ul>
+      <div class="hf-side">
+        <p id="hf-desc">Casa vazia ou cheia de coisas, mostramos como pode ficar: mobilada, arrumada e com luz de revista. Cada foto é revista à mão.</p>
+        <a class="btn btn-arrow" href="../enviar.html">Ver a amostra grátis</a>
+      </div>
+      <div class="hf-title">
+        <h1><span class="l">Vendemos</span><span class="l">o <em>sonho.</em></span><span class="st" id="hf-st" aria-hidden="true"></span></h1>
+        <p class="hf-cap" id="hf-cap">Quarto em Alvalade<br>fotografado com o telemóvel</p>
+      </div>
+    </div>
+  </section>
+  <section class="ba-sec" id="antes-depois">
+    <div class="wrap">
+      <h2 class="h2" data-split>Mesmo escritório, mesma janela. Arrasta.</h2>
+      <figure class="compare">
+        <div class="ba" data-cursor="Arrasta" data-reveal>
+          <img src="../img/depois.jpg" alt="O mesmo escritório depois: secretária arrumada, cadeira, tapete, cortinas e plantas, com a janela e o chão originais">
+          <img src="../img/antes.jpg" alt="O escritório antes: sacos, roupa e cabos espalhados" id="antesImg" style="clip-path:inset(0 50% 0 0)">
+          <span class="ba-label" style="left:16px">Antes</span>
+          <span class="ba-label" style="right:16px">Depois</span>
+          <div id="linha"><span class="knob" aria-hidden="true">↔</span></div>
+          <input type="range" min="0" max="100" value="50" id="slider" aria-label="Arrasta para comparar o antes e o depois">
+        </div>
+        <figcaption><span>Escritório em Alvalade, Lisboa. Fotografado com o telemóvel.</span><span>Arrasta para comparar</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="como">
+    <div class="wrap sec">
+      <aside class="sec-label"><p>Como funciona</p></aside>
+      <div class="sec-main">
+        <div class="section-head">
+          <h2 class="h2" data-split>Três passos. Do telemóvel ao anúncio.</h2>
+        </div>
+        <ol class="steps" data-track>
+          <li class="step reveal"><h3 class="h3">Envias as fotos</h3><p>Até 8 fotos da casa, tiradas com o telemóvel. Escolhes uma para a amostra grátis e o estilo que queres.</p></li>
+          <li class="step reveal"><h3 class="h3">Vês a amostra</h3><p>Em cerca de um minuto aparece essa divisão arrumada e mobilada, com marca de água, para veres o resultado na tua casa.</p></li>
+          <li class="step reveal"><h3 class="h3">Recebes a casa pronta</h3><p>Se gostares da amostra, tratamos de todas as fotos e entregamo-las sem marca, verificadas uma a uma, no mesmo dia útil.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="quem-somos">
+    <div class="wrap sec">
+      <aside class="sec-label"><p>Quem somos</p></aside>
+      <div class="sec-main">
+        <div class="section-head"><h2 class="h2" data-split>Um estúdio pequeno. De propósito.</h2></div>
+        <div class="split">
+          <div class="stack-lg">
+            <p class="body">Há serviços que tratam milhares de fotos por hora sem que ninguém olhe para elas. Nós olhamos para todas. Cada foto passa pelas mãos de uma pessoa da equipa, que confirma, uma a uma, que a casa continua a ser a casa que vais vender ou arrendar.</p>
+            <p class="body">Quando tiveres uma dúvida, falas com quem tratou da tua casa. Não com um robô, nem com um centro de apoio.</p>
+          </div>
+          <div class="stack-lg">
+            <ul class="checks" aria-label="O que verificamos em todas as fotos">
+              <li>Janelas e portas no mesmo sítio</li>
+              <li>Paredes e divisões sem alterações</li>
+              <li>Chão e tetos originais</li>
+              <li>Nenhum defeito escondido</li>
+              <li>Marcada como Virtual Staging</li>
+            </ul>
+            <p class="small muted">Uma imagem que engana o comprador é um problema para ti e para nós. Por isso nenhuma sai daqui sem ser vista.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="precos">
+    <div class="wrap sec">
+      <aside class="sec-label"><p>Preços</p></aside>
+      <div class="sec-main">
+        <div class="section-head">
+          <h2 class="h2" data-split>Preço por casa. Não por foto.</h2>
+          <p class="lead muted">Até 8 fotos por casa. Os packs ficam válidos 6 meses. Preços sem IVA.</p>
+        </div>
+        <div class="prices">
+          <article class="price reveal">
+            <h3 class="h3">1 casa</h3>
+            <div><p class="amount">39&nbsp;€</p><p class="per">39 €/casa</p></div>
+            <p class="desc">Para a tua casa ou um imóvel difícil.</p>
+            <a class="btn btn-ghost btn-arrow" href="../enviar.html">Começar</a>
+          </article>
+          <article class="price reveal">
+            <h3 class="h3">5 casas<span class="tag">o mais escolhido</span></h3>
+            <div><p class="amount">159&nbsp;€</p><p class="per">31,80 €/casa</p></div>
+            <p class="desc">Para quem angaria todos os meses.</p>
+            <a class="btn btn-arrow" href="../enviar.html">Começar</a>
+          </article>
+          <article class="price reveal">
+            <h3 class="h3">10 casas</h3>
+            <div><p class="amount">279&nbsp;€</p><p class="per">27,90 €/casa</p></div>
+            <p class="desc">Para equipas e agências.</p>
+            <a class="btn btn-ghost btn-arrow" href="../enviar.html">Começar</a>
+          </article>
+        </div>
+        <p class="note-box"><strong>Só pagas depois de ver.</strong> Mostramos-te primeiro uma divisão da tua casa mobilada, com marca de água. Se gostares, avançamos e recebes a versão final verificada. Se alguma foto final tiver um erro nosso, refazemos sem custo até ficar certa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas">
+    <div class="wrap sec">
+      <aside class="sec-label"><p>Perguntas</p></aside>
+      <div class="sec-main">
+        <div class="section-head"><h2 class="h2" data-split>O que nos perguntam mais.</h2></div>
+        <div class="faq">
+          <details><summary>Posso pôr estas fotos no Idealista ou no Imovirtual?</summary><p>Sim, desde que fique claro que são Virtual Staging e não escondam defeitos. Marcamos todas e nunca mexemos em janelas, paredes ou estrutura. Se tivermos dúvidas sobre o que é fixo na casa, perguntamos-te antes de entregar.</p></details>
+          <details><summary>Sou particular. Também posso?</summary><p>Claro. Se vendes ou arrendas a tua casa, o processo e o preço são os mesmos: amostra grátis e 39 € pela casa, até 8 fotos.</p></details>
+          <details><summary>E se a casa ainda estiver habitada?</summary><p>É o caso mais comum. Tiramos a desarrumação e os objetos pessoais e mobilamos de novo, no estilo que escolheres.</p></details>
+          <details><summary>Quanto tempo demora?</summary><p>A amostra aparece em cerca de um minuto. Depois de confirmares, a casa toda segue verificada no mesmo dia útil.</p></details>
+          <details><summary>E se quiser mudar alguma coisa?</summary><p>Diz-nos o quê. Cada foto inclui dois ajustes de gosto, como outro estilo, outra cor ou outro sofá. Erros nossos corrigimos sempre, sem custo.</p></details>
+          <details><summary>Com quem falo se houver um problema?</summary><p>Com a pessoa que tratou das tuas fotos. Sem tickets nem respostas automáticas.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing dark">
+    <div class="wrap">
+      <h2 class="h1" data-split>Vê a tua casa mobilada.</h2>
+      <div class="closing-row">
+        <p class="lead muted">Escolhe uma foto e recebe a amostra em cerca de um minuto. Sem cartão, sem compromisso.</p>
+        <a class="btn btn-lg btn-arrow" href="../enviar.html">Ver a amostra grátis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Rodapé">
+      <a href="#como">Como funciona</a>
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#precos">Preços</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="../enviar.html">Amostra grátis</a>
+    </nav>
+    <p class="foot-legal">© 2026 encena. · Lisboa</p>
+  </div>
+  <span class="wordmark" aria-hidden="true">encena.</span>
+</footer>
+
+<script>
+{
+  const s = document.getElementById("slider"), a = document.getElementById("antesImg"), l = document.getElementById("linha");
+  const set = (v) => { a.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)"; l.style.left = v + "%"; };
+  if (s && a && l) { s.addEventListener("input", (e) => set(+e.target.value)); set(+s.value); }
+}
+</script>
+
+<script>
+{
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 3) A imagem do topo mexe-se sozinha uma vez, para mostrar que se arrasta
+  const s = document.getElementById("slider");
+  if (s && !reduz) {
+    let parar = false;
+    ["pointerdown", "touchstart", "keydown"].forEach((ev) => s.addEventListener(ev, () => (parar = true), { once: true, passive: true }));
+    const passos = [[50, 0], [78, 700], [22, 1500], [50, 900]];
+    let i = 0, t0 = null, de = 50;
+    const anim = (t) => {
+      if (parar || i >= passos.length) return;
+      if (t0 === null) t0 = t;
+      const [alvo, dur] = passos[i];
+      const k = dur ? Math.min(1, (t - t0) / dur) : 1;
+      const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      s.value = de + (alvo - de) * e; s.dispatchEvent(new Event("input"));
+      if (k >= 1) { de = alvo; i++; t0 = null; }
+      requestAnimationFrame(anim);
+    };
+    setTimeout(() => !parar && requestAnimationFrame(anim), 900);
+  }
+  // 1, 2, 4) Entradas suaves, fotos que se revelam e cartões inclinados
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.classList.contains("rv")) { el.classList.add("go"); setTimeout(() => el.classList.add("done"), 1800); }
+    else el.classList.add("in");
+    io.unobserve(el);
+  }), { threshold: .35 });
+  document.querySelectorAll(".reveal,.rv:not(.rv-static)").forEach((el) => io.observe(el));
+
+}
+
+// Ambientes: troca de estilo com um toque, roda sozinho até o visitante escolher
+(() => {
+  const box = document.getElementById("ambientes"); if (!box) return;
+  const imgs = [...box.querySelectorAll(".amb-img")], tabs = [...box.querySelectorAll(".amb-tab")], bar = box.querySelector(".amb-bar");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, auto = !calmo;
+  const mostrar = (n) => {
+    i = n;
+    imgs.forEach((im, k) => im.classList.toggle("on", k === n));
+    tabs.forEach((t, k) => { t.classList.toggle("on", k === n); t.setAttribute("aria-selected", k === n); });
+  };
+  const ciclo = () => {
+    if (!auto) return;
+    bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+    timer = setTimeout(() => { mostrar((i + 1) % imgs.length); ciclo(); }, 4000);
+  };
+  tabs.forEach((t, k) => t.addEventListener("click", () => { auto = false; clearTimeout(timer); bar.classList.remove("run"); mostrar(k); }));
+  new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { ciclo(); o.disconnect(); } }), { threshold: .5 }).observe(box);
+})();
+</script>
+<script src="lenis.min.js"></script>
+<script src="motion.js?v=1"></script>
+<script>
+(() => {
+  const M = window.encena, cv = document.getElementById("hf-cv"), hf = document.getElementById("hf");
+  const srcs = ["../img/quarto-0-original.jpg", "../img/quarto-estilo-nordico-noite.jpg", "../img/quarto-estilo-lisboa.jpg", "../img/quarto-estilo-midcentury.jpg", "../img/quarto-estilo-classico.jpg"];
+  const nomes = ["Antes", "Nórdico", "Lisboa", "Mid-century", "Clássico"];
+  const desc = [
+    "A foto que o cliente nos enviou: à noite, com a cama por fazer e a roupa na poltrona.",
+    "Madeira cor de mel, linho e malha grossa. Candeeiros acesos e velas, ao fim do dia.",
+    "Cabeceira em palhinha, linho branco e almofadas azul azulejo. Luz de manhã.",
+    "Nogueira, mostarda e azul. Um cadeirão de pele e um gira-discos no canto.",
+    "Veludo azul-tinta, latão e uma pintura antiga. Cortinados corridos, à noite."];
+  const base = document.getElementById("hf-desc").textContent;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bts = [...document.querySelectorAll(".pills button")];
+  const st = document.getElementById("hf-st"), dEl = document.getElementById("hf-desc");
+  const E = M.interp(cv); let imgs = [], cur = 0, from = 0, t0 = 0, anim = false, auto = !calmo, timer;
+  const DUR = 1500;
+  const texto = (s) => { dEl.classList.add("out"); setTimeout(() => { dEl.textContent = s; dEl.classList.remove("out"); }, 250); };
+  const marcar = (k) => bts.forEach((b, i) => { b.classList.toggle("on", i === k); const bar = b.querySelector(".bar"); bar.classList.remove("run"); if (i === k && auto) { void bar.offsetWidth; bar.classList.add("run"); } });
+  const ir = (k, mostrarNome) => {
+    if (!imgs[k] || k === cur && !anim) { marcar(k); return; }
+    from = anim ? from : cur; cur = k; t0 = performance.now(); anim = !calmo; marcar(k);
+    if (calmo) E.draw(imgs[k]);
+    hf.classList.toggle("estilo", !!mostrarNome);
+    if (mostrarNome) { st.textContent = nomes[k]; texto(desc[k]); }
+  };
+  M.onFrame((t) => {
+    if (!anim) return;
+    const p = Math.min(1, (performance.now() - t0) / DUR);
+    E.draw(imgs[from], imgs[cur], p);
+    if (p >= 1) { anim = false; from = cur; }
+  });
+  const ciclo = () => { clearTimeout(timer); if (!auto) return; timer = setTimeout(() => { ir(cur >= 4 ? 1 : cur + 1); ciclo(); }, 4500); };
+  bts.forEach((b, k) => {
+    b.addEventListener("click", () => { auto = false; clearTimeout(timer); ir(k, true); });
+    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { auto = false; clearTimeout(timer); ir(k, true); } });
+  });
+  document.querySelector(".pills").addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    setTimeout(() => { if (!document.querySelector(".pills:hover")) { hf.classList.remove("estilo"); texto(base); } }, 900);
+  });
+  const resize = () => { E.fit(); E.draw(imgs[cur]); };
+  addEventListener("resize", resize);
+  Promise.all(srcs.map(E.loadImg)).then((l) => {
+    imgs = l; E.fit(); E.draw(imgs[0]); marcar(0);
+    // a chegada: o quarto desarrumado transforma-se no nórdico
+    setTimeout(() => { ir(1); ciclo(); }, calmo ? 0 : 1100);
+  });
+  // hora de Lisboa e estado do estúdio
+  const lis = document.getElementById("lis");
+  const hora = () => {
+    const f = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(new Date());
+    const g = (k) => (f.find((p) => p.type === k) || {}).value;
+    const h = +g("hour"), wd = g("weekday"), util = !/s[áa]b|dom/i.test(wd || "");
+    const aberto = util && h >= 9 && h < 19;
+    lis.classList.toggle("fechado", !aberto);
+    lis.innerHTML = "<i></i>Lisboa " + g("hour") + ":" + g("minute") + "<span>&nbsp;· " + (aberto ? "estúdio aberto" : "respondemos às 9h") + "</span>";
+  };
+  if (lis) { hora(); setInterval(hora, 20000); }
+})();
+</script>
+</body>
+</html>
