@@ -108,7 +108,7 @@
 - Linha de apoio: Menos do que um dia de staging físico. Sem transportar um único móvel.
 - Bloco único de entrada: **5 € por foto. Nunca mais de 39 € por casa.** (Preço de lançamento até 31 de março de 2027; depois 6 € por foto, máximo 49 €.) Sem IVA.
 - Microtexto no pedido: Pedimos o cartão para reservar. Só cobramos quando aprovares.
-- Linha discreta: Angarias todos os meses? Fala connosco.
+- Pacotes: 1 casa 39 € · 5 casas 169 € (33,80 €/casa) · 10 casas 299 € (29,90 €/casa). Valem 6 meses; cada casa só gasta um crédito quando é aprovada.
 - Garantia: **Só pagas quando aprovares.** Se não ficar bem, não pagas nada.
 
 **EN**
@@ -116,7 +116,7 @@
 - Support line: Less than a day of physical staging. Without moving a single sofa.
 - Single entry offer: **€5 per photo. Never more than €39 per home.** (Launch price until 31 March 2027; then €6 per photo, max €49.) Excl. VAT.
 - Order microcopy: We ask for a card to reserve. We only charge once you approve.
-- Quiet line: Listing every month? Talk to us.
+- Packs: 1 home €39 · 5 homes €169 (€33.80/home) · 10 homes €299 (€29.90/home). Valid 6 months; a home only uses a credit once approved.
 - Guarantee: **You only pay once you approve.** If it isn't right, you pay nothing.
 
 *Porquê:* Schwartz: redefinir o preço contra o staging físico (ancoragem). Sugarman: uma só oferta à entrada, pacotes depois. Paradoxo da escolha. Schwartz e Sugarman: a garantia como clímax (fica pendente da tua decisão).
