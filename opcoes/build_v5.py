@@ -102,10 +102,27 @@ EN = dict(
     lis_json=json.dumps({"city": "Lisbon", "open": "studio open", "closed": "back at 9am"}),
 )
 
-for name, d in (("v5.html", PT), ("v5-en.html", EN)):
+def render(d, enviar, outro):
     html = TPL
     for k, v in d.items():
         html = html.replace("{{" + k + "}}", v)
     assert "{{" not in html, [l for l in html.splitlines() if "{{" in l][:3]
-    (D / name).write_text(html)
-    print("ok", name)
+    html = html.replace("../enviar.html", "../" + enviar)
+    return html.replace('href="' + d["other_href"] + '"', 'href="' + outro + '"')
+
+
+# Pré-visualizações em /opcoes
+(D / "v5.html").write_text(render(PT, "enviar.html", "v5-en.html")); print("ok v5.html")
+(D / "v5-en.html").write_text(render(EN, "enviar-en.html", "v5.html")); print("ok v5-en.html")
+
+# Site principal: inglês na raiz (index.html), português em pt.html
+def raiz(html):
+    html = html.replace('href="../', 'href="').replace('src="../', 'src="').replace('"../img/', '"img/')
+    html = html.replace('href="motion.css', 'href="opcoes/motion.css').replace('src="lenis.min.js', 'src="opcoes/lenis.min.js').replace('src="motion.js', 'src="opcoes/motion.js')
+    html = html.replace('<meta name="robots" content="noindex">\n', "")
+    html = html.replace('hreflang="pt-PT" href="v5.html"', 'hreflang="pt-PT" href="pt.html"').replace('hreflang="en" href="v5-en.html"', 'hreflang="en" href="./"')
+    assert "../" not in html, [l for l in html.splitlines() if "../" in l][:3]
+    return html
+
+(D.parent / "index.html").write_text(raiz(render(EN, "enviar-en.html", "pt.html"))); print("ok index.html (EN)")
+(D.parent / "pt.html").write_text(raiz(render(PT, "enviar.html", "./"))); print("ok pt.html (PT)")

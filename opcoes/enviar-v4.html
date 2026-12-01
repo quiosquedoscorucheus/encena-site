@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>encena. · Enviar fotos</title>
+<link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=20261201a">
+<style>
+.page-head{padding-block:clamp(56px, 8vw, 112px) clamp(40px, 5vw, 64px);border-bottom:1px solid var(--line)}
+.page-head .wrap>*+*{margin-top:var(--s4)}
+.page-head .h1{font-size:clamp(40px, 6.4vw, 88px)}
+.page-head .wrap{max-width:var(--max)}
+.pill-inline{display:inline-block;font:400 12px/1 var(--mono);color:var(--muted);padding-top:var(--s2)}
+.page{padding-block:clamp(40px, 6vw, 72px) var(--section)}
+.page .wrap{max-width:860px}
+
+/* Formulário */
+form{display:grid;gap:var(--s6)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--s4)}
+legend{font:500 22px/1.25 var(--sans);letter-spacing:-.025em;padding:0 0 var(--s3);margin-bottom:var(--s4);width:100%;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+label{display:grid;gap:var(--s2);font-weight:500;font-size:14px}
+.opt{font-weight:400;color:var(--muted)}
+input,select,textarea{font:16px var(--sans);padding:12px 14px;border:1px solid rgba(20,20,20,.25);border-radius:8px;background:var(--white);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.drop{position:relative;border:1px dashed rgba(20,20,20,.35);border-radius:8px;background:var(--white);padding:var(--s6) var(--s5);text-align:center;cursor:pointer;display:grid;gap:var(--s2);place-items:center}
+.drop.over{background:#ECE9E2}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop strong{font-size:17px;font-weight:500}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:var(--s3)}
+.thumbs:empty{display:none}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:0;display:block;cursor:pointer}
+.thumbs figure.amostra img{outline:2px solid var(--accent);outline-offset:2px}
+.thumbs figcaption{position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font:400 11px/1.4 var(--mono);padding:3px 8px;border-radius:999px}
+.thumbs button{position:absolute;top:6px;right:6px;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-weight:500;cursor:pointer}
+.note{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.err{background:#F6E3DD;border:1px solid var(--accent);color:#7a1d0e;border-radius:8px;padding:var(--s3) var(--s4);font-weight:600}
+.submit{display:grid;gap:var(--s3);justify-items:start}
+
+/* Resultado */
+#resultado{display:none}
+#resultado>*+*{margin-top:var(--s4)}
+#resultado .h2{font-size:clamp(32px, 4vw, 52px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--s5);margin-top:var(--s6)!important}
+.card{display:grid;gap:10px}
+.card .stage{box-shadow:0 10px 30px rgba(17,17,17,.14)}
+.card .estado{font-size:13px;color:var(--muted,#57524a);padding:0 2px}
+.wait{aspect-ratio:4/3;border-radius:8px;background:repeating-linear-gradient(45deg,#f3eedf 0 12px,#fbf7ea 12px 24px);display:grid;place-items:center;font-size:14px;font-weight:600;text-align:center;padding:var(--s3)}
+@media(prefers-reduced-motion:no-preference){.wait{animation:slide 1.2s linear infinite;background-size:200% 200%}@keyframes slide{to{background-position:68px 0}}}
+.estado{font-size:14px;font-weight:600}
+.ok{color:#1b6b3a}.rev{color:#8a5a00}
+#resultado img,#resultado canvas,.lb img,.lb canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+
+/* Ecrã inteiro */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:grid;grid-template-rows:auto 1fr;gap:var(--s3);padding:var(--s4)}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;gap:var(--s2);align-items:center}
+.lb-bar .lb-x{margin-left:auto;font:600 26px/1 var(--sans);border:0;background:transparent;color:#fff;padding:6px 12px;min-height:44px;cursor:pointer}
+/* ---- Comparador antes/depois (arrastar) e ecrã de espera, ao estilo de uma app ---- */
+.stage{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#111;touch-action:pan-y;--x:50%}
+.stage>img,.stage .after,.stage .after canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage .after{clip-path:inset(0 0 0 var(--x))}
+.stage .tag{position:absolute;top:12px;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(17,17,17,.55);padding:7px 10px;border-radius:999px;pointer-events:none;transition:opacity .3s}
+.stage .tag.a{left:12px}.stage .tag.d{right:12px}
+.stage .handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);cursor:ew-resize}
+.stage .handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:#111;font:700 18px/44px var(--sans);text-align:center;letter-spacing:2px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.stage.pronta{cursor:ew-resize}
+.stage .zoom{position:absolute;right:12px;bottom:12px;border:0;border-radius:999px;background:rgba(17,17,17,.6);color:#fff;font:600 12px var(--sans);padding:8px 12px;cursor:zoom-in}
+.stage .load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#fff;text-align:center;padding:20px;background:rgba(10,10,10,.38);-webkit-backdrop-filter:blur(3px) saturate(.6);backdrop-filter:blur(3px) saturate(.6);transition:opacity .6s}
+.stage .load b{font:500 17px/1.3 var(--sans);letter-spacing:-.01em;min-height:1.3em}
+.stage .load small{font:500 12px var(--sans);opacity:.8}
+.stage .bar{width:min(240px,70%);height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.stage .bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width 1s linear}
+.stage .scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);background-size:250% 100%}
+@media(prefers-reduced-motion:no-preference){.stage .scan{animation:scan 2.4s ease-in-out infinite}@keyframes scan{from{background-position:120% 0}to{background-position:-120% 0}}}
+.stage .msg{position:absolute;inset:auto 0 0 0;padding:14px;color:#fff;font:600 14px/1.35 var(--sans);background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.lb{grid-template-rows:auto 1fr}
+.lb-stage{display:grid;place-items:center;min-height:0}
+.lb-stage .stage{width:min(100%, calc((100vh - 110px) * 1.333));border-radius:10px}
+.escudo{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--paper);display:none;place-items:center;font:600 40px var(--sans);letter-spacing:-.05em}
+body.escondido .escudo{display:grid}
+@media print{#resultado,.lb{display:none!important}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.submit .btn{width:100%}}
+.ref{display:grid;gap:8px;margin-bottom:18px}
+.ref-t{font-weight:500;font-size:14px}
+.ref-drop{display:flex;align-items:center;gap:14px;border:1px dashed rgba(20,20,20,.3);border-radius:8px;padding:12px 14px;cursor:pointer;background:var(--white);font-weight:400;font-size:13.5px;color:#57524a;line-height:1.45}
+.ref-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.ref-drop img{width:72px;height:72px;object-fit:cover;border-radius:8px;flex:none}
+.ref-x{justify-self:start;background:none;border:0;padding:0;font:600 13px/1 var(--sans);text-decoration:underline;cursor:pointer;color:#57524a}
+.thumbs figure{position:relative}
+.thumbs figcaption{bottom:auto;top:6px}
+.thumbs .uso{display:block;width:100%;margin-top:6px;font:500 12px/1.2 var(--sans);padding:5px 6px;border:1px solid rgba(20,20,20,.2);border-radius:6px;background:var(--white);color:#111}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="encena. — página inicial">encena.</a>
+    <a class="btn btn-sm btn-ghost" href="./">Voltar ao início</a>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <h1 class="h1">Envia as fotos da casa.</h1>
+    <p class="lead">Escolhe uma foto e vês essa divisão mobilada, grátis, em cerca de um minuto. Se gostares, pagas a casa e recebes todas as fotos revistas por uma pessoa no mesmo dia útil.</p>
+    <p class="pill-inline">Só pagas depois de veres a tua casa</p>
+  </div>
+</section>
+
+<main class="page"><div class="wrap">
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>1. As fotos</legend>
+      <div class="drop" id="drop">
+        <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple aria-label="Escolher fotos">
+        <strong>Arrasta as fotos para aqui ou toca para escolher</strong>
+        <span class="note">Até 8 fotos por casa · JPG, PNG, WEBP ou HEIC até 20 MB</span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar. Por baixo de cada foto escolhes como a queres mostrar: um escritório pode virar quarto.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Estilo</legend>
+      <label>Como queres a casa
+        <select id="estilo" name="estilo">
+          <option value="nordico">Warm Nordic — madeira cor de mel, linho, luz de fim de tarde</option>
+          <option value="contemporaneo">Warm Modern — nogueira, betão e sol dourado</option>
+        </select>
+      </label>
+      <div class="ref">
+        <span class="ref-t">Uma imagem de um ambiente de que gostas <span class="opt">(opcional)</span></span>
+        <label class="ref-drop" id="ref-drop"><input id="ref" type="file" accept="image/jpeg,image/png,image/webp,image/heic" aria-label="Escolher imagem de referência"><img id="ref-img" alt="" hidden><span id="ref-txt">Do Pinterest, do Instagram, de uma revista… Usamos a luz, as cores e o tipo de móveis. A tua casa fica igual.</span></label>
+        <button type="button" class="ref-x" id="ref-x" hidden>Remover imagem</button>
+      </div>
+      <label><span>Notas para nós <span class="opt">(opcional)</span></span><textarea id="notas" name="notas" placeholder="Ex.: o painel branco na parede é um radiador; o quarto vai ser de criança"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Os teus dados</legend>
+      <div class="row">
+        <label>Nome<input id="nome" name="nome" autocomplete="name" required></label>
+        <label>Email<input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></label>
+      </div>
+      <div class="row">
+        <label><span>Telemóvel <span class="opt">(opcional)</span></span><input id="telefone" name="telefone" type="tel" autocomplete="tel"></label>
+        <label><span>Agência <span class="opt">(opcional)</span></span><input id="agencia" name="agencia" autocomplete="organization"></label>
+      </div>
+    </fieldset>
+
+    <div class="submit">
+      <div id="erro" class="err" role="alert" hidden></div>
+      <button class="btn btn-lg btn-arrow" id="enviar" type="submit">Enviar e ver a amostra</button>
+      <p class="note">Todas as imagens saem marcadas como “Virtual Staging”. Nunca alteramos janelas, paredes ou outros elementos fixos. Se tivermos dúvidas, perguntamos-te antes de entregar.</p>
+    </div>
+  </form>
+
+  <section id="resultado" aria-live="polite">
+    <h2 class="h2">Recebido.</h2>
+    <p id="resumo" class="lead"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+</div></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-nav" aria-label="Rodapé">
+      <a href="./#como">Como funciona</a>
+      <a href="./#quem-somos">Quem somos</a>
+      <a href="./#precos">Preços</a>
+      <a href="./#perguntas">FAQs</a>
+    </nav>
+    <p class="foot-legal">© 2026 encena. · Lisboa</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Ver foto">
+  <div class="lb-bar"><button type="button" class="lb-x" aria-label="Fechar">×</button></div>
+  <div class="lb-stage"><div class="stage pronta" id="lb-st"><img id="lb-img" alt="Foto original" draggable="false"><div class="after"><canvas id="lb-cv" aria-label="Pré-visualização"></canvas></div><span class="tag a">Antes</span><span class="tag d">Depois</span><span class="handle" aria-hidden="true"></span></div></div>
+</div>
+<div class="escudo" aria-hidden="true">encena.</div>
+<script>
+{
+  const API = "https://xquqgdrpincqehafuekz.supabase.co/functions/v1";
+  const MAX = 1; // amostra grátis: 1 foto por casa, escolhida pelo cliente
+  const $ = (id) => document.getElementById(id);
+  let files = [];
+  const locals = new Map();
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Como mostrar cada divisão (ex.: um escritório como quarto). "auto" = como está na foto.
+  const usos = new Map();
+  const sugeridos = new Map();   // o que o sistema sugere para cada foto
+  const escolhidos = new Set();  // fotos em que o cliente mudou a divisão à mão (a sugestão já não mexe)
+  const USOS = [["auto", "Como está"], ["quarto", "Quarto"], ["sala", "Sala"], ["escritorio", "Escritório"], ["sala-de-jantar", "Sala de jantar"], ["cozinha", "Cozinha"], ["casa-de-banho", "Casa de banho"]];
+  function render() {
+    $("thumbs").innerHTML = files.map((f, i) =>
+      `<figure${i === 0 ? ' class="amostra"' : ""}><img src="${locals.get(f)}" alt="Foto ${i + 1}" data-a="${i}">${i === 0 ? "<figcaption>Amostra grátis</figcaption>" : ""}<button type="button" data-i="${i}" aria-label="Remover foto ${i + 1}">×</button>` +
+      `<select class="uso" data-u="${i}" aria-label="Mostrar a foto ${i + 1} como">${USOS.map(([v, t]) => `<option value="${v}"${(usos.get(f) ?? "auto") === v ? " selected" : ""}>${t}${sugeridos.get(f) === v ? " (sugerido)" : ""}</option>`).join("")}</select></figure>`).join("");
+    $("dica-amostra").hidden = files.length < 2;
+  }
+  function add(list) {
+    for (const f of list) {
+      if (!/^image\/(jpeg|png|webp|heic)$/.test(f.type) && !/\.heic$/i.test(f.name)) continue;
+      if (files.length >= 8) break;
+      files.push(f);
+      locals.set(f, URL.createObjectURL(f));
+      sugerir(f);
+    }
+    render();
+  }
+  // Sugere a divisão de cada foto (uma leitura rápida de uma versão pequena). O cliente pode sempre mudar.
+  async function sugerir(f) {
+    try {
+      const bmp = await createImageBitmap(f);
+      const k = Math.min(1, 512 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const imagem = c.toDataURL("image/jpeg", 0.8).split(",")[1];
+      const r = await fetch(`${API}/encena-sugerir`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ imagem }) });
+      const { uso } = await r.json();
+      if (!uso || uso === "outro" || !files.includes(f)) return;
+      sugeridos.set(f, uso);
+      if (!escolhidos.has(f)) usos.set(f, uso);
+      render();
+    } catch { /* sem sugestão: fica "Como está" */ }
+  }
+  function showErr(msg) { $("erro").textContent = msg; $("erro").hidden = !msg; }
+
+  const drop = $("drop");
+  drop.addEventListener("click", (e) => { if (e.target.tagName !== "INPUT") $("ficheiros").click(); });
+  $("ficheiros").addEventListener("change", (e) => { add(e.target.files); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
+  $("thumbs").addEventListener("change", (e) => { const u = e.target.dataset?.u; if (u !== undefined) { usos.set(files[Number(u)], e.target.value); escolhidos.add(files[Number(u)]); } });
+  $("thumbs").addEventListener("click", (e) => {
+    if (e.target.tagName === "SELECT") return;
+    const a = e.target.dataset?.a;
+    if (a !== undefined) { files.unshift(...files.splice(Number(a), 1)); render(); return; } // a amostra fica sempre em 1.º
+    const i = e.target.dataset?.i;
+    if (i === undefined) return;
+    files.splice(Number(i), 1);
+    render();
+  });
+
+  // Imagem de referência (opcional): só inspira luz, cores e móveis; a divisão do cliente nunca muda.
+  let refFile = null;
+  $("ref").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    refFile = f; $("ref-img").src = URL.createObjectURL(f); $("ref-img").hidden = false;
+    $("ref-txt").textContent = "Vamos inspirar-nos nesta imagem para a luz, as cores e os móveis."; $("ref-x").hidden = false;
+  });
+  $("ref-x").addEventListener("click", () => {
+    refFile = null; $("ref").value = ""; $("ref-img").hidden = true; $("ref-x").hidden = true;
+    $("ref-txt").textContent = "Do Pinterest, do Instagram, de uma revista… Usamos a luz, as cores e o tipo de móveis. A tua casa fica igual.";
+  });
+  // Fotos muito grandes são reduzidas a 2560 px no telemóvel antes de enviar: sobe mais depressa e não perde qualidade no resultado.
+  async function preparar(f) {
+    try {
+      const bmp = await createImageBitmap(f);
+      const lado = Math.max(bmp.width, bmp.height);
+      if (lado <= 2560 && f.size < 4 * 1024 * 1024 && f.type === "image/jpeg") return f;
+      const k = Math.min(1, 2560 / lado), c = document.createElement("canvas");
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.9));
+      return blob ? new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
+    } catch { return f; } // formato que o navegador não abre (ex.: HEIC fora do Safari): segue como está
+  }
+
+  async function post(path, body) {
+    const r = await fetch(`${API}/${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.erro || "Algo correu mal. Tenta outra vez.");
+    return data;
+  }
+
+  $("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showErr("");
+    const nome = $("nome").value.trim(), email = $("email").value.trim();
+    if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return showErr("Indica o teu nome e um email válido.");
+    if (!files.length) return showErr("Escolhe pelo menos uma foto.");
+    const btn = $("enviar");
+    btn.disabled = true; btn.textContent = "A enviar as fotos…";
+    try {
+      const tipo = (f) => f.type || (/\.heic$/i.test(f.name) ? "image/heic" : "image/jpeg");
+      const prontas = await Promise.all(files.map(preparar));
+      const ref = refFile ? await preparar(refFile) : null;
+      const p = await post("encena-pedido", {
+        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, notas: $("notas").value,
+        ficheiros: prontas.map((f, i) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size, uso: usos.get(files[i]) ?? "auto" })),
+        referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
+      });
+      const usados = prontas.slice(0, p.uploads.length);
+      await Promise.all([...p.uploads.map(async (u, i) => {
+        const r = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(usados[i]), "x-upsert": "true" }, body: usados[i] });
+        if (!r.ok) throw new Error("Não foi possível carregar uma das fotos. Verifica a ligação e tenta outra vez.");
+      }), ...(ref && p.ref_upload ? [fetch(p.ref_upload.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(ref), "x-upsert": "true" }, body: ref }).catch(() => null)] : [])]);
+      $("f").style.display = "none";
+      $("resultado").style.display = "block";
+      $("resumo").textContent = p.gratis
+        ? `Estamos a preparar a tua amostra grátis (aparece aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €). Assim que estiver pago, a versão final segue verificada no mesmo dia útil. Se alguma foto final tiver um erro, refazemos sem custo.`
+        : `Recebemos as fotos. Hoje já preparámos muitas amostras, por isso a tua segue por email, feita por nós, até ao fim do próximo dia útil.`;
+      history.replaceState(null, "", "?pedido=" + p.pedido_id);
+      $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(files[i]))).join("");
+      if (p.gratis) {
+        await Promise.all(p.uploads.slice(0, p.isento ? 8 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
+        poll(p.pedido_id, Date.now());
+      }
+    } catch (err) {
+      showErr(err.message);
+      btn.disabled = false; btn.textContent = "Enviar e ver a pré-visualização";
+    }
+  });
+
+  // Cada foto é um só quadro: a original com um ecrã de espera por cima; quando fica pronta, a nova aparece por cima
+  // e arrasta-se a barra para comparar antes e depois.
+  function card(id, i, local) {
+    return `<article class="card" id="c-${id}">
+      <div class="stage" style="--x:100%"><img src="${local}" alt="Original ${i + 1}" draggable="false">
+        <div class="load"><div class="scan"></div><b>A preparar a tua divisão…</b><div class="bar"><i></i></div><small>Pode demorar alguns minutos. Podes deixar esta página aberta.</small></div></div>
+      <span class="estado">Foto ${i + 1} · a preparar</span></article>`;
+  }
+  const PASSOS = ["A estudar a divisão…", "A tirar o que não faz falta…", "A escolher os móveis…", "A pôr a luz certa…", "A acertar os detalhes…", "Quase pronta…"];
+  const inicio = new Map();
+  function espera(stage, id) {
+    if (!inicio.has(id)) inicio.set(id, Date.now());
+    const t = (Date.now() - inicio.get(id)) / 1000, est = 480; // ~8 min
+    const k = Math.min(PASSOS.length - 1, Math.floor(t / (est / PASSOS.length)));
+    const b = stage.querySelector(".load b"), i = stage.querySelector(".bar i");
+    if (b && b.textContent !== PASSOS[k]) b.textContent = PASSOS[k];
+    if (i) i.style.width = Math.min(94, (1 - Math.exp(-t / est * 1.6)) * 100).toFixed(1) + "%";
+  }
+  // Comparador: arrastar (rato ou dedo) em qualquer ponto da imagem.
+  function comparador(stage) {
+    let ativo = false;
+    const mover = (e) => { const r = stage.getBoundingClientRect(); stage.style.setProperty("--x", Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + "%"); };
+    stage.addEventListener("pointerdown", (e) => { if (e.target.closest(".zoom")) return; ativo = true; stage.setPointerCapture(e.pointerId); mover(e); });
+    stage.addEventListener("pointermove", (e) => { if (ativo) mover(e); });
+    stage.addEventListener("pointerup", () => { ativo = false; });
+    stage.addEventListener("pointercancel", () => { ativo = false; });
+  }
+  function revelar(stage, id, url) {
+    const load = stage.querySelector(".load");
+    stage.insertAdjacentHTML("beforeend", `<div class="after"><canvas data-foto="${esc(id)}" role="img" aria-label="Pré-visualização"></canvas></div><span class="tag a">Antes</span><span class="tag d">Depois</span><span class="handle" aria-hidden="true"></span><button type="button" class="zoom">Ver em grande</button>`);
+    const cv = stage.querySelector("canvas");
+    carregar(id, url, cv).then(() => {
+      // "Tchanan": a nova imagem entra da direita para a esquerda e pára a meio.
+      if (load) { load.style.opacity = "0"; setTimeout(() => load.remove(), 600); }
+      stage.classList.add("pronta");
+      const t0 = performance.now(), d = 1400;
+      const anim = (t) => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); stage.style.setProperty("--x", (100 - e * 50) + "%"); if (p < 1) requestAnimationFrame(anim); };
+      requestAnimationFrame(anim);
+      comparador(stage);
+    });
+  }
+  function semPreview(stage, texto) {
+    const load = stage.querySelector(".load"); if (load) load.remove();
+    if (!stage.querySelector(".msg")) stage.insertAdjacentHTML("beforeend", `<div class="msg">${esc(texto)}</div>`);
+  }
+
+  const MSG = {
+    "a processar": "a preparar a pré-visualização…",
+    "pré-visualização pronta": "amostra pronta · arrasta para comparar",
+    "em revisão": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
+    "aguarda pagamento": "segue na versão final, depois do pagamento",
+    "erro": "esta precisa de um olhar humano · enviamos-ta verificada no mesmo dia útil",
+  };
+
+  // ---------- Pré-visualização: desenhada num canvas (sem link direto para a imagem), com o n.º do pedido por cima ----------
+  let PEDIDO = "";
+  const bmps = new Map();
+  async function carregar(id, url, canvas) {
+    try {
+      const bmp = await createImageBitmap(await (await fetch(url)).blob());
+      bmps.set(id, bmp);
+      pintar(canvas, bmp);
+      return true;
+    } catch { canvas.replaceWith(Object.assign(document.createElement("div"), { className: "wait", textContent: "Não foi possível mostrar. Atualiza a página." })); }
+  }
+  function pintar(canvas, bmp) {
+    canvas.width = bmp.width; canvas.height = bmp.height;
+    const c = canvas.getContext("2d");
+    c.drawImage(bmp, 0, 0);
+    const txt = `encena. · pedido ${PEDIDO.slice(0, 6).toUpperCase()} · pré-visualização`;
+    const fs = Math.round(bmp.width / 48);
+    c.save();
+    c.font = `600 ${fs}px Geist, system-ui, sans-serif`;
+    c.fillStyle = "rgba(255,255,255,.28)";
+    c.translate(bmp.width / 2, bmp.height / 2);
+    c.rotate(0.45);
+    for (let y = -bmp.height, k = 0; y < bmp.height; y += fs * 5, k++)
+      c.fillText(txt + "   " + txt, -bmp.width * 0.75 + (k % 2) * fs * 6, y);
+    c.restore();
+  }
+  // ---------- Lightbox ----------
+  const lb = $("lb"), lbImg = $("lb-img"), lbCv = $("lb-cv"), lbSt = $("lb-st");
+  comparador(lbSt);
+  function abrir(card) {
+    const id = card.id.slice(2), bmp = bmps.get(id);
+    if (!bmp) return;
+    lbImg.src = card.querySelector(".stage > img").src;
+    pintar(lbCv, bmp);
+    lbSt.style.setProperty("--x", card.querySelector(".stage").style.getPropertyValue("--x") || "50%");
+    lb.hidden = false; document.body.style.overflow = "hidden";
+    lb.querySelector(".lb-x").focus();
+  }
+  function fechar() { lb.hidden = true; document.body.style.overflow = ""; }
+  $("grid").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card && e.target.closest(".zoom")) abrir(card);
+  });
+  lb.addEventListener("click", (e) => {
+    if (e.target.classList.contains("lb-x") || e.target === lb || e.target.classList.contains("lb-stage")) fechar();
+  });
+  // ---------- Dificultar cópias ----------
+  const zona = (t) => t.closest && (t.closest("#resultado") || t.closest("#lb"));
+  document.addEventListener("contextmenu", (e) => { if (zona(e.target)) e.preventDefault(); });
+  document.addEventListener("dragstart", (e) => { if (zona(e.target)) e.preventDefault(); });
+  const esconder = (ms) => { document.body.classList.add("escondido"); if (ms) setTimeout(() => document.body.classList.remove("escondido"), ms); };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !lb.hidden) fechar();
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && (k === "s" || k === "p")) e.preventDefault();
+    if ((e.metaKey && e.shiftKey && ["3", "4", "5", "s"].includes(k)) || k === "printscreen") esconder(1500); // atalhos de captura
+  });
+  document.addEventListener("keyup", (e) => { if (e.key === "PrintScreen") { esconder(1500); navigator.clipboard?.writeText("").catch(() => {}); } });
+  window.addEventListener("blur", () => { if (bmps.size) esconder(); }); // ferramentas de recorte roubam o foco
+  window.addEventListener("focus", () => document.body.classList.remove("escondido"));
+  document.addEventListener("visibilitychange", () => { if (document.hidden && bmps.size) esconder(); else document.body.classList.remove("escondido"); });
+
+  async function poll(pedido, t0) {
+    PEDIDO = pedido;
+    let pend = 0, rev = 0;
+    try {
+      const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(pedido)}`);
+      const d = await r.json();
+      for (const f of d.fotos || []) {
+        const c = $("c-" + f.id);
+        if (!c) continue;
+        const done = f.estado === "pré-visualização pronta" || f.estado === "em revisão" || f.estado === "erro" || f.estado === "aprovada" || f.estado === "aguarda pagamento";
+        if (!done) pend++;
+        if (f.estado === "em revisão" || f.estado === "erro") rev++;
+        c.querySelector(".estado").className = "estado " + (f.preview ? "ok" : done ? "rev" : "");
+        c.querySelector(".estado").textContent = `Foto ${f.ordem} · ${MSG[f.estado] || esc(f.estado)}`;
+        const stage = c.querySelector(".stage");
+        if (f.preview && !stage.dataset.ok) {
+          stage.dataset.ok = "1";
+          revelar(stage, f.id, f.preview);
+        } else if (f.estado === "aguarda pagamento") {
+          semPreview(stage, "Segue na versão final, depois do pagamento.");
+        } else if (done && !f.preview) {
+          semPreview(stage, "Está com a nossa equipa: enviamos-ta verificada no mesmo dia útil.");
+        } else if (!done) espera(stage, f.id);
+      }
+    } catch { pend = 1; }
+    const t = Date.now() - t0;
+    if (pend && t < 20 * 60 * 1000) setTimeout(() => poll(pedido, t0), 4000);
+    else if (rev && t < 30 * 60 * 1000) setTimeout(() => poll(pedido, t0), 20000); // à espera da revisão humana
+  }
+
+  // Abrir um pedido já enviado (link ?pedido=...), por exemplo depois de atualizar a página.
+  const aberto = new URLSearchParams(location.search).get("pedido");
+  if (aberto && /^[0-9a-f-]{36}$/i.test(aberto)) {
+    (async () => {
+      try {
+        const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(aberto)}`);
+        const d = await r.json();
+        if (!r.ok || !d.fotos) return;
+        $("f").style.display = "none";
+        $("resultado").style.display = "block";
+        $("resumo").textContent = "O teu pedido. Guarda este link para voltar a ver as pré-visualizações.";
+        $("grid").innerHTML = d.fotos.map((f, i) => card(f.id, i, f.original || "")).join("");
+        poll(aberto, Date.now());
+      } catch {}
+    })();
+  }
+}
+</script>
+</body>
+</html>

@@ -94,20 +94,39 @@ body.escondido .escudo{display:grid}
 .thumbs figcaption{bottom:auto;top:6px}
 .thumbs .uso{display:block;width:100%;margin-top:6px;font:500 12px/1.2 var(--sans);padding:5px 6px;border:1px solid rgba(20,20,20,.2);border-radius:6px;background:var(--white);color:#111}
 </style>
+<style>
+/* v5: mesmo tema escuro e a mesma letra do site */
+:root{--ink:#EDE9E1;--paper:#0B0B0A;--white:#161514;--soft:#121110;--muted:#8C877E;--line:rgba(237,233,225,.12);--line-strong:rgba(237,233,225,.6)}
+::selection{background:#EDE9E1;color:#0B0B0A}
+.site-header{background:rgba(11,11,10,.82);border-color:var(--line)}
+.btn{background:#EDE9E1;color:#0B0B0A;border-color:#EDE9E1}.btn:hover{background:#fff;color:#0B0B0A}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}.btn-ghost:hover{background:#EDE9E1;color:#0B0B0A}
+.site-footer{background:#050505}
+input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border-color:rgba(237,233,225,.22)}
+.drop.over{background:#1f1e1c}
+.ref-drop,.ref-x{color:var(--muted)}
+.thumbs figcaption{background:#EDE9E1;color:#0B0B0A}
+.thumbs button{background:rgba(237,233,225,.92);color:#0B0B0A}
+.thumbs .uso{background:#161514;color:var(--ink);border-color:rgba(237,233,225,.22)}
+.err{background:#2a1510;color:#F2B8A6}
+.ok{color:#7BD88F}.rev{color:#E0A458}
+.wait{background:repeating-linear-gradient(45deg,#1a1917 0 12px,#222120 12px 24px);color:var(--ink)}
+.escudo{background:#0B0B0A;color:#EDE9E1}
+</style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="encena. — página inicial">encena.</a>
-    <a class="btn btn-sm btn-ghost" href="./">Voltar ao início</a>
+    <a class="logo" href="pt.html" aria-label="encena. — página inicial">encena.</a>
+    <a class="btn btn-sm btn-ghost" href="pt.html">Voltar ao início</a>
   </div>
 </header>
 
 <section class="page-head">
   <div class="wrap">
     <h1 class="h1">Envia as fotos da casa.</h1>
-    <p class="lead">Escolhe uma foto e vês essa divisão mobilada, grátis, em cerca de um minuto. Se gostares, pagas a casa e recebes todas as fotos revistas por uma pessoa no mesmo dia útil.</p>
-    <p class="pill-inline">Só pagas depois de veres a tua casa</p>
+    <p class="lead">Escolhe uma foto e vês essa divisão mobilada, grátis, em minutos. Se gostares, fazemos a casa toda: 5 € por foto, nunca mais de 39 €. Só pagas quando aprovares.</p>
+    <p class="pill-inline">Grátis · Uma foto · Sem cartão</p>
   </div>
 </section>
 
@@ -155,7 +174,7 @@ body.escondido .escudo{display:grid}
     <div class="submit">
       <div id="erro" class="err" role="alert" hidden></div>
       <button class="btn btn-lg btn-arrow" id="enviar" type="submit">Enviar e ver a amostra</button>
-      <p class="note">Todas as imagens saem marcadas como “Virtual Staging”. Nunca alteramos janelas, paredes ou outros elementos fixos. Se tivermos dúvidas, perguntamos-te antes de entregar.</p>
+      <p class="note">Todas as imagens saem marcadas como Virtual Staging. Nunca mudamos a planta nem inventamos vistas.</p>
     </div>
   </form>
 
@@ -169,10 +188,11 @@ body.escondido .escudo{display:grid}
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Rodapé">
-      <a href="./#como">Como funciona</a>
-      <a href="./#quem-somos">Quem somos</a>
-      <a href="./#precos">Preços</a>
-      <a href="./#perguntas">FAQs</a>
+      <a href="pt.html#regras">Regras</a>
+      <a href="pt.html#como">Como funciona</a>
+      <a href="pt.html#preco">Preço</a>
+      <a href="pt.html#perguntas">Perguntas</a>
+      <a href="enviar-en.html" hreflang="en">EN</a>
     </nav>
     <p class="foot-legal">© 2026 encena. · Lisboa</p>
   </div>
@@ -306,7 +326,7 @@ body.escondido .escudo{display:grid}
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
-        ? `Estamos a preparar a tua amostra grátis (aparece aqui em cerca de um minuto). Se gostares, enviamos-te para ${email} o link de pagamento da casa (39 €). Assim que estiver pago, a versão final segue verificada no mesmo dia útil. Se alguma foto final tiver um erro, refazemos sem custo.`
+        ? `Estamos a preparar a tua amostra grátis: aparece aqui em minutos. Se gostares, enviamos-te para ${email} o link para fazermos a casa toda (5 € por foto, nunca mais de 39 €). Só pagas quando aprovares, e a versão final, revista uma a uma, chega em 24 h.`
         : `Recebemos as fotos. Hoje já preparámos muitas amostras, por isso a tua segue por email, feita por nós, até ao fim do próximo dia útil.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(files[i]))).join("");
