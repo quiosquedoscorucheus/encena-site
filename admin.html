@@ -102,7 +102,7 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
       <h3>${esc(p.nome || "—")} · foto ${f.ordem}</h3>
       <p class="meta"><span class="tag ${f.estado === "em revisão" || f.estado === "erro" ? "rev" : ""}">${esc(f.estado)}</span>${ha(f.atualizado_em)}${f.erro ? " · " + esc(f.erro) : ""}</p>
       <p class="meta">${esc(p.email || "")}${p.telefone ? " · " + esc(p.telefone) : ""}${p.agencia ? " · " + esc(p.agencia) : ""} · ${esc(ESTILO[p.estilo] || p.estilo || "")} · obras: ${esc(p.obras || "nenhuma")} · ${p.gratis ? "amostra grátis" : "paga"}${f.uso && f.uso !== "auto" ? " · mostrar como: " + esc(f.uso) : ""}</p>
-      ${p.notas ? `<p class="meta">Notas do cliente: ${esc(p.notas)}</p>` : ""}
+      ${p.notas ? `<p class="meta">Notas do cliente: ${esc(p.notas)}</p>` : ""}${p.recomendado_por ? `<p class="meta">Recomendado por: ${esc(p.recomendado_por)} (dar 10 € de crédito a quem recomendou, no 1.º pedido pago)</p>` : ""}
       ${f.instrucao ? `<p class="meta">Última instrução nossa: ${esc(f.instrucao)}</p>` : ""}
       <p class="meta"><a href="${esc(f.link_cliente)}" target="_blank" rel="noopener">Página do cliente</a> · <a href="#" data-copiar="${esc(f.link_cliente)}">copiar link</a>${f.rondas_antigas ? ` · ${f.rondas_antigas} rascunhos de rondas anteriores guardados` : ""}</p>
       <div class="imgs"><figure><img src="${esc(f.original)}" alt="" loading="lazy"><figcaption><b>Original</b></figcaption></figure>${r}</div>
@@ -118,7 +118,7 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
     const op = ["novo", "marcada", "feita", "arquivado"].map((e) => `<option${e === s.estado ? " selected" : ""}>${e}</option>`).join("");
     return `<article class="card"><h3>${esc(s.nome)} · ${esc(s.concelho)}</h3>
       <p class="meta">${ha(s.criado_em)} · ${esc(s.email)}${s.telefone ? " · " + esc(s.telefone) : ""}${s.agencia ? " · " + esc(s.agencia) : ""}${s.divisoes ? " · " + s.divisoes + " divisões" : ""}</p>
-      ${s.morada ? `<p class="meta">Morada: ${esc(s.morada)}</p>` : ""}${s.disponibilidade ? `<p class="meta">Disponível: ${esc(s.disponibilidade)}</p>` : ""}${s.notas ? `<p class="meta">Notas: ${esc(s.notas)}</p>` : ""}
+      ${s.morada ? `<p class="meta">Morada: ${esc(s.morada)}</p>` : ""}${s.disponibilidade ? `<p class="meta">Disponível: ${esc(s.disponibilidade)}</p>` : ""}${s.notas ? `<p class="meta">Notas: ${esc(s.notas)}</p>` : ""}${s.recomendado_por ? `<p class="meta">Recomendado por: ${esc(s.recomendado_por)} (10 € de crédito a quem recomendou)</p>` : ""}
       <p class="linha" style="margin-top:10px"><select data-s="${s.id}">${op}</select></p></article>`;
   }
   function proposta(p) {
@@ -142,6 +142,7 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
   }
   function porPagar(p) {
     return `<article class="card"><h3>${esc(p.nome)} · ${esc(p.valor_eur)} €</h3>
+      ${p.recomendado_por ? `<p class="meta">Recomendado por: ${esc(p.recomendado_por)} (10 € de crédito a quem recomendou)</p>` : ""}
       <p class="meta">pediu ${ha(p.avancar_em)} · ${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""}${p.agencia ? " · " + esc(p.agencia) : ""}</p>
       <p class="meta"><a href="${esc(p.link_cliente)}" target="_blank" rel="noopener">Página do cliente</a> · <a href="#" data-copiar="${esc(p.link_cliente)}">copiar link</a></p>
       <div class="linha" style="margin-top:12px"><button class="p" data-pago="${p.id}">Marcar como pago e fazer a casa</button><span class="msg" id="pp-${p.id}"></span></div></article>`;

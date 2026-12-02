@@ -189,6 +189,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
         <label><span>Telemóvel <span class="opt">(opcional)</span></span><input id="telefone" name="telefone" type="tel" autocomplete="tel"></label>
         <label><span>Agência <span class="opt">(opcional)</span></span><input id="agencia" name="agencia" autocomplete="organization"></label>
       </div>
+      <label><span>Quem te recomendou? <span class="opt">(opcional: nome ou email de um colega que já trabalha connosco)</span></span><input id="recomendado_por" name="recomendado_por"></label>
     </fieldset>
 
     <div class="submit">
@@ -374,7 +375,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       const prontas = await Promise.all(files.map(preparar));
       const ref = refFile ? await preparar(refFile) : null;
       const p = await post("encena-pedido", {
-        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value,
+        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value, recomendado_por: $("recomendado_por").value,
         ficheiros: prontas.map((f, i) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size, uso: usos.get(files[i]) ?? "auto" })),
         referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
       });

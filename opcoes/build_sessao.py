@@ -40,11 +40,13 @@ corpo = f'''<section class="page-head">
         <label><span>Telemóvel <span class="opt">(opcional)</span></span><input id="telefone" type="tel" autocomplete="tel"></label>
         <label><span>Agência <span class="opt">(opcional)</span></span><input id="agencia" autocomplete="organization"></label>
       </div>
+      <label><span>Quem te recomendou? <span class="opt">(opcional)</span></span><input id="recomendado_por"></label>
     </fieldset>
     <div class="submit">
       <div id="erro" class="err" role="alert" hidden></div>
       <button class="btn btn-lg btn-arrow" id="enviar" type="submit">Pedir a sessão</button>
-      <p class="note">Inclui até 15 fotos editadas e o virtual staging de até 3 divisões vazias. Divisões extra a 5 € cada. Respondemos para marcar o dia.</p>
+      <p class="note">Inclui até 15 fotos editadas e o virtual staging de até 3 divisões vazias. Fotos extra a 2,50 € e divisões extra a 5 € cada. Cancelar ou mudar a sessão depois das 18 h da véspera custa 25 €. Respondemos para marcar o dia.</p>
+      <p class="note">Recomenda-nos a um colega: quando ele fizer o primeiro pedido, ganhas 10 € de crédito.</p>
     </div>
   </form>
   <section id="resultado" aria-live="polite" hidden>
@@ -72,7 +74,7 @@ script = '''
     try {
       const r = await fetch(`${API}/encena-sessao`, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome: v("nome"), email: v("email"), telefone: v("telefone"), agencia: v("agencia"), concelho: v("concelho"), cidade: v("cidade"),
-          morada: v("morada"), divisoes: v("divisoes"), disponibilidade: v("disponibilidade"), notas: v("notas") }) });
+          morada: v("morada"), divisoes: v("divisoes"), disponibilidade: v("disponibilidade"), notas: v("notas"), recomendado_por: v("recomendado_por") }) });
       const d = await r.json();
       if (!r.ok) throw new Error((EN ? d.erro_en : d.erro) || "erro");
       $("f").hidden = true; $("resultado").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
@@ -114,8 +116,10 @@ T = [
 ('<span>Telemóvel <span class="opt">(opcional)</span></span>', '<span>Phone <span class="opt">(optional)</span></span>'),
 ('<span>Agência <span class="opt">(opcional)</span></span>', '<span>Agency <span class="opt">(optional)</span></span>'),
 ('>Pedir a sessão<', '>Book the shoot<'),
-('Inclui até 15 fotos editadas e o virtual staging de até 3 divisões vazias. Divisões extra a 5 € cada. Respondemos para marcar o dia.',
- 'Includes up to 15 edited photos and virtual staging of up to 3 empty rooms. Extra rooms €5 each. We will reply to set the day.'),
+('Inclui até 15 fotos editadas e o virtual staging de até 3 divisões vazias. Fotos extra a 2,50 € e divisões extra a 5 € cada. Cancelar ou mudar a sessão depois das 18 h da véspera custa 25 €. Respondemos para marcar o dia.',
+ 'Includes up to 15 edited photos and virtual staging of up to 3 empty rooms. Extra photos €2.50 and extra rooms €5 each. Cancelling or moving the shoot after 6 pm the day before costs €25. We will reply to set the day.'),
+('Recomenda-nos a um colega: quando ele fizer o primeiro pedido, ganhas 10 € de crédito.', 'Refer a colleague: when they place their first order, you get €10 credit.'),
+('<span>Quem te recomendou? <span class="opt">(opcional)</span></span>', '<span>Who referred you? <span class="opt">(optional)</span></span>'),
 ('<h2 class="h2">Recebido.</h2>', '<h2 class="h2">Received.</h2>'),
 ('Obrigado. Vamos responder-te para combinar a sessão.', 'Thank you. We will get back to you to arrange the shoot.'),
 ('aria-label="Rodapé"', 'aria-label="Footer"'),

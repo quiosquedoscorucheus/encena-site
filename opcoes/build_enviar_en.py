@@ -50,6 +50,7 @@ T = [
 ('<label>Nome<input','<label>Name<input'),
 ('<span>Telemóvel <span class="opt">(opcional)</span></span>','<span>Phone <span class="opt">(optional)</span></span>'),
 ('<span>Agência <span class="opt">(opcional)</span></span>','<span>Agency <span class="opt">(optional)</span></span>'),
+('<span>Quem te recomendou? <span class="opt">(opcional: nome ou email de um colega que já trabalha connosco)</span></span>','<span>Who referred you? <span class="opt">(optional: name or email of a colleague who already works with us)</span></span>'),
 ('>Enviar e ver a amostra<','>Send and see the sample<'),
 ('Todas as imagens levam a etiqueta “Virtually staged”. Nunca mudamos a planta nem inventamos vistas.','Every image carries the label “Virtually staged”. We never change the floor plan or fake the view.'),
 ('<h2 class="h2">Recebido.</h2>','<h2 class="h2">Received.</h2>'),

@@ -46,6 +46,10 @@ input:focus,select:focus,textarea:focus,.drop:focus-within{outline:2px solid var
 #resultado{display:none}
 #resultado>*+*{margin-top:var(--s4)}
 #resultado .h2{font-size:clamp(32px, 4vw, 52px)}
+.casa{margin-top:var(--s7);padding:var(--s6);border:1px solid var(--line);border-radius:16px;display:grid;gap:var(--s4)}
+.casa h3{font:500 clamp(24px,3vw,34px)/1.15 var(--sans);letter-spacing:-.035em}
+.casa p{color:var(--muted)}
+.casa .dl{display:flex;flex-wrap:wrap;gap:var(--s3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--s5);margin-top:var(--s6)!important}
 .card{display:grid;gap:10px}
 .card .stage{box-shadow:0 10px 30px rgba(17,17,17,.14)}
@@ -160,11 +164,13 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
         <label><span>Telemóvel <span class="opt">(opcional)</span></span><input id="telefone" type="tel" autocomplete="tel"></label>
         <label><span>Agência <span class="opt">(opcional)</span></span><input id="agencia" autocomplete="organization"></label>
       </div>
+      <label><span>Quem te recomendou? <span class="opt">(opcional)</span></span><input id="recomendado_por"></label>
     </fieldset>
     <div class="submit">
       <div id="erro" class="err" role="alert" hidden></div>
       <button class="btn btn-lg btn-arrow" id="enviar" type="submit">Pedir a sessão</button>
-      <p class="note">Inclui até 15 fotos editadas e o virtual staging de até 3 divisões vazias. Divisões extra a 5 € cada. Respondemos para marcar o dia.</p>
+      <p class="note">Inclui até 15 fotos editadas e o virtual staging de até 3 divisões vazias. Fotos extra a 2,50 € e divisões extra a 5 € cada. Cancelar ou mudar a sessão depois das 18 h da véspera custa 25 €. Respondemos para marcar o dia.</p>
+      <p class="note">Recomenda-nos a um colega: quando ele fizer o primeiro pedido, ganhas 10 € de crédito.</p>
     </div>
   </form>
   <section id="resultado" aria-live="polite" hidden>
@@ -203,7 +209,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     try {
       const r = await fetch(`${API}/encena-sessao`, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome: v("nome"), email: v("email"), telefone: v("telefone"), agencia: v("agencia"), concelho: v("concelho"), cidade: v("cidade"),
-          morada: v("morada"), divisoes: v("divisoes"), disponibilidade: v("disponibilidade"), notas: v("notas") }) });
+          morada: v("morada"), divisoes: v("divisoes"), disponibilidade: v("disponibilidade"), notas: v("notas"), recomendado_por: v("recomendado_por") }) });
       const d = await r.json();
       if (!r.ok) throw new Error((EN ? d.erro_en : d.erro) || "erro");
       $("f").hidden = true; $("resultado").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
