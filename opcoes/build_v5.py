@@ -40,8 +40,9 @@ PT = dict(
     guarantee="Só pagas quando aprovares.",
     guarantee_sub="Se não ficar bem, não pagas nada.",
     shoot_eyebrow="Também fotografamos", shoot_title="Em Lisboa, vamos lá e fotografamos a casa.",
-    shoot_text="149 € por casa: até 15 fotos editadas e o virtual staging de até 3 divisões vazias, incluído. No concelho de Lisboa; noutras cidades, fala connosco. Sem IVA.",
+    shoot_text="A partir de 149 € por casa: até 15 fotos editadas e o virtual staging de até 3 divisões vazias, incluído. No concelho de Lisboa; noutras cidades, fala connosco. Sem IVA.",
     shoot_btn="Pedir uma sessão", shoot_href="sessao.html",
+    biz_eyebrow="Agências, redes e promotores", biz_title="Muitas casas por mês? Fazemos-te uma proposta.", biz_text="Preços por volume, fatura mensal e um contacto direto na nossa equipa. Também para empreendimentos em obra.", biz_btn="Pedir proposta", biz_href="proposta.html",
     price_fine="Preço de lançamento até 31 de março de 2027. Sem IVA. Os pacotes valem 6 meses, e cada casa só gasta um crédito quando a aprovares.",
     faq_title="Perguntas.",
     faq=faq([
@@ -89,8 +90,9 @@ EN = dict(
     guarantee="You only pay once you approve.",
     guarantee_sub="If it isn't right, you pay nothing.",
     shoot_eyebrow="We also shoot", shoot_title="In Lisbon, we come over and photograph the home.",
-    shoot_text="€149 a home: up to 15 edited photos and virtual staging of up to 3 empty rooms, included. In the city of Lisbon; elsewhere, get in touch. Excl. VAT.",
+    shoot_text="From €149 a home: up to 15 edited photos and virtual staging of up to 3 empty rooms, included. In the city of Lisbon; elsewhere, get in touch. Excl. VAT.",
     shoot_btn="Book a shoot", shoot_href="sessao-en.html",
+    biz_eyebrow="Agencies, networks and developers", biz_title="Lots of homes a month? We will make you a proposal.", biz_text="Volume pricing, monthly invoicing and a direct contact in our team. Also for developments under construction.", biz_btn="Request a proposal", biz_href="proposta-en.html",
     price_fine="Launch price until 31 March 2027. Excl. VAT. Packs last 6 months, and each home only uses a credit once you approve it.",
     faq_title="Questions.",
     faq=faq([

@@ -63,6 +63,8 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
     <div id="porentregar"></div>
     <h2>Fotos em revisão</h2>
     <div id="fotos"></div>
+    <h2>Pedidos de proposta</h2>
+    <div id="propostas"></div>
     <h2>Pedidos de sessão</h2>
     <div id="sessoes"></div>
     <h2>Fotógrafos</h2>
@@ -119,6 +121,13 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
       ${s.morada ? `<p class="meta">Morada: ${esc(s.morada)}</p>` : ""}${s.disponibilidade ? `<p class="meta">Disponível: ${esc(s.disponibilidade)}</p>` : ""}${s.notas ? `<p class="meta">Notas: ${esc(s.notas)}</p>` : ""}
       <p class="linha" style="margin-top:10px"><select data-s="${s.id}">${op}</select></p></article>`;
   }
+  function proposta(p) {
+    const op = ["novo", "contactado", "proposta enviada", "cliente", "arquivado"].map((e) => `<option${e === p.estado ? " selected" : ""}>${e}</option>`).join("");
+    return `<article class="card"><h3>${esc(p.empresa || p.nome)} · ${esc(p.tipo)}</h3>
+      <p class="meta"><span class="tag ${p.estado === "novo" ? "rev" : p.estado === "cliente" ? "ok" : ""}">${esc(p.estado)}</span>${ha(p.criado_em)} · ${esc(p.nome)} · ${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""}</p>
+      ${p.volume ? `<p class="meta">Casas por mês: ${esc(p.volume)}</p>` : ""}${p.zona ? `<p class="meta">Zona: ${esc(p.zona)}</p>` : ""}${p.mensagem ? `<p class="meta">Mensagem: ${esc(p.mensagem)}</p>` : ""}
+      <p class="linha" style="margin-top:10px"><select data-pr="${p.id}">${op}</select></p></article>`;
+  }
   function fotografo(f) {
     const op = ["candidato", "em teste", "ativo", "em pausa", "recusado"].map((e) => `<option${e === f.estado ? " selected" : ""}>${e}</option>`).join("");
     const tag = f.estado === "ativo" ? "ok" : f.estado === "candidato" ? "rev" : "";
@@ -159,6 +168,7 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
       $("porpagar").innerHTML = d.por_pagar.length ? d.por_pagar.map(porPagar).join("") : '<p class="vazio">Ninguém à espera de pagamento.</p>';
       $("porentregar").innerHTML = d.por_entregar.length ? d.por_entregar.map(porEntregar).join("") : '<p class="vazio">Nada por entregar.</p>';
       $("sessoes").innerHTML = d.sessoes.length ? d.sessoes.map(sessao).join("") : '<p class="vazio">Sem pedidos.</p>';
+      $("propostas").innerHTML = (d.propostas || []).length ? d.propostas.map(proposta).join("") : '<p class="vazio">Sem pedidos.</p>';
       $("fotografos").innerHTML = (d.fotografos || []).length ? d.fotografos.map(fotografo).join("") : '<p class="vazio">Ainda ninguém se inscreveu.</p>';
     } catch (e) { if (e.message !== "401") alert("Não consegui carregar: " + e.message); }
   }
@@ -216,6 +226,7 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
   });
   document.addEventListener("change", async (e) => {
     const t = e.target;
+    if (t.dataset.pr) { try { await api({ acao: "proposta", id: t.dataset.pr, estado: t.value }); if (t.value === "arquivado") carregar(); } catch (x) { alert("Falhou: " + x.message); } return; }
     if (t.dataset.fg) {
       if (t.value === "recusado" && !confirm("Recusar este fotógrafo? Sai da lista do painel.")) { carregar(); return; }
       try { await api({ acao: "fotografo", id: t.dataset.fg, estado: t.value }); $("fg-" + t.dataset.fg).textContent = "Estado guardado."; if (t.value === "recusado") carregar(); }
