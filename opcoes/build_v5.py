@@ -13,7 +13,7 @@ def faq(items):
 PT = dict(
     lang="pt-PT", title="Virtual Staging em Lisboa",
     meta="A mesma sala, mobilada e com luz. Virtual Staging revisto pela nossa equipa, com a etiqueta “Virtually staged”. Amostra grátis; só pagas quando aprovares.",
-    nav_label="Principal", nav_rules="Regras", nav_how="Como funciona", nav_price="Preço", nav_faq="Perguntas",
+    nav_label="Principal", nav_rules="Regras", nav_how="Como funciona", nav_price="Preço", nav_faq="Perguntas", nav_photog="És fotógrafo?", photog_href="fotografos.html",
     other_href="v5-en.html", other_lang="en", other_label="EN", cta_short="Amostra grátis",
     hero_aria="O mesmo quarto em Alvalade, antes e em Warm Nordic",
     hero_sub="A mesma divisão, mobilada e com luz. Para a casa que estás a vender.",
@@ -62,7 +62,7 @@ PT = dict(
 EN = dict(
     lang="en", title="Virtual Staging from Lisbon",
     meta="The same room, furnished and full of light. Virtual Staging checked by our team and labelled “Virtually staged”. Free sample; you only pay once you approve.",
-    nav_label="Main", nav_rules="Rules", nav_how="How it works", nav_price="Pricing", nav_faq="FAQ",
+    nav_label="Main", nav_rules="Rules", nav_how="How it works", nav_price="Pricing", nav_faq="FAQ", nav_photog="Photographers", photog_href="fotografos-en.html",
     other_href="v5.html", other_lang="pt-PT", other_label="PT", cta_short="Free sample",
     hero_aria="The same bedroom in Lisbon, before and in Warm Nordic",
     hero_sub="The same room, furnished and full of light. For the home you're selling.",

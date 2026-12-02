@@ -65,6 +65,9 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
     <div id="fotos"></div>
     <h2>Pedidos de sessão</h2>
     <div id="sessoes"></div>
+    <h2>Fotógrafos</h2>
+    <p class="vazio" style="margin-bottom:12px">Candidato → em teste (sessão de teste paga) → ativo. "Recusado" tira-o da lista.</p>
+    <div id="fotografos"></div>
   </div></main>
 </div>
 
@@ -116,6 +119,18 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
       ${s.morada ? `<p class="meta">Morada: ${esc(s.morada)}</p>` : ""}${s.disponibilidade ? `<p class="meta">Disponível: ${esc(s.disponibilidade)}</p>` : ""}${s.notas ? `<p class="meta">Notas: ${esc(s.notas)}</p>` : ""}
       <p class="linha" style="margin-top:10px"><select data-s="${s.id}">${op}</select></p></article>`;
   }
+  function fotografo(f) {
+    const op = ["candidato", "em teste", "ativo", "em pausa", "recusado"].map((e) => `<option${e === f.estado ? " selected" : ""}>${e}</option>`).join("");
+    const tag = f.estado === "ativo" ? "ok" : f.estado === "candidato" ? "rev" : "";
+    return `<article class="card"><h3>${esc(f.nome)} · ${esc(f.concelho)}</h3>
+      <p class="meta"><span class="tag ${tag}">${esc(f.estado)}</span>inscreveu-se ${ha(f.criado_em)} · ${esc(f.email)}${f.telefone ? " · " + esc(f.telefone) : ""}</p>
+      <p class="meta">Portefólio: <a href="${esc(f.portefolio)}" target="_blank" rel="noopener noreferrer">${esc(f.portefolio)}</a></p>
+      ${f.zonas ? `<p class="meta">Desloca-se a: ${esc(f.zonas)}</p>` : ""}
+      <p class="meta">Equipamento: ${f.equipamento?.length ? esc(f.equipamento.join(", ")) : "—"} · Dias: ${f.dias?.length ? esc(f.dias.join(", ")) : "—"}</p>
+      ${f.experiencia ? `<p class="meta">Experiência: ${esc(f.experiencia)}</p>` : ""}${f.notas ? `<p class="meta">Notas: ${esc(f.notas)}</p>` : ""}
+      <div class="acoes"><label>Nota interna<textarea id="n-${f.id}" placeholder="Ex.: bom com luz natural; teste marcado para dia 12">${esc(f.nota_interna || "")}</textarea></label>
+        <div class="linha"><select data-fg="${f.id}">${op}</select><button data-nota="${f.id}">Guardar nota</button><span class="msg" id="fg-${f.id}"></span></div></div></article>`;
+  }
   function porPagar(p) {
     return `<article class="card"><h3>${esc(p.nome)} · ${esc(p.valor_eur)} €</h3>
       <p class="meta">pediu ${ha(p.avancar_em)} · ${esc(p.email)}${p.telefone ? " · " + esc(p.telefone) : ""}${p.agencia ? " · " + esc(p.agencia) : ""}</p>
@@ -144,6 +159,7 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
       $("porpagar").innerHTML = d.por_pagar.length ? d.por_pagar.map(porPagar).join("") : '<p class="vazio">Ninguém à espera de pagamento.</p>';
       $("porentregar").innerHTML = d.por_entregar.length ? d.por_entregar.map(porEntregar).join("") : '<p class="vazio">Nada por entregar.</p>';
       $("sessoes").innerHTML = d.sessoes.length ? d.sessoes.map(sessao).join("") : '<p class="vazio">Sem pedidos.</p>';
+      $("fotografos").innerHTML = (d.fotografos || []).length ? d.fotografos.map(fotografo).join("") : '<p class="vazio">Ainda ninguém se inscreveu.</p>';
     } catch (e) { if (e.message !== "401") alert("Não consegui carregar: " + e.message); }
   }
   // Imagem própria: reduzida no navegador a 2560 px (JPEG) antes de enviar.
@@ -185,6 +201,12 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
         .catch((x) => { $("pe-" + t.dataset.entregar).textContent = "Falhou: " + x.message; t.disabled = false; });
       return;
     }
+    if (t.dataset.nota) {
+      const id = t.dataset.nota; t.disabled = true;
+      api({ acao: "fotografo", id, nota_interna: $("n-" + id).value }).then(() => { $("fg-" + id).textContent = "Guardado."; t.disabled = false; })
+        .catch((x) => { $("fg-" + id).textContent = "Falhou: " + x.message; t.disabled = false; });
+      return;
+    }
     const a = t.dataset.a, f = t.dataset.f;
     if (!a || t.type === "file") return;
     if (a === "aprovar") agir(t, { acao: a, foto_id: f, path: t.dataset.p }, "A aprovar e a retocar (1–3 min)…");
@@ -194,6 +216,12 @@ select{font:13px var(--sans);padding:8px 10px;border-radius:8px;background:#1615
   });
   document.addEventListener("change", async (e) => {
     const t = e.target;
+    if (t.dataset.fg) {
+      if (t.value === "recusado" && !confirm("Recusar este fotógrafo? Sai da lista do painel.")) { carregar(); return; }
+      try { await api({ acao: "fotografo", id: t.dataset.fg, estado: t.value }); $("fg-" + t.dataset.fg).textContent = "Estado guardado."; if (t.value === "recusado") carregar(); }
+      catch (x) { alert("Falhou: " + x.message); }
+      return;
+    }
     if (t.dataset.s) { try { await api({ acao: "sessao", id: t.dataset.s, estado: t.value }); } catch (x) { alert("Falhou: " + x.message); } return; }
     if (t.dataset.a === "carregar" && t.files[0]) {
       const f = t.dataset.f; $("s-" + f).textContent = "A carregar…";
