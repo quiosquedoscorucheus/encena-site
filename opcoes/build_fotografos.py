@@ -25,7 +25,7 @@ CSS = """<style>
 PT = dict(
     lang='<html lang="pt-PT">', title="encena. · Fotografa connosco",
     h1="Fotografa connosco.",
-    lead="Procuramos fotógrafos de interiores em todo o país. Tu fotografas a casa e envias-nos as fotos. A edição e o virtual staging ficam connosco.",
+    lead="Procuramos fotógrafos de interiores em todo o país. Deixa-nos os teus dados e o teu portefólio. Depois entramos em contacto contigo.",
     pill="60 € por casa · Fora de Lisboa, dias com pelo menos 4 casas · Pagamento mensal",
     como="Como funciona",
     passos=["Inscreves-te. Vemos o teu portefólio e respondemos por email.",
@@ -33,12 +33,12 @@ PT = dict(
             "Se correr bem, entras na rede. Quando houver trabalho na tua zona, contactamos-te e escolhes se aceitas.",
             "Fora de Lisboa juntamos pelo menos 4 casas no mesmo dia e na mesma zona, para valer a pena a deslocação."],
     honesto="Não garantimos um número fixo de sessões. No início vai haver mais trabalho nalgumas zonas do que noutras.",
-    l1="1. Sobre ti", nome="Nome", email="Email", tel="Telemóvel", opt="(opcional)",
+    l1="1. Os teus dados", nome="Nome", email="Email", tel="Telemóvel", opt="(opcional)",
     l2="2. Onde trabalhas", base="Concelho onde estás", base_ph="Ex.: Porto",
     zonas="Até onde te deslocas", zonas_ph="Ex.: Porto, Gaia, Matosinhos, Maia",
     dias_lbl="Dias em que costumas estar disponível",
     dias=[("seg", "Seg"), ("ter", "Ter"), ("qua", "Qua"), ("qui", "Qui"), ("sex", "Sex"), ("sáb", "Sáb"), ("dom", "Dom")],
-    l3="3. O teu trabalho", port="Link para o teu portefólio", port_ph="Site, Instagram ou pasta partilhada com fotos de interiores",
+    l3="3. Equipamento e experiência", port="Link para o teu portefólio", port_ph="Site, Instagram ou pasta partilhada com fotos de interiores",
     equip_lbl="Equipamento",
     equip=[("grande angular", "Grande angular"), ("tripé", "Tripé"), ("flash", "Flash"), ("drone", "Drone")],
     exp="Experiência em fotografia de imobiliário", exp_ph="Ex.: há 3 anos, sobretudo para agências da zona",
@@ -51,9 +51,9 @@ PT = dict(
           "Durante 12 meses não contactas diretamente os clientes que conheceste através de nós.",
           "Cancelamentos com menos de 24 horas de aviso são pagos."],
     aceito="Li e aceito estas condições.",
-    nota_dados="Não pedimos NIF nem dados bancários nesta fase. Só se entrares na rede.",
-    btn="Inscrever-me",
-    ok_h="Recebido.", ok_p="Obrigado. Vamos ver o teu portefólio e respondemos por email.",
+    nota_dados="Usamos estes dados só para falar contigo sobre trabalho connosco.",
+    btn="Enviar",
+    ok_h="Recebido.", ok_p="Obrigado. Vamos ver o teu portefólio e entramos em contacto contigo.",
     e_nome="Indica o teu nome e um email válido.", e_base="Diz-nos onde estás baseado.",
     e_port="Indica um link para o teu portefólio.", e_aceito="Para te inscreveres tens de aceitar as condições.",
     e_gen="Não conseguimos enviar. Tenta outra vez.",
@@ -61,7 +61,7 @@ PT = dict(
 EN = dict(
     lang='<html lang="en">', title="encena. · Shoot with us",
     h1="Shoot with us.",
-    lead="We are looking for interior photographers across Portugal. You photograph the home and send us the photos. Editing and virtual staging are on us.",
+    lead="We are looking for interior photographers across Portugal. Leave us your details and your portfolio. We will then get in touch.",
     pill="€60 a home · Outside Lisbon, days of at least 4 homes · Paid monthly",
     como="How it works",
     passos=["You sign up. We look at your portfolio and reply by email.",
@@ -69,12 +69,12 @@ EN = dict(
             "If it goes well, you join the network. When there is work in your area, we contact you and you decide whether to take it.",
             "Outside Lisbon we group at least 4 homes on the same day and in the same area, so the trip is worth it."],
     honesto="We do not promise a fixed number of shoots. Early on, some areas will have more work than others.",
-    l1="1. About you", nome="Name", email="Email", tel="Phone", opt="(optional)",
+    l1="1. Your details", nome="Name", email="Email", tel="Phone", opt="(optional)",
     l2="2. Where you work", base="Municipality you are based in", base_ph="e.g. Porto",
     zonas="How far you travel", zonas_ph="e.g. Porto, Gaia, Matosinhos, Maia",
     dias_lbl="Days you are usually available",
     dias=[("seg", "Mon"), ("ter", "Tue"), ("qua", "Wed"), ("qui", "Thu"), ("sex", "Fri"), ("sáb", "Sat"), ("dom", "Sun")],
-    l3="3. Your work", port="Link to your portfolio", port_ph="Website, Instagram or a shared folder with interior photos",
+    l3="3. Equipment and experience", port="Link to your portfolio", port_ph="Website, Instagram or a shared folder with interior photos",
     equip_lbl="Equipment",
     equip=[("grande angular", "Wide-angle lens"), ("tripé", "Tripod"), ("flash", "Flash"), ("drone", "Drone")],
     exp="Real estate photography experience", exp_ph="e.g. 3 years, mostly for local agencies",
@@ -87,9 +87,9 @@ EN = dict(
           "For 12 months you do not contact clients you met through us directly.",
           "Cancellations with less than 24 hours' notice are paid."],
     aceito="I have read and accept these terms.",
-    nota_dados="We do not ask for tax or bank details at this stage. Only if you join the network.",
-    btn="Sign me up",
-    ok_h="Received.", ok_p="Thank you. We will look at your portfolio and reply by email.",
+    nota_dados="We only use these details to talk to you about working with us.",
+    btn="Send",
+    ok_h="Received.", ok_p="Thank you. We will look at your portfolio and get in touch.",
     e_nome="Please enter your name and a valid email.", e_base="Tell us where you are based.",
     e_port="Please add a link to your portfolio.", e_aceito="You need to accept the terms to sign up.",
     e_gen="We could not send it. Please try again.",
@@ -104,17 +104,11 @@ def corpo(T):
   <div class="wrap">
     <h1 class="h1">{T["h1"]}</h1>
     <p class="lead">{T["lead"]}</p>
-    <p class="pill-inline">{e(T["pill"])}</p>
   </div>
 </section>
 
 <main class="page"><div class="wrap">
   <form id="f" novalidate>
-    <fieldset>
-      <legend>{T["como"]}</legend>
-      <ol class="passos">{li(T["passos"])}</ol>
-      <p class="note">{T["honesto"]}</p>
-    </fieldset>
     <fieldset>
       <legend>{T["l1"]}</legend>
       <div class="row">
@@ -122,6 +116,7 @@ def corpo(T):
         <label>{T["email"]}<input id="email" type="email" autocomplete="email" inputmode="email" required></label>
       </div>
       <label><span>{T["tel"]} {o}</span><input id="telefone" type="tel" autocomplete="tel"></label>
+      <label>{T["port"]}<input id="portefolio" type="url" inputmode="url" placeholder="{T["port_ph"]}" required></label>
     </fieldset>
     <fieldset>
       <legend>{T["l2"]}</legend>
@@ -133,20 +128,14 @@ def corpo(T):
     </fieldset>
     <fieldset>
       <legend>{T["l3"]}</legend>
-      <label>{T["port"]}<input id="portefolio" type="url" inputmode="url" placeholder="{T["port_ph"]}" required></label>
       <div class="grupo"><span class="lbl">{T["equip_lbl"]}</span><div class="chips">{chips("equipamento", T["equip"])}</div></div>
       <label><span>{T["exp"]} {o}</span><textarea id="experiencia" placeholder="{T["exp_ph"]}"></textarea></label>
       <label><span>{T["notas"]} {o}</span><textarea id="notas" placeholder="{T["notas_ph"]}"></textarea></label>
     </fieldset>
-    <fieldset>
-      <legend>{T["l4"]}</legend>
-      <ul class="cond">{li(T["cond"])}</ul>
-      <label class="aceito"><input type="checkbox" id="aceito">{T["aceito"]}</label>
-      <p class="note">{T["nota_dados"]}</p>
-    </fieldset>
     <div class="submit">
       <div id="erro" class="err" role="alert" hidden></div>
       <button class="btn btn-lg btn-arrow" id="enviar" type="submit">{T["btn"]}</button>
+      <p class="note">{T["nota_dados"]}</p>
     </div>
   </form>
   <section id="resultado" aria-live="polite" hidden>
@@ -172,13 +161,12 @@ def script(T):
     if (!v("nome") || !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v("email"))) return err(M.e_nome);
     if (!v("concelho")) return err(M.e_base);
     if (!/\\S+\\.\\S+/.test(v("portefolio"))) return err(M.e_port);
-    if (!$("aceito").checked) return err(M.e_aceito);
     err(""); $("enviar").disabled = true;
     try {
       const r = await fetch(`${API}/encena-fotografo`, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome: v("nome"), email: v("email"), telefone: v("telefone"), concelho: v("concelho"), zonas: v("zonas"),
           portefolio: v("portefolio"), experiencia: v("experiencia"), notas: v("notas"),
-          dias: marcados("dias"), equipamento: marcados("equipamento"), aceito: true }) });
+          dias: marcados("dias"), equipamento: marcados("equipamento") }) });
       const d = await r.json();
       if (!r.ok) throw new Error((document.documentElement.lang === "en" ? d.erro_en : d.erro) || "erro");
       $("f").hidden = true; $("resultado").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
@@ -188,7 +176,7 @@ def script(T):
 </script>
 </body>
 </html>
-''' % __import__("json").dumps({k: T[k] for k in ("e_nome", "e_base", "e_port", "e_aceito", "e_gen")}, ensure_ascii=False)
+''' % __import__("json").dumps({k: T[k] for k in ("e_nome", "e_base", "e_port", "e_gen")}, ensure_ascii=False)
 
 base = topo.replace("<title>encena. · Enviar fotos</title>", "<title>{TITLE}</title>").replace("</head>", CSS + "</head>", 1)
 

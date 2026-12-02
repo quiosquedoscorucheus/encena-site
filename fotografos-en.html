@@ -147,25 +147,20 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 <section class="page-head">
   <div class="wrap">
     <h1 class="h1">Shoot with us.</h1>
-    <p class="lead">We are looking for interior photographers across Portugal. You photograph the home and send us the photos. Editing and virtual staging are on us.</p>
-    <p class="pill-inline">€60 a home · Outside Lisbon, days of at least 4 homes · Paid monthly</p>
+    <p class="lead">We are looking for interior photographers across Portugal. Leave us your details and your portfolio. We will then get in touch.</p>
   </div>
 </section>
 
 <main class="page"><div class="wrap">
   <form id="f" novalidate>
     <fieldset>
-      <legend>How it works</legend>
-      <ol class="passos"><li>You sign up. We look at your portfolio and reply by email.</li><li>You do a paid test shoot, so we can see your work in a real home.</li><li>If it goes well, you join the network. When there is work in your area, we contact you and you decide whether to take it.</li><li>Outside Lisbon we group at least 4 homes on the same day and in the same area, so the trip is worth it.</li></ol>
-      <p class="note">We do not promise a fixed number of shoots. Early on, some areas will have more work than others.</p>
-    </fieldset>
-    <fieldset>
-      <legend>1. About you</legend>
+      <legend>1. Your details</legend>
       <div class="row">
         <label>Name<input id="nome" autocomplete="name" required></label>
         <label>Email<input id="email" type="email" autocomplete="email" inputmode="email" required></label>
       </div>
       <label><span>Phone <span class="opt">(optional)</span></span><input id="telefone" type="tel" autocomplete="tel"></label>
+      <label>Link to your portfolio<input id="portefolio" type="url" inputmode="url" placeholder="Website, Instagram or a shared folder with interior photos" required></label>
     </fieldset>
     <fieldset>
       <legend>2. Where you work</legend>
@@ -176,26 +171,20 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       <div class="grupo"><span class="lbl">Days you are usually available</span><div class="chips"><label><input type="checkbox" name="dias" value="seg">Mon</label><label><input type="checkbox" name="dias" value="ter">Tue</label><label><input type="checkbox" name="dias" value="qua">Wed</label><label><input type="checkbox" name="dias" value="qui">Thu</label><label><input type="checkbox" name="dias" value="sex">Fri</label><label><input type="checkbox" name="dias" value="sáb">Sat</label><label><input type="checkbox" name="dias" value="dom">Sun</label></div></div>
     </fieldset>
     <fieldset>
-      <legend>3. Your work</legend>
-      <label>Link to your portfolio<input id="portefolio" type="url" inputmode="url" placeholder="Website, Instagram or a shared folder with interior photos" required></label>
+      <legend>3. Equipment and experience</legend>
       <div class="grupo"><span class="lbl">Equipment</span><div class="chips"><label><input type="checkbox" name="equipamento" value="grande angular">Wide-angle lens</label><label><input type="checkbox" name="equipamento" value="tripé">Tripod</label><label><input type="checkbox" name="equipamento" value="flash">Flash</label><label><input type="checkbox" name="equipamento" value="drone">Drone</label></div></div>
       <label><span>Real estate photography experience <span class="opt">(optional)</span></span><textarea id="experiencia" placeholder="e.g. 3 years, mostly for local agencies"></textarea></label>
       <label><span>Notes <span class="opt">(optional)</span></span><textarea id="notas" placeholder="Anything you would like to add"></textarea></label>
     </fieldset>
-    <fieldset>
-      <legend>4. Terms</legend>
-      <ul class="cond"><li>€60 a home, paid once a month against your invoice.</li><li>You send the original photos (RAW or full-quality JPEG) within 24 hours of the shoot.</li><li>Editing and virtual staging are done by our team, who deliver to the client.</li><li>The images are licensed to encena. and the client for the listing and for promoting the property.</li><li>For 12 months you do not contact clients you met through us directly.</li><li>Cancellations with less than 24 hours&#x27; notice are paid.</li></ul>
-      <label class="aceito"><input type="checkbox" id="aceito">I have read and accept these terms.</label>
-      <p class="note">We do not ask for tax or bank details at this stage. Only if you join the network.</p>
-    </fieldset>
     <div class="submit">
       <div id="erro" class="err" role="alert" hidden></div>
-      <button class="btn btn-lg btn-arrow" id="enviar" type="submit">Sign me up</button>
+      <button class="btn btn-lg btn-arrow" id="enviar" type="submit">Send</button>
+      <p class="note">We only use these details to talk to you about working with us.</p>
     </div>
   </form>
   <section id="resultado" aria-live="polite" hidden>
     <h2 class="h2">Received.</h2>
-    <p class="lead">Thank you. We will look at your portfolio and reply by email.</p>
+    <p class="lead">Thank you. We will look at your portfolio and get in touch.</p>
   </section>
 </div></main>
 
@@ -216,7 +205,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 (() => {
   const $ = (id) => document.getElementById(id);
   const API = "https://xquqgdrpincqehafuekz.supabase.co/functions/v1";
-  const M = {"e_nome": "Please enter your name and a valid email.", "e_base": "Tell us where you are based.", "e_port": "Please add a link to your portfolio.", "e_aceito": "You need to accept the terms to sign up.", "e_gen": "We could not send it. Please try again."};
+  const M = {"e_nome": "Please enter your name and a valid email.", "e_base": "Tell us where you are based.", "e_port": "Please add a link to your portfolio.", "e_gen": "We could not send it. Please try again."};
   const marcados = (n) => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map((x) => x.value);
   $("f").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -225,13 +214,12 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     if (!v("nome") || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))) return err(M.e_nome);
     if (!v("concelho")) return err(M.e_base);
     if (!/\S+\.\S+/.test(v("portefolio"))) return err(M.e_port);
-    if (!$("aceito").checked) return err(M.e_aceito);
     err(""); $("enviar").disabled = true;
     try {
       const r = await fetch(`${API}/encena-fotografo`, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ nome: v("nome"), email: v("email"), telefone: v("telefone"), concelho: v("concelho"), zonas: v("zonas"),
           portefolio: v("portefolio"), experiencia: v("experiencia"), notas: v("notas"),
-          dias: marcados("dias"), equipamento: marcados("equipamento"), aceito: true }) });
+          dias: marcados("dias"), equipamento: marcados("equipamento") }) });
       const d = await r.json();
       if (!r.ok) throw new Error((document.documentElement.lang === "en" ? d.erro_en : d.erro) || "erro");
       $("f").hidden = true; $("resultado").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
