@@ -51,7 +51,7 @@ T = [
 ('<span>Telemóvel <span class="opt">(opcional)</span></span>','<span>Phone <span class="opt">(optional)</span></span>'),
 ('<span>Agência <span class="opt">(opcional)</span></span>','<span>Agency <span class="opt">(optional)</span></span>'),
 ('>Enviar e ver a amostra<','>Send and see the sample<'),
-('Todas as imagens levam a etiqueta “Virtually staged”. Nunca mudamos a planta nem inventamos vistas.','Every image carries the label “Virtually staged”. We never change the layout or invent views.'),
+('Todas as imagens levam a etiqueta “Virtually staged”. Nunca mudamos a planta nem inventamos vistas.','Every image carries the label “Virtually staged”. We never change the floor plan or fake the view.'),
 ('<h2 class="h2">Recebido.</h2>','<h2 class="h2">Received.</h2>'),
 ('<a href="pt.html#regras">Regras</a>\n      <a href="pt.html#como">Como funciona</a>\n      <a href="pt.html#preco">Preço</a>\n      <a href="pt.html#perguntas">Perguntas</a>\n      <a href="enviar-en.html" hreflang="en">EN</a>',
  '<a href="./#regras">Rules</a>\n      <a href="./#como">How it works</a>\n      <a href="./#preco">Pricing</a>\n      <a href="./#perguntas">FAQ</a>\n      <a href="enviar.html" hreflang="pt-PT">PT</a>'),

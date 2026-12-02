@@ -75,7 +75,7 @@ EN = dict(
     ba_slider="Drag to compare before and after",
     ba_cap="Study in Alvalade, Lisbon. Drag to compare.",
     rules_eyebrow="What we never do",
-    rule1="We never change the layout.", rule2="We never invent views.",
+    rule1="We never change the floor plan.", rule2="We never fake the view.",
     rules_end_b="If a window moved, the image doesn't leave our studio.",
     rules_end="Our team checks every photo, and every photo carries the label “Virtually staged”.",
     how_title="Three steps. From your phone to your listing.",
@@ -94,7 +94,7 @@ EN = dict(
     price_fine="Launch price until 31 March 2027. Excl. VAT. Packs last 6 months, and each home only uses a credit once you approve it.",
     faq_title="Questions.",
     faq=faq([
-        ("Can I use these photos in my listing?", "Yes. Every image carries the label “Virtually staged”, and we never change the layout or invent views."),
+        ("Can I use these photos in my listing?", "Yes. Every image carries the label “Virtually staged”, and we never change the floor plan or fake the view."),
         ("How are the images made?", "We use AI tools to create the furniture, and our team reviews every image before delivery."),
         ("What if the room is full of stuff?", "That's the most common case. We remove clutter and personal items, then furnish it again."),
         ("How long does it take?", "The sample arrives in minutes, and so does the whole home. Changes are done the same working day, and the final set arrives within 24 h of your approval."),
