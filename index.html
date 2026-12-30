@@ -2,28 +2,31 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>encena. · Real estate photography in Lisbon.</title><link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/lisboa.css"><script src="lisboa.js" defer></script></head>
-<body><div class="shell"><header class="top"><a class="brand" aria-label="encena." href="index.html">encena<i></i></a>
-<nav class="links"><a class="extra" href="index.html#como">How it works</a><a href="index.html#preco">Prices</a><a href="index.html#perguntas">FAQ</a><a id="lang" href="pt.html">PT</a></nav></header></div>
-<main><div class="shell"><section class="hero">
-<div class="intro"><h1>Real estate photography in Lisbon.</h1>
-<p>We photograph your home in the morning and deliver the photos that day. You also get a furnished version of up to three rooms.</p>
-<div class="headrow"><a class="action" href="sessao-en.html?pack=essencial">Request a shoot</a><div class="price">149 € <small>+ VAT</small></div></div></div>
-<figure><div class="frame"><img id="after" src="img/quarto-estilo-lisboa.jpg" alt="Virtually staged bedroom">
-<img id="before" src="img/quarto-0-original.jpg" alt="Original bedroom in Alvalade">
-<small>Before</small><small>Virtually staged</small><div class="handle"></div>
-<input class="slider" type="range" min="0" max="100" value="31" aria-label="Compare original and simulation"></div>
-<figcaption class="legend"><span id="caption" aria-live="polite">Bedroom / Alvalade</span><div class="choose"><span id="counter">01 / 04</span><button aria-label="Previous">←</button><button aria-label="Next">→</button></div></figcaption></figure></section></div>
-<section class="band" id="preco"><div class="shell"><div><h2>Prices</h2><p>Per property, excluding VAT. Travel within Lisbon city is included.</p></div><div><article class="cost"><div><h3>Essencial</h3><p>20 edited photos and one virtually staged image per room for up to three rooms.</p><a href="sessao-en.html?pack=essencial">Request Essencial</a></div><strong>149 €</strong></article>
+<link rel="stylesheet" href="css/lisboa.css"><link rel="stylesheet" href="css/atelier.css"><script defer src="atelier.js"></script></head>
+<body data-mark="3"><header class="mast"><button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"></button>
+<nav><a href="index.html#portfolio">Portfolio</a><a href="index.html#como">How it works</a><a href="index.html#preco">Prices</a></nav><a href="index.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><nav><a href="enviar-en.html">Send photos</a><a href="sessao-en.html">Book a shoot</a><a id="lang" href="pt.html">PT</a></nav>
+<a class="prices" href="index.html#preco">Prices</a></header><nav id="drawer" class="drawer" hidden><a href="index.html#portfolio">Portfolio</a><a href="index.html#como">How it works</a><a href="index.html#preco">Prices</a><a href="sessao-en.html">Book a shoot</a><a href="enviar-en.html">Send photos</a><a href="index.html#perguntas">FAQ</a><a class="lang" href="pt.html">PT</a></nav>
+<main><div class="front" id="galeria">
+<h1>What it is. <span>What it could be.</span></h1>
+<div class="spread" aria-live="polite">
+<figure><button><img src="img/quarto-0-original.jpg" alt="Original"></button><figcaption><i id="room">Bedroom · Alvalade</i>Original</figcaption></figure>
+<figure><button><img src="img/quarto-estilo-lisboa.jpg" alt="Virtually staged"></button><figcaption><i id="style">Lisbon style</i>Virtually staged</figcaption></figure></div>
+<div class="gallery"><p>We photograph your Lisbon home in the morning. That day, you receive 20 photos and up to three virtually furnished rooms.</p>
+<div class="controls"><button id="prev" class="arrow" aria-label="Previous">←</button><div class="mini"><button aria-label="Bedroom · Lisbon"><img src="img/quarto-estilo-lisboa.jpg" alt=""></button><button aria-label="Study"><img src="img/depois.jpg" alt=""></button><button aria-label="Bedroom · Mid-century"><img src="img/quarto-estilo-midcentury.jpg" alt=""></button><button aria-label="Bedroom · Night"><img src="img/quarto-estilo-nordico-noite.jpg" alt=""></button></div><button id="next" class="arrow" aria-label="Next">→</button></div>
+<div class="offer"><span>149 € <small>+ VAT</small></span><a class="action" href="sessao-en.html?pack=essencial">Book a shoot</a></div></div></div>
+<dialog id="viewer"><img alt=""><div class="viewerbar"><span></span><button id="flip"></button><button id="close">Close ×</button></div></dialog>
+<section class="shell portfolio" id="portfolio"><h2>Portfolio</h2><p>Two rooms in Alvalade, photographed on a phone. Choose one to compare the original photo with the simulation.</p>
+<div class="folio"><button data-room="2"><img loading="lazy" src="img/quarto-estilo-midcentury.jpg" alt="Virtually staged bedroom"><span>Bedroom</span><small>Mid-century · Virtually staged</small></button>
+<button data-room="1"><img loading="lazy" src="img/depois.jpg" alt="Virtually staged study"><span>Study</span><small>Daylight · Virtually staged</small></button></div></section><section class="band" id="preco"><div class="shell"><div><h2>Prices</h2><p>Per property, excluding VAT. Travel within Lisbon city is included.</p></div><div><article class="cost"><div><h3>Essencial</h3><p>20 edited photos and one virtually staged image per room for up to three rooms.</p><a href="sessao-en.html?pack=essencial">Request Essencial</a></div><strong>149 €</strong></article>
 <article class="cost"><div><h3>Completo</h3><p>20 edited photos, up to six virtually staged rooms and a 20–30 second vertical reel made from the photos.</p><a href="sessao-en.html?pack=completo">Request Completo</a></div><strong>199 €</strong></article>
 <article class="cost"><div><h3>Staging only</h3><p>Send up to five photos of one home. See a free sample before deciding. Delivery within 24 hours of payment.</p><a href="enviar-en.html">Send photos</a></div><strong>39 €</strong></article>
 </div></div></section><div class="shell"><section class="split" id="como"><h2>On the day</h2>
 <div><p>Tell us the neighbourhood and the mornings that work for you. We confirm the date, price and payment method by email. Requesting a shoot is free.</p>
 <p>Allow about an hour for a two-bedroom flat. By the end of the day we send a link to the photographs and a separate set of labelled simulations.</p></div></section>
-<section class="split" id="perguntas"><h2>FAQ</h2><div><span id="regras"></span><details id="faq0"><summary>Which photos should I upload to listing sites?</summary><p>Use photographs showing the current condition of the home. Keep labelled simulations for presentations and social media. Check the rules of each platform before posting.</p></details>
+</div><section class="quality"><h2>Quality-checked by our team. Every time.</h2><p>Every image is reviewed by our team before delivery, with corrections whenever needed.</p></section><div class="shell"><section class="split" id="perguntas"><h2>FAQ</h2><div><span id="regras"></span><details id="faq0"><summary>Which photos should I upload to listing sites?</summary><p>Use photographs showing the current condition of the home. Keep labelled simulations for presentations and social media. Check the rules of each platform before posting.</p></details>
 <details id="faq1"><summary>What changes in a simulation?</summary><p>We use AI to visualise furniture, decor or renovations. We review each image before delivery and label it “Virtually staged”. We never change the floor plan or invent views.</p></details>
 <details id="faq2"><summary>What’s shown in the gallery?</summary><p>The gallery shows four staging examples based on phone photos of two rooms in Alvalade.</p></details>
 <details id="faq3"><summary>What if the property is outside Lisbon?</summary><p>On-site shoots are available in Lisbon city. You can send photos for staging from anywhere.</p></details>
 <details id="faq4"><summary>How can I reschedule?</summary><p>Reply to the confirmation email. Changes or cancellations after 6 pm on the day before the shoot cost €25.</p></details>
 </div></section></div></main>
-<div class="shell"><footer class="bottom"><a class="brand" href="index.html">encena.</a><span>© 2026 Bairro das Diferenças, Lda. · Lisboa</span><a href="enviar-en.html">Already have photos?</a></footer></div></body></html>
+<footer class="end"><a href="index.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><span>© 2026 Bairro das Diferenças, Lda. · Lisboa</span><a href="index.html#perguntas">FAQ</a><a href="enviar-en.html">Send photos</a></footer></body></html>

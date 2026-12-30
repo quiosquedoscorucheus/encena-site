@@ -2,28 +2,31 @@
 <html lang="pt-PT"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>encena. · Fotografia imobiliária em Lisboa.</title><link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/lisboa.css"><script src="lisboa.js" defer></script></head>
-<body><div class="shell"><header class="top"><a class="brand" aria-label="encena." href="pt.html">encena<i></i></a>
-<nav class="links"><a class="extra" href="pt.html#como">Como funciona</a><a href="pt.html#preco">Preços</a><a href="pt.html#perguntas">Perguntas</a><a id="lang" href="index.html">EN</a></nav></header></div>
-<main><div class="shell"><section class="hero">
-<div class="intro"><h1>Fotografia imobiliária em Lisboa.</h1>
-<p>Fotografamos a casa de manhã e entregamos as fotos no próprio dia. Recebes também uma versão mobilada de até três divisões.</p>
-<div class="headrow"><a class="action" href="sessao.html?pack=essencial">Pedir sessão</a><div class="price">149 € <small>+ IVA</small></div></div></div>
-<figure><div class="frame"><img id="after" src="img/quarto-estilo-lisboa.jpg" alt="Quarto com decoração virtual">
-<img id="before" src="img/quarto-0-original.jpg" alt="Quarto original em Alvalade">
-<small>Antes</small><small>Virtually staged</small><div class="handle"></div>
-<input class="slider" type="range" min="0" max="100" value="31" aria-label="Comparar original e simulação"></div>
-<figcaption class="legend"><span id="caption" aria-live="polite">Quarto / Alvalade</span><div class="choose"><span id="counter">01 / 04</span><button aria-label="Anterior">←</button><button aria-label="Seguinte">→</button></div></figcaption></figure></section></div>
-<section class="band" id="preco"><div class="shell"><div><h2>Preços</h2><p>Por imóvel, acresce IVA. A deslocação no concelho de Lisboa está incluída.</p></div><div><article class="cost"><div><h3>Essencial</h3><p>20 fotografias tratadas e uma simulação por divisão, até três divisões.</p><a href="sessao.html?pack=essencial">Pedir Essencial</a></div><strong>149 €</strong></article>
+<link rel="stylesheet" href="css/lisboa.css"><link rel="stylesheet" href="css/atelier.css"><script defer src="atelier.js"></script></head>
+<body data-mark="3"><header class="mast"><button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"></button>
+<nav><a href="pt.html#portfolio">Portefólio</a><a href="pt.html#como">Como funciona</a><a href="pt.html#preco">Preços</a></nav><a href="pt.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><nav><a href="enviar.html">Enviar fotos</a><a href="sessao.html">Pedir sessão</a><a id="lang" href="index.html">EN</a></nav>
+<a class="prices" href="pt.html#preco">Preços</a></header><nav id="drawer" class="drawer" hidden><a href="pt.html#portfolio">Portefólio</a><a href="pt.html#como">Como funciona</a><a href="pt.html#preco">Preços</a><a href="sessao.html">Pedir sessão</a><a href="enviar.html">Enviar fotos</a><a href="pt.html#perguntas">Perguntas</a><a class="lang" href="index.html">EN</a></nav>
+<main><div class="front" id="galeria">
+<h1>What it is. <span>What it could be.</span></h1>
+<div class="spread" aria-live="polite">
+<figure><button><img src="img/quarto-0-original.jpg" alt="Original"></button><figcaption><i id="room">Quarto · Alvalade</i>Original</figcaption></figure>
+<figure><button><img src="img/quarto-estilo-lisboa.jpg" alt="Virtually staged"></button><figcaption><i id="style">Estilo Lisboa</i>Virtually staged</figcaption></figure></div>
+<div class="gallery"><p>Fotografamos de manhã em Lisboa. No próprio dia, recebes 20 fotografias e simulações de até três divisões mobiladas.</p>
+<div class="controls"><button id="prev" class="arrow" aria-label="Anterior">←</button><div class="mini"><button aria-label="Quarto · Lisboa"><img src="img/quarto-estilo-lisboa.jpg" alt=""></button><button aria-label="Escritório"><img src="img/depois.jpg" alt=""></button><button aria-label="Quarto · Mid-century"><img src="img/quarto-estilo-midcentury.jpg" alt=""></button><button aria-label="Quarto · Noite"><img src="img/quarto-estilo-nordico-noite.jpg" alt=""></button></div><button id="next" class="arrow" aria-label="Seguinte">→</button></div>
+<div class="offer"><span>149 € <small>+ IVA</small></span><a class="action" href="sessao.html?pack=essencial">Pedir sessão</a></div></div></div>
+<dialog id="viewer"><img alt=""><div class="viewerbar"><span></span><button id="flip"></button><button id="close">Fechar ×</button></div></dialog>
+<section class="shell portfolio" id="portfolio"><h2>Portefólio</h2><p>Duas divisões em Alvalade, fotografadas com telemóvel. Escolhe uma para comparar a fotografia original com a simulação.</p>
+<div class="folio"><button data-room="2"><img loading="lazy" src="img/quarto-estilo-midcentury.jpg" alt="Quarto com decoração virtual"><span>Quarto</span><small>Mid-century · Virtually staged</small></button>
+<button data-room="1"><img loading="lazy" src="img/depois.jpg" alt="Escritório com decoração virtual"><span>Escritório</span><small>Luz natural · Virtually staged</small></button></div></section><section class="band" id="preco"><div class="shell"><div><h2>Preços</h2><p>Por imóvel, acresce IVA. A deslocação no concelho de Lisboa está incluída.</p></div><div><article class="cost"><div><h3>Essencial</h3><p>20 fotografias tratadas e uma simulação por divisão, até três divisões.</p><a href="sessao.html?pack=essencial">Pedir Essencial</a></div><strong>149 €</strong></article>
 <article class="cost"><div><h3>Completo</h3><p>20 fotografias tratadas, até seis divisões com staging e um reel vertical de 20 a 30 segundos feito com as fotos.</p><a href="sessao.html?pack=completo">Pedir Completo</a></div><strong>199 €</strong></article>
 <article class="cost"><div><h3>Só staging</h3><p>Envia até cinco fotos da mesma casa. Vês uma amostra grátis antes de decidir. Entrega em 24 horas após pagamento.</p><a href="enviar.html">Enviar fotos</a></div><strong>39 €</strong></article>
 </div></div></section><div class="shell"><section class="split" id="como"><h2>O dia da sessão</h2>
 <div><p>Indica a zona e as manhãs em que a casa está disponível. Respondemos por email para confirmar a data, o preço e a forma de pagamento. O pedido é gratuito.</p>
 <p>Num T2, conta com cerca de uma hora para fotografar. Até ao fim do dia enviamos um link com as fotografias e, em separado, as simulações identificadas.</p></div></section>
-<section class="split" id="perguntas"><h2>Perguntas</h2><div><span id="regras"></span><details id="faq0"><summary>Que fotos uso nos portais?</summary><p>Usa as fotografias que mostram o estado atual do imóvel. Guarda as simulações identificadas para apresentações e redes sociais. Confirma as regras de cada plataforma antes de publicar.</p></details>
+</div><section class="quality"><h2>Cada imagem passa pela nossa equipa.</h2><p>Revemos todas as imagens antes da entrega e fazemos as correções necessárias.</p></section><div class="shell"><section class="split" id="perguntas"><h2>Perguntas</h2><div><span id="regras"></span><details id="faq0"><summary>Que fotos uso nos portais?</summary><p>Usa as fotografias que mostram o estado atual do imóvel. Guarda as simulações identificadas para apresentações e redes sociais. Confirma as regras de cada plataforma antes de publicar.</p></details>
 <details id="faq1"><summary>O que muda numa simulação?</summary><p>Usamos inteligência artificial para simular mobiliário, decoração ou obras a partir das fotografias. Revemos cada imagem antes da entrega e identificamo-la como “Virtually staged”. Nunca mudamos a planta nem inventamos vistas.</p></details>
 <details id="faq2"><summary>Que imagens estão na galeria?</summary><p>A galeria mostra quatro exemplos feitos a partir de duas divisões em Alvalade, fotografadas com telemóvel. São exemplos de staging.</p></details>
 <details id="faq3"><summary>E se a casa ficar fora de Lisboa?</summary><p>As sessões presenciais estão disponíveis no concelho de Lisboa. Podes enviar fotos para staging a partir de qualquer lugar.</p></details>
 <details id="faq4"><summary>Como altero a data?</summary><p>Responde ao email de confirmação. Alterações ou cancelamentos após as 18h da véspera custam 25 €.</p></details>
 </div></section></div></main>
-<div class="shell"><footer class="bottom"><a class="brand" href="pt.html">encena.</a><span>© 2026 Bairro das Diferenças, Lda. · Lisboa</span><a href="enviar.html">Já tens fotos?</a></footer></div></body></html>
+<footer class="end"><a href="pt.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><span>© 2026 Bairro das Diferenças, Lda. · Lisboa</span><a href="pt.html#perguntas">Perguntas</a><a href="enviar.html">Enviar fotos</a></footer></body></html>

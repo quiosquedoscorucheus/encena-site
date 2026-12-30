@@ -124,18 +124,15 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 .wait{background:repeating-linear-gradient(45deg,#1a1917 0 12px,#222120 12px 24px);color:var(--ink)}
 .escudo{background:#0B0B0A;color:#EDE9E1}
 </style>
-<link rel="stylesheet" href="css/upload.css"></head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="pt.html" aria-label="encena. — página inicial">encena.</a>
-    <a class="btn btn-sm btn-ghost" href="pt.html">Voltar ao início</a>
-  </div>
-</header>
+<link rel="stylesheet" href="css/upload.css"><link rel="stylesheet" href="css/atelier.css"><script defer src="atelier.js"></script></head>
+<body data-mark="3">
+<header class="mast"><button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"></button>
+<nav><a href="pt.html#portfolio">Portefólio</a><a href="pt.html#como">Como funciona</a><a href="pt.html#preco">Preços</a></nav><a href="pt.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><nav><a href="enviar.html">Enviar fotos</a><a href="sessao.html">Pedir sessão</a><a id="lang" href="enviar-en.html">EN</a></nav>
+<a class="prices" href="pt.html#preco">Preços</a></header><nav id="drawer" class="drawer" hidden><a href="pt.html#portfolio">Portefólio</a><a href="pt.html#como">Como funciona</a><a href="pt.html#preco">Preços</a><a href="sessao.html">Pedir sessão</a><a href="enviar.html">Enviar fotos</a><a href="pt.html#perguntas">Perguntas</a><a class="lang" href="enviar-en.html">EN</a></nav>
 
-<section class="page-head">
+<section class="page-head" id="uploadHead">
   <div class="wrap">
-    <h1 class="h1">Envia as fotos da casa.</h1>
+    <h1 class="h1">Enviar fotografias</h1>
     <p class="lead">Envia até cinco fotos da mesma casa. Recebes uma amostra grátis. O conjunto custa 39 € + IVA e fica pronto em 24 horas após pagamento.</p>
     <p class="pill-inline">Grátis · Uma foto · Sem cartão</p>
   </div>
@@ -207,18 +204,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   </section>
 </div></main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="Rodapé">
-      <a href="pt.html#faq0">Regras</a>
-      <a href="pt.html#como">Como funciona</a>
-      <a href="pt.html#preco">Preço</a>
-      <a href="pt.html#perguntas">Perguntas</a>
-      <a href="enviar-en.html" hreflang="en">EN</a>
-    </nav>
-    <p class="foot-legal">© 2026 encena. · Lisboa</p>
-  </div>
-</footer>
+<footer class="end"><a href="pt.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><span>© 2026 Bairro das Diferenças, Lda. · Lisboa</span><a href="pt.html#perguntas">Perguntas</a><a href="enviar.html">Enviar fotos</a></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Ver foto">
   <div class="lb-bar"><button type="button" class="lb-x" aria-label="Fechar">×</button></div>
@@ -388,7 +374,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
         if (!r.ok) throw new Error("Não foi possível carregar uma das fotos. Verifica a ligação e tenta outra vez.");
       }), ...(ref && p.ref_upload ? [fetch(p.ref_upload.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(ref), "x-upsert": "true" }, body: ref }).catch(() => null)] : [])]);
       $("f").style.display = "none";
-      $("resultado").style.display = "block";
+      $("resultado").style.display = "block"; $("uploadHead").hidden=true;
       $("resumo").textContent = p.gratis
         ? `A tua amostra vai aparecer aqui. Se quiseres avançar, o conjunto custa 39 € + IVA.`
         : `Recebemos as fotos. Hoje já preparámos muitas amostras, por isso a tua segue por email, feita por nós, até ao fim do próximo dia útil.`;
@@ -529,8 +515,11 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     const valor = p.valor_eur || Math.min(39, 5 * Math.max(1, fotos.length));
     let html = "";
     if (p.entregue_em) {
+      $("grid").hidden=true;
+      $("resultado").querySelector("h2").textContent=(document.documentElement.lang==="en")?"Your gallery":"A tua galeria";
+      $("resumo").textContent=(document.documentElement.lang==="en")?"Quality-checked by our team. Every time.":"A nossa equipa reviu cada imagem antes da entrega.";
       html = `<h3>As tuas fotos finais.</h3><p>Em alta resolução, com a etiqueta “Virtually staged”. Os links valem 24 horas: volta a esta página para gerar novos.</p>
-        <div class="dl">${fotos.filter((f) => f.final).map((f) => `<a class="btn btn-sm" href="${esc(f.final)}" download>Foto ${f.ordem}</a>`).join("")}</div>`;
+        <div class="dl">${fotos.filter((f) => f.final).map((f) => `<a class="btn btn-sm" href="${esc(f.final)}" download><img loading="lazy" src="${esc(f.final)}" alt="">Guardar foto ${f.ordem}</a>`).join("")}</div>`;
     } else if (p.pago_em) {
       html = `<h3>Pagamento recebido.</h3><p>Estamos a fazer a casa toda. A nossa equipa revê cada foto antes de a entregar, e as fotos finais aparecem aqui em 24 horas.</p>`;
     } else if (p.avancar_em) {
@@ -598,13 +587,13 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       try {
         const r = await fetch(`${API}/encena-estado?pedido=${encodeURIComponent(aberto)}`);
         const d = await r.json();
-        if (!r.ok || !d.fotos) return;
+        if (!r.ok || !d.fotos) throw Error();
         $("f").style.display = "none";
-        $("resultado").style.display = "block";
+        $("resultado").style.display = "block"; $("uploadHead").hidden=true;
         $("resumo").textContent = "O teu pedido. Guarda este link para voltar a ver as pré-visualizações.";
         $("grid").innerHTML = d.fotos.map((f, i) => card(f.id, i, f.original || "")).join("");
         poll(aberto, Date.now());
-      } catch {}
+      } catch { showErr("Não foi possível abrir o pedido. Confirma o link e tenta de novo."); $("erro").scrollIntoView(); }
     })();
   }
 }
