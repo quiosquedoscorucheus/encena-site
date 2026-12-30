@@ -124,19 +124,19 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 .wait{background:repeating-linear-gradient(45deg,#1a1917 0 12px,#222120 12px 24px);color:var(--ink)}
 .escudo{background:#0B0B0A;color:#EDE9E1}
 </style>
-</head>
+<link rel="stylesheet" href="css/upload.css"></head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="./" aria-label="encena. — home">encena.</a>
-    <a class="btn btn-sm btn-ghost" href="./">Back to home</a>
+    <a class="logo" href="index.html" aria-label="encena. — home">encena.</a>
+    <a class="btn btn-sm btn-ghost" href="index.html">Back to home</a>
   </div>
 </header>
 
 <section class="page-head">
   <div class="wrap">
     <h1 class="h1">Send your photos.</h1>
-    <p class="lead">Pick one photo and see that room furnished, free, in minutes. If you like it, we do the whole home: €5 a photo, never more than €39. You only pay once you approve.</p>
+    <p class="lead">Send up to five photos of one home. See one free sample first. The set costs €39 + VAT, delivered within 24 hours of payment.</p>
     <p class="pill-inline">Free · One photo · No card</p>
   </div>
 </section>
@@ -149,9 +149,9 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       <div class="drop" id="drop">
         <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple aria-label="Choose photos">
         <strong>Drop your photos here or tap to choose</strong>
-        <span class="note">Up to 8 photos per home · JPG, PNG, WEBP or HEIC up to 20 MB</span>
+        <span class="note">Up to 5 photos per home · JPG, PNG, WEBP or HEIC up to 20 MB</span>
       </div>
-      <div class="thumbs" id="thumbs"></div>
+      <p role="alert" id="limit" class="err" hidden>Choose up to five photos in total. No new files were added.</p><div class="thumbs" id="thumbs"></div>
       <p class="note aviso" id="avisos" hidden></p>
       <p class="note" id="dica-amostra" hidden>The marked photo is your <strong>free sample</strong>. Tap another to change it. Under each photo you choose how to show it: a study can become a bedroom.</p>
     </fieldset>
@@ -210,10 +210,10 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Footer">
-      <a href="./#regras">Rules</a>
-      <a href="./#como">How it works</a>
-      <a href="./#preco">Pricing</a>
-      <a href="./#perguntas">FAQ</a>
+      <a href="index.html#faq0">Rules</a>
+      <a href="index.html#como">How it works</a>
+      <a href="index.html#preco">Pricing</a>
+      <a href="index.html#perguntas">FAQ</a>
       <a href="enviar.html" hreflang="pt-PT">PT</a>
     </nav>
     <p class="foot-legal">© 2026 encena. · Lisboa</p>
@@ -274,9 +274,11 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   }
   async function add(list) {
     const novos = [...list].filter((f) => /^image\/(jpeg|png|webp|heic|heif)$/.test(f.type) || /\.hei[cf]$/i.test(f.name));
+    $("limit").hidden = files.length + novos.length <= 5;
+    if (!$("limit").hidden) return;
     if (novos.some(ehHeic)) { $("enviar").disabled = true; }
     for (const original of novos) {
-      if (files.length >= 8) break;
+      if (files.length >= 5) break;
       const f = await paraJpeg(original);
       files.push(f);
       locals.set(f, URL.createObjectURL(f));
@@ -375,10 +377,11 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       const prontas = await Promise.all(files.map(preparar));
       const ref = refFile ? await preparar(refFile) : null;
       const p = await post("encena-pedido", {
-        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value, recomendado_por: $("recomendado_por").value,
+        tarifa: "lisboa-5", nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value, recomendado_por: $("recomendado_por").value,
         ficheiros: prontas.map((f, i) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size, uso: usos.get(files[i]) ?? "auto" })),
         referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
       });
+      if (p.tarifa !== "lisboa-5") throw Error("This offer is temporarily unavailable.");
       const usados = prontas.slice(0, p.uploads.length);
       await Promise.all([...p.uploads.map(async (u, i) => {
         const r = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(usados[i]), "x-upsert": "true" }, body: usados[i] });
@@ -387,12 +390,12 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
-        ? `We're preparing your free sample: it appears here in minutes. If you like it, we'll email ${email} a link to do the whole home (€5 a photo, never more than €39). You only pay once you approve, and the final set, checked one by one, arrives within 24 h.`
+        ? `Your sample will appear here. The full set costs €39 + VAT if you decide to proceed.`
         : `We have your photos. We've made a lot of samples today, so yours will come by email, made by us, by the end of the next working day.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(files[i]))).join("");
       if (p.gratis) {
-        await Promise.all(p.uploads.slice(0, p.isento ? 8 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
+        await Promise.all(p.uploads.slice(0, p.isento ? 5 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
         poll(p.pedido_id, Date.now());
       }
     } catch (err) {
@@ -533,7 +536,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     } else if (p.avancar_em) {
       html = `<h3>Received.</h3><p>We will contact you to arrange payment (€${valor}, excl. VAT). Then we do the whole home and deliver within 24 hours.</p>`;
     } else if (amostra) {
-      html = `<h3>Like it? We do the whole home.</h3><p>${fotos.length > 1 ? `Your ${fotos.length} photos` : "The whole home"} for €${valor} (€5 a photo, never more than €39, excl. VAT). You only pay after seeing the sample, and our team checks every photo before delivery.</p>
+      html = `<h3>Like it? We do the whole home.</h3><p>${fotos.length > 1 ? `Your ${fotos.length} photos` : "The whole home"} for €${valor} (excl. VAT). You only pay after seeing the sample, and our team checks every photo before delivery.</p>
         <div><button class="btn btn-arrow" type="button" id="avancar">Do the whole home · €${valor}</button></div>`;
     }
     el.innerHTML = html; el.hidden = !html;

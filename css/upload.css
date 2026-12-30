@@ -1,0 +1,14 @@
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root,body{--ink:#131311;--line:#c9c8c3;--muted:#494943;--white:#fff;--sans:Archivo,Arial,sans-serif;--accent:#997900;--paper:#fff;background:#fff;color:#131311;font-family:var(--sans);color-scheme:light}
+.site-header,.site-footer,.page-head,.page,.site-header .wrap{background:white;color:var(--ink)}
+.site-header .logo{color:var(--ink);font:850 32px Archivo;letter-spacing:-.07em}
+.page-head{padding-block:36px}.page-head .wrap,.page .wrap{max-width:860px}
+.page-head .h1,.page legend,.page .h2{font-family:Archivo;font-weight:790;font-stretch:69%;letter-spacing:-.04em;color:var(--ink)}
+.page-head .lead,.page-head .pill-inline,.page .note,.page label,.page small,.page .opt,.foot-legal,.foot-nav a{color:#474744}
+.page input,.page textarea,.page select,.page .drop,.page .ref-drop,.page .ob,.page .thumbs select{background:white;color:#131311;border:1px solid #999;border-radius:0}
+.page .ob:has(input:checked),.page .drop:hover{background:#fffae5;border-color:#131311}
+.page input{accent-color:#131311}.page .drop{border-style:dashed}
+body .btn,body .btn:hover{border-radius:0;background:#ffd100;color:#131311;border:none}
+.site-header .btn{background:transparent;color:#131311}
+.page .err{color:#b12a13}.page .casa{background:#faf9f2;color:#131311}
+.page .wait{color:white}.page .drop:focus-within{outline:2px solid #916900}.page .thumbs button{color:#111}

@@ -124,7 +124,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 .wait{background:repeating-linear-gradient(45deg,#1a1917 0 12px,#222120 12px 24px);color:var(--ink)}
 .escudo{background:#0B0B0A;color:#EDE9E1}
 </style>
-</head>
+<link rel="stylesheet" href="css/upload.css"></head>
 <body>
 <header class="site-header">
   <div class="wrap">
@@ -136,7 +136,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 <section class="page-head">
   <div class="wrap">
     <h1 class="h1">Envia as fotos da casa.</h1>
-    <p class="lead">Escolhe uma foto e vês essa divisão mobilada, grátis, em minutos. Se gostares, fazemos a casa toda: 5 € por foto, nunca mais de 39 €. Só pagas quando aprovares.</p>
+    <p class="lead">Envia até cinco fotos da mesma casa. Recebes uma amostra grátis. O conjunto custa 39 € + IVA e fica pronto em 24 horas após pagamento.</p>
     <p class="pill-inline">Grátis · Uma foto · Sem cartão</p>
   </div>
 </section>
@@ -149,9 +149,9 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       <div class="drop" id="drop">
         <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple aria-label="Escolher fotos">
         <strong>Arrasta as fotos para aqui ou toca para escolher</strong>
-        <span class="note">Até 8 fotos por casa · JPG, PNG, WEBP ou HEIC até 20 MB</span>
+        <span class="note">Até 5 fotos por casa · JPG, PNG, WEBP ou HEIC até 20 MB</span>
       </div>
-      <div class="thumbs" id="thumbs"></div>
+      <p role="alert" id="limit" class="err" hidden>Escolhe até cinco fotos no total. Não adicionámos estes ficheiros.</p><div class="thumbs" id="thumbs"></div>
       <p class="note aviso" id="avisos" hidden></p>
       <p class="note" id="dica-amostra" hidden>A foto marcada é a tua <strong>amostra grátis</strong>. Toca noutra para mudar. Por baixo de cada foto escolhes como a queres mostrar: um escritório pode virar quarto.</p>
     </fieldset>
@@ -210,7 +210,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-nav" aria-label="Rodapé">
-      <a href="pt.html#regras">Regras</a>
+      <a href="pt.html#faq0">Regras</a>
       <a href="pt.html#como">Como funciona</a>
       <a href="pt.html#preco">Preço</a>
       <a href="pt.html#perguntas">Perguntas</a>
@@ -274,9 +274,11 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   }
   async function add(list) {
     const novos = [...list].filter((f) => /^image\/(jpeg|png|webp|heic|heif)$/.test(f.type) || /\.hei[cf]$/i.test(f.name));
+    $("limit").hidden = files.length + novos.length <= 5;
+    if (!$("limit").hidden) return;
     if (novos.some(ehHeic)) { $("enviar").disabled = true; }
     for (const original of novos) {
-      if (files.length >= 8) break;
+      if (files.length >= 5) break;
       const f = await paraJpeg(original);
       files.push(f);
       locals.set(f, URL.createObjectURL(f));
@@ -375,10 +377,11 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       const prontas = await Promise.all(files.map(preparar));
       const ref = refFile ? await preparar(refFile) : null;
       const p = await post("encena-pedido", {
-        nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value, recomendado_por: $("recomendado_por").value,
+        tarifa: "lisboa-5", nome, email, telefone: $("telefone").value, agencia: $("agencia").value, estilo: $("estilo").value, obras: (document.querySelector("input[name=obras]:checked") || {}).value || "nenhuma", notas: $("notas").value, recomendado_por: $("recomendado_por").value,
         ficheiros: prontas.map((f, i) => ({ nome: f.name, tipo: tipo(f), tamanho: f.size, uso: usos.get(files[i]) ?? "auto" })),
         referencia: ref ? { tipo: tipo(ref), tamanho: ref.size } : null,
       });
+      if (p.tarifa !== "lisboa-5") throw Error("O pacote está temporariamente indisponível.");
       const usados = prontas.slice(0, p.uploads.length);
       await Promise.all([...p.uploads.map(async (u, i) => {
         const r = await fetch(u.signedUrl, { method: "PUT", headers: { "Content-Type": tipo(usados[i]), "x-upsert": "true" }, body: usados[i] });
@@ -387,12 +390,12 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
       $("f").style.display = "none";
       $("resultado").style.display = "block";
       $("resumo").textContent = p.gratis
-        ? `Estamos a preparar a tua amostra grátis: aparece aqui em minutos. Se gostares, enviamos-te para ${email} o link para fazermos a casa toda (5 € por foto, nunca mais de 39 €). Só pagas quando aprovares, e a versão final, revista uma a uma, chega em 24 h.`
+        ? `A tua amostra vai aparecer aqui. Se quiseres avançar, o conjunto custa 39 € + IVA.`
         : `Recebemos as fotos. Hoje já preparámos muitas amostras, por isso a tua segue por email, feita por nós, até ao fim do próximo dia útil.`;
       history.replaceState(null, "", "?pedido=" + p.pedido_id);
       $("grid").innerHTML = p.uploads.map((u, i) => card(u.foto_id, i, locals.get(files[i]))).join("");
       if (p.gratis) {
-        await Promise.all(p.uploads.slice(0, p.isento ? 8 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
+        await Promise.all(p.uploads.slice(0, p.isento ? 5 : MAX).map((u) => post("encena-processar", { foto_id: u.foto_id }).catch(() => null)));
         poll(p.pedido_id, Date.now());
       }
     } catch (err) {
@@ -533,7 +536,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
     } else if (p.avancar_em) {
       html = `<h3>Recebido.</h3><p>Vamos contactar-te para combinar o pagamento (${valor} €, sem IVA). Depois fazemos a casa toda e entregamos em 24 horas.</p>`;
     } else if (amostra) {
-      html = `<h3>Gostas? Fazemos a casa toda.</h3><p>${fotos.length > 1 ? `As tuas ${fotos.length} fotos` : "A casa toda"} por ${valor} € (5 € por foto, nunca mais de 39 €, sem IVA). Só pagas depois de veres a amostra, e a nossa equipa revê cada foto antes de a entregar.</p>
+      html = `<h3>Gostas? Fazemos a casa toda.</h3><p>${fotos.length > 1 ? `As tuas ${fotos.length} fotos` : "A casa toda"} por ${valor} € (sem IVA). Só pagas depois de veres a amostra, e a nossa equipa revê cada foto antes de a entregar.</p>
         <div><button class="btn btn-arrow" type="button" id="avancar">Fazer a casa toda · ${valor} €</button></div>`;
     }
     el.innerHTML = html; el.hidden = !html;
