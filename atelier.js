@@ -1,13 +1,25 @@
 (()=>{
 const $=s=>document.querySelector(s), en=document.documentElement.lang==='en';
 const menu=$('.menuBtn'),drawer=$('.drawer');
+const mast=$('.mast'),rest=[...document.body.children].filter(e=>!/^(SCRIPT|STYLE|LINK)$/.test(e.tagName)&&e!==mast&&e!==drawer);
+const isOpen=()=>document.documentElement.classList.contains('menu');
+drawer.hidden=false;drawer.inert=true;
+[...drawer.children].forEach((a,i)=>a.style.setProperty('--i',i));
 function toggle(open){
- menu.setAttribute('aria-expanded',String(open));drawer.hidden=!open;
- if(open) $('.drawer .lang').href=$('#lang').getAttribute('href');
+ if(open===isOpen())return;
+ if(open){
+  $('.drawer .lang').href=$('#lang').getAttribute('href');
+  drawer.style.setProperty('--top',Math.max(0,mast.getBoundingClientRect().bottom)+'px');
+ }
+ menu.setAttribute('aria-expanded',String(open));
+ document.documentElement.classList.toggle('menu',open);
+ drawer.inert=!open;rest.forEach(e=>e.inert=open);
 }
-menu.onclick=()=>toggle(drawer.hidden);
-drawer.onclick=()=>toggle(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){toggle(false);menu.focus()}});
+menu.onclick=()=>toggle(!isOpen());
+drawer.onclick=e=>{if(e.target.closest('a'))toggle(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){toggle(false);menu.focus()}});
+matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)toggle(false)});
+addEventListener('pageshow',()=>toggle(false));
 if(!$('.front'))return;
 const rooms=[['quarto-estilo-lisboa','Estilo Lisboa','Lisbon style'],['depois','Luz natural','Daylight'],['quarto-estilo-midcentury','Mid-century','Mid-century'],['quarto-estilo-nordico-noite','À noite','At night']];
 const frame=$('#viewer'), shots=[...document.querySelectorAll('.spread img')];
@@ -34,18 +46,32 @@ function choose(n){
  document.querySelectorAll('.mini button').forEach((el,k)=>el.setAttribute('aria-pressed',String(index===k)));
  if(frame.open)show(side)
 }
-function show(k){
- side=k;const photo=$('#viewer img');photo.src=shots[k].dataset.next||shots[k].src;photo.alt=shots[k].alt;
- $('#viewer span').textContent=k?'Virtually staged':'Original';
- $('#flip').textContent=k?(en?'See original':'Ver original'):(en?'See staging':'Ver simulação');
- if(!frame.open)frame.showModal();
+const stack=$('.stack'),vshots=[...stack.querySelectorAll('img')],vsides=[...document.querySelectorAll('#viewer .sides button')];
+function face(k){
+ side=k;stack.dataset.side=k;
+ $('#vlabel').textContent=k?'Virtually staged':'Original';
+ vsides.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
 }
+function show(k){
+ const srcs=['img/'+(index===1?'antes':'quarto-0-original')+'.jpg','img/'+rooms[index][0]+'.jpg'];
+ vshots.forEach((img,i)=>{
+  img.alt=shots[i].alt;
+  if(frame.open)swap(img,srcs[i]);else{delete img.dataset.next;img.src=srcs[i]}
+ });
+ $('#vname').textContent=rooms[index][en?2:1];
+ if(!frame.open)stack.classList.add('still');
+ face(k);
+ if(!frame.open){frame.showModal();document.documentElement.classList.add('viewing');stack.offsetWidth;stack.classList.remove('still')}
+}
+vsides.forEach((b,k)=>b.onclick=()=>face(k));
+stack.onclick=()=>face(1-side);
+$('#close').onclick=()=>frame.close();
+frame.onclick=e=>{if(e.target===frame)frame.close()};
+frame.onclose=()=>document.documentElement.classList.remove('viewing');
 document.querySelectorAll('.mini button').forEach((el,k)=>el.onclick=()=>choose(k));
 document.querySelectorAll('.spread button').forEach((el,k)=>el.onclick=()=>show(k));
 $('#prev').onclick=()=>choose(index-1);$('#next').onclick=()=>choose(index+1);
-$('#flip').onclick=$('#viewer img').onclick=()=>show(1-side);
-$('#close').onclick=()=>frame.close();
-document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')choose(index+1);if(e.key==='ArrowLeft')choose(index-1)});
+document.addEventListener('keydown',e=>{if(isOpen()||e.target.matches('input'))return;if(e.key==='ArrowRight')choose(index+1);if(e.key==='ArrowLeft')choose(index-1)});
 let x,y;
 $('.spread').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('.spread').ontouchend=e=>{
@@ -53,7 +79,7 @@ $('.spread').ontouchend=e=>{
  if(Math.abs(dx)>Math.max(50,Math.abs(dy))){if(e.cancelable)e.preventDefault();choose(index+(dx<0?1:-1))}
 };
 document.querySelectorAll('[data-room]').forEach(button=>button.onclick=()=>{choose(Number(button.dataset.room));show(1)});
-const stage=$('.spread'),sides=[...document.querySelectorAll('.sides button')];
+const stage=$('.spread'),sides=[...document.querySelectorAll('.scene .sides button')];
 function turn(k){stage.dataset.side=k;sides.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))}
 let intro;
 sides.forEach((b,k)=>b.onclick=()=>{clearTimeout(intro);turn(k)});
@@ -86,7 +112,7 @@ cut.onkeydown=e=>{
 };
 cut.addEventListener('pointerdown',()=>stop=true);
 new ResizeObserver(()=>{w=photo.clientWidth;sizes=[...tags].map(t=>t.offsetWidth+40);paint()}).observe(photo);
-paint();
+paint();cut.setAttribute('aria-valuetext',tags[0].textContent+' 50%');
 // Uma passagem sozinha quando a fotografia aparece; para ao primeiro toque
 if(!calm)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
  Promise.all([...photo.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{
