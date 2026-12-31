@@ -124,7 +124,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
 .wait{background:repeating-linear-gradient(45deg,#1a1917 0 12px,#222120 12px 24px);color:var(--ink)}
 .escudo{background:#0B0B0A;color:#EDE9E1}
 </style>
-<link rel="stylesheet" href="css/upload.css?v=20261231"><link rel="stylesheet" href="css/atelier.css?v=20261231b"><script defer src="atelier.js?v=20261231"></script></head>
+<link rel="stylesheet" href="css/upload.css?v=20261231"><link rel="stylesheet" href="css/atelier.css?v=20261231c"><script defer src="atelier.js?v=20261231c"></script></head>
 <body data-mark="3">
 <header class="mast"><button class="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"></button>
 <nav><a href="pt.html#portfolio">Portefólio</a><a href="pt.html#como">Como funciona</a><a href="pt.html#preco">Preços</a></nav><a href="pt.html" class="mark" aria-label="encena."><i>e</i><i>n</i><i>c</i><i>e</i><i>n</i><i>a</i></a><nav><a href="enviar.html">Enviar fotos</a><a href="sessao.html">Pedir sessão</a><a id="lang" href="enviar-en.html">EN</a></nav>
@@ -147,6 +147,7 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
         <input id="ficheiros" type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple aria-label="Escolher fotos">
         <strong>Arrasta as fotos para aqui ou toca para escolher</strong>
         <span class="note">Até 5 fotos por casa · JPG, PNG, WEBP ou HEIC até 20 MB</span>
+        <span class="note colar">Também podes colar fotos com Ctrl+V ou ⌘V</span>
       </div>
       <p role="alert" id="limit" class="err" hidden>Escolhe até cinco fotos no total. Não adicionámos estes ficheiros.</p><div class="thumbs" id="thumbs"></div>
       <p class="note aviso" id="avisos" hidden></p>
@@ -304,9 +305,20 @@ input,select,textarea,.drop,.ref-drop{background:#161514;color:var(--ink);border
   const drop = $("drop");
   drop.addEventListener("click", (e) => { if (e.target.tagName !== "INPUT") $("ficheiros").click(); });
   $("ficheiros").addEventListener("change", (e) => { add(e.target.files); e.target.value = ""; });
-  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
-  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
-  drop.addEventListener("drop", (e) => add(e.dataTransfer.files));
+  // Zona de envio: conta entradas e saídas, porque dragleave dispara em cada elemento interior
+  let dentro = 0;
+  const temFotos = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+  const marcar = (n) => { dentro = Math.max(0, n); drop.classList.toggle("over", dentro > 0); };
+  drop.addEventListener("dragenter", (e) => { if (temFotos(e)) { e.preventDefault(); marcar(dentro + 1); } });
+  drop.addEventListener("dragleave", (e) => { if (temFotos(e)) marcar(dentro - 1); });
+  drop.addEventListener("drop", (e) => { if (temFotos(e)) add(e.dataTransfer.files); });
+  // Largar ao lado não abre a foto no navegador
+  ["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => { if (temFotos(e)) { e.preventDefault(); if (ev === "drop") marcar(0); } }));
+  // Colar fotos copiadas
+  addEventListener("paste", (e) => {
+    const fotos = [...(e.clipboardData?.files || [])].filter((f) => f.type.startsWith("image/"));
+    if (fotos.length && drop.offsetParent) { e.preventDefault(); add(fotos); }
+  });
   $("thumbs").addEventListener("change", (e) => { const u = e.target.dataset?.u; if (u !== undefined) { usos.set(files[Number(u)], e.target.value); escolhidos.add(files[Number(u)]); } });
   $("thumbs").addEventListener("click", (e) => {
     if (e.target.tagName === "SELECT") return;

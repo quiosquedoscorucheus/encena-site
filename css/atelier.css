@@ -76,3 +76,8 @@ h1,h2,h3,.booking h1,.page-head .h1,.page .h2,.page legend,.cost strong{font:400
 .bulk h3{font-size:clamp(26px,2.2vw,38px)}
 @media(max-width:720px){.scene{height:min(68svh,600px)}.scene .spread img{object-position:42% 60%}.front .scene h1{font-size:12vw;bottom:92px}.sides{left:var(--edge);right:auto;bottom:24px}.scene figcaption{bottom:26px}.scene figcaption i{font-size:18px;margin-bottom:2px}.gallery{padding-top:20px}}
 @media(min-width:1766px){.scene{margin-inline:calc((100vw - 1580px)/-2)}.front .scene h1{left:calc((100vw - 1580px)/2)}.sides,.scene figcaption{right:calc((100vw - 1580px)/2)}}
+
+/* Comparador: etiquetas na fotografia que se afastam quando a linha se aproxima */
+.compare .tag{position:absolute;bottom:16px;left:16px;padding:6px 10px;font-size:14px;line-height:1.2;background:var(--ink);color:var(--paper);pointer-events:none;transition:opacity .2s}.compare .tag+.tag{left:auto;right:16px}
+.page .drop.over{background:var(--picked);border:1px solid var(--ink)}
+@media(hover:none){.page .colar{display:none}}

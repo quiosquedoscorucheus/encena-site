@@ -49,5 +49,20 @@ sides.forEach((b,k)=>b.onclick=()=>{clearTimeout(intro);turn(k)});
 choose(3);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){turn(0);intro=setTimeout(()=>turn(1),1600)}
 const cut=$('.compare .slider');
-cut.oninput=()=>cut.parentElement.style.setProperty('--cut',cut.value+'%');cut.oninput();
+const photo=cut.parentElement,tags=photo.querySelectorAll('.tag');
+function slide(){
+ const v=+cut.value,w=photo.clientWidth,x=w*v/100;
+ photo.style.setProperty('--cut',v+'%');
+ cut.setAttribute('aria-valuetext',tags[0].textContent+' '+Math.round(v)+'%');
+ tags[0].style.opacity=x<tags[0].offsetWidth+40?0:1;
+ tags[1].style.opacity=w-x<tags[1].offsetWidth+40?0:1;
+}
+cut.oninput=slide;slide();addEventListener('resize',slide);
+// Uma passagem sozinha quando a fotografia aparece; para ao primeiro toque
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let stop=false;['pointerdown','keydown'].forEach(ev=>cut.addEventListener(ev,()=>stop=true,{once:true}));
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();
+  let t0;const step=t=>{if(stop)return;t0??=t;const p=Math.min(1,(t-t0)/3200);cut.value=50+30*Math.sin(p*2*Math.PI);slide();if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step)},{threshold:.6}).observe(photo);
+}
 })();
