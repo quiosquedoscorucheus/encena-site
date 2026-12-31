@@ -21,7 +21,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){toggle(fa
 matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)toggle(false)});
 addEventListener('pageshow',()=>toggle(false));
 if(!$('.front'))return;
-const rooms=[['quarto-estilo-lisboa','Estilo Lisboa','Lisbon style'],['depois','Luz natural','Daylight'],['quarto-estilo-midcentury','Mid-century','Mid-century'],['quarto-estilo-nordico-noite','À noite','At night']];
+const rooms=[['quarto-estilo-lisboa','Estilo Lisboa','Lisbon style'],['escritorio-depois','Luz natural','Daylight'],['quarto-estilo-midcentury','Mid-century','Mid-century'],['quarto-estilo-nordico-noite','À noite','At night']];
 const frame=$('#viewer'), shots=[...document.querySelectorAll('.spread img')];
 let index=0,side=0;
 // A nova fotografia só entra depois de pronta, e funde por cima da anterior
@@ -39,7 +39,7 @@ function choose(n){
  index=(n+rooms.length)%rooms.length;
  const room=(index===1?(en?'Study':'Escritório'):(en?'Bedroom':'Quarto'))+', Alvalade';
  const style=rooms[index][en?2:1];
- swap(shots[0],'img/'+(index===1?'antes':'quarto-0-original')+'.jpg');
+ swap(shots[0],'img/'+(index===1?'escritorio-antes':'quarto-0-original')+'.jpg');
  swap(shots[1],'img/'+rooms[index][0]+'.jpg');
  shots[0].alt=room+', original';shots[1].alt=style+', virtually staged';
  $('#room').textContent=room;$('#style').textContent=style;
@@ -53,7 +53,7 @@ function face(k){
  vsides.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
 }
 function show(k){
- const srcs=['img/'+(index===1?'antes':'quarto-0-original')+'.jpg','img/'+rooms[index][0]+'.jpg'];
+ const srcs=['img/'+(index===1?'escritorio-antes':'quarto-0-original')+'.jpg','img/'+rooms[index][0]+'.jpg'];
  vshots.forEach((img,i)=>{
   img.alt=shots[i].alt;
   if(frame.open)swap(img,srcs[i]);else{delete img.dataset.next;img.src=srcs[i]}

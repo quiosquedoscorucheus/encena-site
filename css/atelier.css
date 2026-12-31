@@ -42,7 +42,7 @@ h1,h2,h3,.booking h1,.page-head .h1,.page .h2,.page legend,.cost strong{font:400
 @media(max-width:800px){.cost>div{display:contents}.cost{grid-template-columns:1fr auto}.cost strong{grid-area:1/2}.cost p,.cost a{grid-column:1/-1;margin-right:0}.cost h3,.cost strong{font-size:30px}.cost a{justify-self:start}}
 @media(max-width:360px){.offer .action{font-size:14px;gap:8px}}
 .portfolio{border-top:1px solid var(--line);margin-top:5vw;padding-top:5vw}.portfolio p{max-width:52ch;margin:10px 0 24px}
-.compare .frame{aspect-ratio:16/9;background:var(--band);--cut:50%}.compare .frame img{object-position:50% 58%}.compare .before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.compare .frame{aspect-ratio:3/2;background:var(--band);--cut:50%}.compare .frame img{object-position:50% 58%}.compare .before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
 .compare .frame:focus-within{outline:2px solid var(--ring);outline-offset:4px}.compare .handle{background:var(--paper)}.compare .handle:before{background:var(--paper);color:var(--ink);box-shadow:none}
 .compare figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0 0;font-size:14px}.compare i{font:italic clamp(18px,1.56vw,29px)/1.1 News;letter-spacing:-.03em}
 .portfolio .beds{margin-top:clamp(48px,6vw,96px)}
@@ -51,7 +51,7 @@ h1,h2,h3,.booking h1,.page-head .h1,.page .h2,.page legend,.cost strong{font:400
 .offer span,.cost strong{font-variant-numeric:lining-nums tabular-nums}
 .action:active,body .btn:active{background:var(--gold);color:var(--ink)}.action:disabled{background:var(--muted);color:var(--paper);cursor:progress}
 @media(min-width:801px){.band .shell>div:first-child,.split>h2{position:sticky;top:40px;align-self:start}}
-@media(max-width:720px){.portfolio{margin-top:42px;padding-top:40px}.compare .frame{aspect-ratio:4/3}.compare figcaption{font-size:13px}.folio{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}.folio button:first-child{grid-column:1/-1}.folio img{height:42vw}.folio button:first-child img{height:62vw}.folio span{font-size:20px}.folio small{font-size:13px}}
+@media(max-width:720px){.portfolio{margin-top:42px;padding-top:40px}.compare figcaption{font-size:13px}.folio{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 8px}.folio button:first-child{grid-column:1/-1}.folio img{height:42vw}.folio button:first-child img{height:62vw}.folio span{font-size:20px}.folio small{font-size:13px}}
 .page .casa:has(.dl){background:transparent;border:0;border-top:1px solid var(--line);margin-top:24px;padding:22px 0}
 .page .casa:has(.dl) h3{display:none}.page .casa h3{font:400 32px/1.1 News}
 .page .dl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -68,13 +68,13 @@ h1,h2,h3,.booking h1,.page-head .h1,.page .h2,.page legend,.cost strong{font:400
 .scene .spread img{object-position:50% 62%}
 .scene figure:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#101b14d9);pointer-events:none}
 .scene figcaption{position:absolute;z-index:1;right:var(--edge);bottom:92px;padding:0;display:block;text-align:right;font-size:14px}.scene figcaption i{display:block;margin-bottom:6px}
-.front .scene h1{position:absolute;z-index:2;left:var(--edge);bottom:32px;padding:0;margin:0;color:inherit;text-align:left;line-height:.98;font-size:clamp(48px,6.6vw,116px);pointer-events:none}.scene h1 span{display:block}
+.head{position:absolute;z-index:2;left:var(--edge);bottom:32px;pointer-events:none}.front .scene h1{padding:0;margin:0;color:inherit;text-align:left;line-height:.98;font-size:clamp(48px,6.6vw,116px)}.head p{margin-top:18px;font-size:clamp(17px,1.4vw,22px);line-height:1.35;text-wrap:balance}.scene h1 span{display:block}
 .scene .sides{position:absolute;z-index:2;right:var(--edge);bottom:32px;}.sides{display:flex;border:1px solid var(--paper)}.sides button{min-height:44px;padding:0 20px;font:500 15px Ge}.sides button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
 .scene button:focus-visible{outline-color:var(--gold);outline-offset:-6px}.scene .sides button:focus-visible{outline-offset:3px}
 .front .gallery{border-top:0;padding-top:28px}.mast{border-bottom:0}
 .bulk h3{font-size:clamp(26px,2.2vw,38px)}
-@media(max-width:720px){.scene{height:min(68svh,600px)}.scene .spread img{object-position:42% 60%}.front .scene h1{font-size:12vw;bottom:92px}.scene .sides{left:var(--edge);right:auto;bottom:24px}.scene figcaption{bottom:26px}.scene figcaption i{font-size:18px;margin-bottom:2px}.gallery{padding-top:20px}}
-@media(min-width:1766px){.scene{margin-inline:calc((100vw - 1580px)/-2)}.front .scene h1{left:calc((100vw - 1580px)/2)}.scene .sides,.scene figcaption{right:calc((100vw - 1580px)/2)}}
+@media(max-width:720px){.scene{height:min(68svh,600px)}.scene .spread img{object-position:42% 60%}.head{right:var(--edge);bottom:88px}.front .scene h1{font-size:12vw}.head p{margin-top:12px}.scene .sides{left:var(--edge);right:auto;bottom:24px}.scene figcaption{bottom:26px}.scene figcaption i{font-size:18px;margin-bottom:2px}.gallery{padding-top:20px}}
+@media(min-width:1766px){.scene{margin-inline:calc((100vw - 1580px)/-2)}.head{left:calc((100vw - 1580px)/2)}.scene .sides,.scene figcaption{right:calc((100vw - 1580px)/2)}}
 
 /* Comparador: etiquetas na fotografia que se afastam quando a linha se aproxima */
 .compare .tag{position:absolute;bottom:16px;left:16px;padding:6px 10px;font-size:14px;line-height:1.2;background:var(--ink);color:var(--paper);pointer-events:none;transition:opacity .2s}.compare .tag+.tag{left:auto;right:16px}
@@ -135,3 +135,9 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
 @starting-style{#viewer[open]{opacity:0}#viewer[open] .stack{transform:scale(.965)}}
 @media(prefers-reduced-motion:reduce){#viewer,.stack,.stack div:last-child,#close{transition:none!important}}
 @media(max-height:480px) and (orientation:landscape){#viewer{padding-block:12px}#viewer[open]{grid-template-rows:minmax(0,1fr);gap:0}.stack{width:min(100%,calc((100svh - 24px)*4/3))}.vtop{position:absolute;inset:12px 0 auto;z-index:1;pointer-events:none}.vtop button{pointer-events:auto}#viewer .sides{position:absolute;left:var(--edge);bottom:16px}}
+
+/* Telemóvel: preço e botão cabem no primeiro ecrã */
+@media(max-width:720px){.scene{height:clamp(380px,calc(100svh - 160px),640px)}.scene figure:after{background:linear-gradient(transparent 25%,#101b14e6)}.gallery{padding-top:16px}.gallery .offer{order:-2;width:100%;justify-self:stretch}.gallery .controls{order:-1;padding-top:16px;border-top:1px solid var(--line)}}
+@media(max-width:380px){.sides button{padding:0 15px}}
+.compare .frame{width:100%;max-height:calc(100svh - 110px)}
+@media(max-width:370px){.gallery .action{width:auto}}
