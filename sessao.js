@@ -1,6 +1,6 @@
 (()=>{
 const en=document.documentElement.lang==='en', $=id=>document.getElementById(id);
-const form=$('f'), pack=$('pack'), send=$('enviar');
+const form=$('f'), pack=$('pack'), send=$('enviar'), label=send.textContent;
 pack.value=new URLSearchParams(location.search).get('pack')==='completo'?'completo':'essencial';
 function refresh(){
  const full=pack.value==='completo';
@@ -15,14 +15,14 @@ form.onsubmit=async e=>{
  if(!data.nome){$('nome').focus();return}
  data.notas='['+(pack.value==='completo'?'Completo 199':'Essencial 149')+' € + IVA] '+data.notas;
  data.concelho='Lisboa';
- send.disabled=true;$('erro').hidden=true;
+ send.disabled=true;send.textContent=en?'Sending…':'A enviar…';$('erro').hidden=true;
  try{
  const res=await fetch('https://xquqgdrpincqehafuekz.supabase.co/functions/v1/encena-sessao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
  const r=await res.json();
  if(!res.ok||!r.ok)throw Error();
  form.hidden=true;$('done').hidden=false;$('done').focus()
  }catch{
- $('erro').hidden=false;send.disabled=false
+ $('erro').hidden=false;send.disabled=false;send.textContent=label
  }
 };
 })();

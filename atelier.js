@@ -14,11 +14,11 @@ const frame=$('#viewer'), shots=[...document.querySelectorAll('.spread img')];
 let index=0,side=0;
 function choose(n){
  index=(n+rooms.length)%rooms.length;
- const room=(index===1?(en?'Study':'Escritório'):(en?'Bedroom':'Quarto'))+' · Alvalade';
+ const room=(index===1?(en?'Study':'Escritório'):(en?'Bedroom':'Quarto'))+', Alvalade';
  const style=rooms[index][en?2:1];
  shots[0].src='img/'+(index===1?'antes':'quarto-0-original')+'.jpg';
  shots[1].src='img/'+rooms[index][0]+'.jpg';
- shots[0].alt=room+' · Original';shots[1].alt=style+' · Virtually staged';
+ shots[0].alt=room+', original';shots[1].alt=style+', virtually staged';
  $('#room').textContent=room;$('#style').textContent=style;
  document.querySelectorAll('.mini button').forEach((el,k)=>el.setAttribute('aria-pressed',String(index===k)));
  if(frame.open)show(side)
@@ -34,7 +34,7 @@ document.querySelectorAll('.spread button').forEach((el,k)=>el.onclick=()=>show(
 $('#prev').onclick=()=>choose(index-1);$('#next').onclick=()=>choose(index+1);
 $('#flip').onclick=$('#viewer img').onclick=()=>show(1-side);
 $('#close').onclick=()=>frame.close();
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')choose(index+1);if(e.key==='ArrowLeft')choose(index-1)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')choose(index+1);if(e.key==='ArrowLeft')choose(index-1)});
 let x,y;
 $('.spread').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
 $('.spread').ontouchend=e=>{
@@ -43,4 +43,6 @@ $('.spread').ontouchend=e=>{
 };
 document.querySelectorAll('[data-room]').forEach(button=>button.onclick=()=>{choose(Number(button.dataset.room));show(1)});
 choose(0);
+const cut=$('.compare .slider');
+cut.oninput=()=>cut.parentElement.style.setProperty('--cut',cut.value+'%');cut.oninput();
 })();

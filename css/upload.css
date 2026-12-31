@@ -1,5 +1,6 @@
 @font-face{font-family:Archivo;src:url(../fonts/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root,body{--ink:#131311;--line:#c9c8c3;--muted:#494943;--white:#fff;--sans:Archivo,Arial,sans-serif;--accent:#997900;--paper:#fff;background:#fff;color:#131311;font-family:var(--sans);color-scheme:light}
+:root{--ink:#131311;--line:#c9c8c3;--muted:#494943;--white:#fff;--sans:Archivo,Arial,sans-serif;--accent:#997900;--paper:#fff}
+body{background:#fff;color:#131311;font-family:var(--sans);color-scheme:light}
 .site-header,.site-footer,.page-head,.page,.site-header .wrap{background:white;color:var(--ink)}
 .site-header .logo{color:var(--ink);font:850 32px Archivo;letter-spacing:-.07em}
 .page-head{padding-block:36px}.page-head .wrap,.page .wrap{max-width:860px}
