@@ -42,7 +42,12 @@ $('.spread').ontouchend=e=>{
  if(Math.abs(dx)>Math.max(50,Math.abs(dy))){if(e.cancelable)e.preventDefault();choose(index+(dx<0?1:-1))}
 };
 document.querySelectorAll('[data-room]').forEach(button=>button.onclick=()=>{choose(Number(button.dataset.room));show(1)});
-choose(0);
+const stage=$('.spread'),sides=[...document.querySelectorAll('.sides button')];
+function turn(k){stage.dataset.side=k;sides.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))}
+let intro;
+sides.forEach((b,k)=>b.onclick=()=>{clearTimeout(intro);turn(k)});
+choose(3);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){turn(0);intro=setTimeout(()=>turn(1),1600)}
 const cut=$('.compare .slider');
 cut.oninput=()=>cut.parentElement.style.setProperty('--cut',cut.value+'%');cut.oninput();
 })();

@@ -61,3 +61,18 @@ h1,h2,h3,.booking h1,.page-head .h1,.page .h2,.page legend,.cost strong{font:400
 .page .ob small{font-family:var(--sans)}.page .ob input{width:auto}.page .ob span{min-width:0}
 .page .thumbs .uso{background:var(--paper)}.page .drop:focus-within{outline:2px solid var(--ring)}
 @media(max-width:500px){.page .dl{grid-template-columns:1fr}}
+
+/* Topo: uma fotografia grande, antes e depois no mesmo sítio */
+.scene{position:relative;margin-inline:calc(var(--edge)*-1);height:clamp(420px,calc(100svh - 270px),860px);background:var(--ink);color:var(--paper);overflow:hidden}
+.scene .spread,.scene figure,.scene .spread button{position:absolute;inset:0;display:block;height:100%;width:100%}
+.scene figure{transition:opacity 1s ease,visibility 0s 1s;opacity:0;visibility:hidden}.scene [data-side="0"] figure:first-child,.scene [data-side="1"] figure:last-child{opacity:1;visibility:visible;transition:opacity 1s ease}
+.scene .spread img{object-position:50% 62%}
+.scene figure:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#101b14d9);pointer-events:none}
+.scene figcaption{position:absolute;z-index:1;right:var(--edge);bottom:92px;padding:0;display:block;text-align:right;font-size:14px}.scene figcaption i{display:block;margin-bottom:6px}
+.front .scene h1{position:absolute;z-index:2;left:var(--edge);bottom:32px;padding:0;margin:0;color:inherit;text-align:left;line-height:.98;font-size:clamp(48px,6.6vw,116px);pointer-events:none}.scene h1 span{display:block}
+.sides{position:absolute;z-index:2;right:var(--edge);bottom:32px;display:flex;border:1px solid var(--paper)}.sides button{min-height:44px;padding:0 20px;font:500 15px Ge}.sides button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.scene button:focus-visible{outline-color:var(--gold);outline-offset:-6px}.scene .sides button:focus-visible{outline-offset:3px}
+.front .gallery{border-top:0;padding-top:28px}.mast{border-bottom:0}
+.bulk h3{font-size:clamp(26px,2.2vw,38px)}
+@media(max-width:720px){.scene{height:min(68svh,600px)}.scene .spread img{object-position:42% 60%}.front .scene h1{font-size:12vw;bottom:92px}.sides{left:var(--edge);right:auto;bottom:24px}.scene figcaption{bottom:26px}.scene figcaption i{font-size:18px;margin-bottom:2px}.gallery{padding-top:20px}}
+@media(min-width:1766px){.scene{margin-inline:calc((100vw - 1580px)/-2)}.front .scene h1{left:calc((100vw - 1580px)/2)}.sides,.scene figcaption{right:calc((100vw - 1580px)/2)}}
